@@ -4,7 +4,7 @@ import Footer from "../components/Footer.jsx";
 import { CHURCH_INFO } from "../config.js";
 
 // ⚠️ 아직 정해지지 않은 값 — 확정되면 여기만 바꾸면 됨
-const EFFECTIVE_DATE = ""; // 시행일 (예: "2026년 11월 1일")
+const EFFECTIVE_DATE = "2026년 12월 1일"; // 시행일
 const OFFERING_RETENTION = ""; // 헌금 기록 보관 기간 (예: "5년")
 const MANAGER = {
   position: "담임목사",
