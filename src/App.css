@@ -1857,6 +1857,95 @@ button.hc-nav-parent {
   color: #B8860B;
   text-decoration: none;
 }
+.hc-sermon-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+/* ---------- 말씀 목록 (표) ---------- */
+.hc-sermon-table {
+  width: 100%;
+  margin-top: 32px;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  font-size: 15px;
+}
+.hc-sermon-table th {
+  padding: 14px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.hc-sermon-table td {
+  padding: 18px 8px;
+  text-align: center;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.hc-sermon-row { cursor: pointer; transition: background 0.15s; }
+.hc-sermon-row:hover { background: var(--paper-tint); }
+.hc-sermon-table .hc-sermon-col-no { width: 64px; color: var(--ink-soft); }
+.hc-sermon-table .hc-sermon-col-date { width: 110px; white-space: nowrap; color: var(--ink-soft); font-size: 14px; }
+.hc-sermon-table .hc-sermon-col-title { text-align: left; }
+.hc-sermon-table td.hc-sermon-col-title { font-weight: 500; }
+.hc-sermon-col-title a { color: inherit; text-decoration: none; }
+.hc-sermon-table .hc-sermon-col-scripture { width: 22%; font-size: 14px; }
+.hc-sermon-table .hc-sermon-col-preacher { width: 130px; font-size: 14px; white-space: nowrap; }
+.hc-sermon-table .hc-sermon-col-files { width: 110px; white-space: nowrap; }
+.hc-sermon-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  margin: 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.hc-sermon-badge--pdf { color: var(--danger); border-color: currentColor; }
+
+/* 모바일: 표 → 카드 */
+@media (max-width: 720px) {
+  .hc-sermon-table thead { display: none; }
+  .hc-sermon-table, .hc-sermon-table tbody, .hc-sermon-row { display: block; width: 100%; }
+  .hc-sermon-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 4px 10px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hc-sermon-table td { display: block; padding: 0; border: none; text-align: left; width: auto !important; }
+  .hc-sermon-table .hc-sermon-col-no { grid-column: 1; grid-row: 1; font-size: 13px; }
+  .hc-sermon-table .hc-sermon-col-no::before { content: "No."; }
+  .hc-sermon-table .hc-sermon-col-date { grid-column: 2; grid-row: 1; font-size: 13px; }
+  .hc-sermon-table .hc-sermon-col-files { grid-column: 3; grid-row: 1; }
+  .hc-sermon-table td.hc-sermon-col-title { grid-column: 1 / -1; grid-row: 2; font-size: 16px; margin-top: 4px; }
+  .hc-sermon-table .hc-sermon-col-scripture,
+  .hc-sermon-table .hc-sermon-col-preacher { grid-row: 3; font-size: 13px; color: var(--ink-soft); }
+  .hc-sermon-table .hc-sermon-col-scripture { grid-column: 1 / 3; }
+  .hc-sermon-table .hc-sermon-col-preacher { grid-column: 3; text-align: right; }
+}
+
+/* 말씀 상세: 번호·날짜·본문·목회자 */
+.hc-sermon-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.hc-sermon-info div { display: flex; gap: 8px; }
+.hc-sermon-info dt { color: var(--ink-soft); }
+.hc-sermon-info dd { margin: 0; color: var(--ink); font-weight: 500; }
 
 /* ---------- 홈 예배안내 미리보기 (우리동산교회 스타일) ---------- */
 .hc-worship-preview {

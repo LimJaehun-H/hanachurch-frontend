@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { API_BASE_URL } from "../config.js";
+import { API_BASE_URL, SERMON_PREACHERS } from "../config.js";
 import { authFetch } from "../utils/auth.js";
 import { AdminSection, AdminField, AdminFieldTable, AdminFormActions, AdminStatus, AdminList, AdminRow, formatDate } from "./AdminUI.jsx";
 
@@ -9,13 +9,38 @@ const CATEGORY_LABELS = {
   FRIDAY: "금요심야예배",
 };
 
+const CUSTOM_PREACHER = "__custom__"; // 목록에 없는 분 (직접 입력)
+
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+const emptyForm = () => ({
+  preachedAt: today(),
+  title: "",
+  scripture: "",
+  preacherChoice: SERMON_PREACHERS[0] ?? CUSTOM_PREACHER,
+  preacherCustom: "",
+  content: "",
+  removePdf: false,
+});
+
 export default function AdminSermonPanel({ token, onAuthExpired }) {
   const [sermons, setSermons] = useState({ SUNDAY: null, DAWN: null, FRIDAY: null });
   const [category, setCategory] = useState("SUNDAY");
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+  const [form, setForm] = useState(emptyForm);
   const [audioFile, setAudioFile] = useState(null);
+  const [pdfFile, setPdfFile] = useState(null);
+  const [fileInputKey, setFileInputKey] = useState(0); // 파일 선택칸 비우기용
+  const [editing, setEditing] = useState(null); // 수정 중인 말씀 (없으면 새로 올리기)
+  const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState(null);
+
+  const setField = (key) => (e) => {
+    const value = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
 
   const load = (cat) => {
     fetch(`${API_BASE_URL}/api/sermons?category=${cat}`)
@@ -25,48 +50,91 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
   };
 
   useEffect(() => {
-    load("SUNDAY");
-    load("DAWN");
-    load("FRIDAY");
+    Object.keys(CATEGORY_LABELS).forEach(load);
   }, []);
 
-  const handleCreate = async (e) => {
+  const resetForm = () => {
+    setForm(emptyForm());
+    setAudioFile(null);
+    setPdfFile(null);
+    setFileInputKey((k) => k + 1);
+    setEditing(null);
+  };
+
+  const startEdit = (s) => {
+    const inList = SERMON_PREACHERS.includes(s.preacher);
+    setEditing(s);
+    setCategory(s.category);
+    setForm({
+      preachedAt: s.preachedAt || (s.createdAt || "").slice(0, 10),
+      title: s.title || "",
+      scripture: s.scripture || "",
+      preacherChoice: inList ? s.preacher : s.preacher ? CUSTOM_PREACHER : SERMON_PREACHERS[0] ?? CUSTOM_PREACHER,
+      preacherCustom: inList ? "" : s.preacher || "",
+      content: s.content || "",
+      removePdf: false,
+    });
+    setAudioFile(null);
+    setPdfFile(null);
+    setFileInputKey((k) => k + 1);
+    setStatus(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const preacherValue = () =>
+    form.preacherChoice === CUSTOM_PREACHER ? form.preacherCustom.trim() : form.preacherChoice;
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!audioFile) {
+    if (!editing && !audioFile) {
       setStatus({ ok: false, msg: "녹음 파일을 선택해주세요." });
+      return;
+    }
+    if (!preacherValue()) {
+      setStatus({ ok: false, msg: "목회자를 입력해주세요." });
       return;
     }
 
     const formData = new FormData();
-    formData.append("category", category);
-    formData.append("title", title);
-    formData.append("content", content);
-    formData.append("audioFile", audioFile);
+    if (!editing) formData.append("category", category);
+    formData.append("preachedAt", form.preachedAt);
+    formData.append("title", form.title);
+    formData.append("scripture", form.scripture);
+    formData.append("preacher", preacherValue());
+    formData.append("content", form.content);
+    if (audioFile) formData.append("audioFile", audioFile);
+    if (pdfFile) formData.append("pdfFile", pdfFile);
+    if (editing) formData.append("removePdf", String(form.removePdf && !pdfFile));
 
+    setSaving(true);
     try {
-      const res = await authFetch(token, "/api/sermons", { method: "POST", body: formData });
+      const res = await authFetch(token, editing ? `/api/sermons/${editing.id}` : "/api/sermons", {
+        method: editing ? "PUT" : "POST",
+        body: formData,
+      });
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        throw new Error(data?.message || "등록에 실패했습니다.");
+        throw new Error(data?.message || (editing ? "수정에 실패했습니다." : "등록에 실패했습니다."));
       }
-      setStatus({ ok: true, msg: "등록되었습니다." });
-      setTitle("");
-      setContent("");
-      setAudioFile(null);
-      load(category);
+      setStatus({ ok: true, msg: editing ? "수정되었습니다." : "등록되었습니다." });
+      load(editing ? editing.category : category);
+      resetForm();
     } catch (err) {
       if (err.message === "AUTH_EXPIRED") return onAuthExpired();
       setStatus({ ok: false, msg: err.message });
+    } finally {
+      setSaving(false);
     }
   };
 
-  const handleDelete = async (id, cat) => {
-    if (!window.confirm("이 말씀을 삭제할까요?")) return;
+  const handleDelete = async (s) => {
+    if (!window.confirm(`${CATEGORY_LABELS[s.category]} ${s.number}번 "${s.title}" 말씀을 삭제할까요?\n삭제해도 다른 말씀의 번호는 바뀌지 않습니다.`)) return;
     try {
-      const res = await authFetch(token, `/api/sermons/${id}`, { method: "DELETE" });
+      const res = await authFetch(token, `/api/sermons/${s.id}`, { method: "DELETE" });
       if (!res.ok) throw new Error();
-      load(cat);
+      if (editing?.id === s.id) resetForm();
+      load(s.category);
     } catch (err) {
       if (err.message === "AUTH_EXPIRED") return onAuthExpired();
       setStatus({ ok: false, msg: "삭제에 실패했습니다." });
@@ -75,8 +143,11 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
 
   return (
     <>
-      <AdminSection title="새 말씀 올리기">
-        <form onSubmit={handleCreate}>
+      <AdminSection
+        title={editing ? `말씀 수정 (${CATEGORY_LABELS[editing.category]} ${editing.number}번)` : "새 말씀 올리기"}
+        desc={editing ? "파일은 새로 고른 것만 바뀝니다. 고르지 않으면 기존 파일이 그대로 남습니다." : "번호는 예배별로 자동으로 붙습니다."}
+      >
+        <form onSubmit={handleSubmit}>
           <AdminFieldTable>
             <AdminField label="예배 구분" required>
               <div className="hc-adm-segment" role="radiogroup">
@@ -87,6 +158,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
                       name="sermonCategory"
                       value={value}
                       checked={category === value}
+                      disabled={!!editing}
                       onChange={() => setCategory(value)}
                     />
                     {label}
@@ -94,33 +166,99 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
                 ))}
               </div>
             </AdminField>
+            <AdminField label="날짜" required hint="설교한 날짜입니다.">
+              <input
+                className="hc-adm-input hc-adm-input--date"
+                type="date"
+                required
+                value={form.preachedAt}
+                onChange={setField("preachedAt")}
+              />
+            </AdminField>
             <AdminField label="제목" required>
               <input
                 className="hc-adm-input"
                 type="text"
+                required
                 placeholder="설교 제목"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                value={form.title}
+                onChange={setField("title")}
               />
             </AdminField>
-            <AdminField label="내용" hint="선택 입력입니다. 성경 본문이나 설교 요약을 적을 수 있고, 비워 두면 화면에 표시되지 않습니다.">
-              <textarea
-                className="hc-adm-textarea"
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-              />
-            </AdminField>
-            <AdminField label="녹음 파일" required>
+            <AdminField label="본문" required>
               <input
+                className="hc-adm-input"
+                type="text"
+                required
+                maxLength={200}
+                placeholder="예: 요한복음 3:16-21"
+                value={form.scripture}
+                onChange={setField("scripture")}
+              />
+            </AdminField>
+            <AdminField label="목회자" required>
+              <select className="hc-adm-input hc-adm-select" value={form.preacherChoice} onChange={setField("preacherChoice")}>
+                {SERMON_PREACHERS.map((p) => (
+                  <option key={p} value={p}>{p}</option>
+                ))}
+                <option value={CUSTOM_PREACHER}>직접 입력 (초청 강사 등)</option>
+              </select>
+              {form.preacherChoice === CUSTOM_PREACHER && (
+                <input
+                  className="hc-adm-input"
+                  style={{ marginTop: 8 }}
+                  type="text"
+                  maxLength={50}
+                  placeholder="예: 홍길동 목사"
+                  value={form.preacherCustom}
+                  onChange={setField("preacherCustom")}
+                />
+              )}
+            </AdminField>
+            <AdminField label="설명" hint="선택 입력입니다. 설교 요약 등을 적을 수 있고, 비워 두면 화면에 표시되지 않습니다.">
+              <textarea className="hc-adm-textarea" value={form.content} onChange={setField("content")} />
+            </AdminField>
+            <AdminField
+              label="녹음 파일"
+              required={!editing}
+              hint={editing ? `현재 파일이 있습니다. 바꿀 때만 새로 고르세요.` : "MP3 등 녹음 파일 (필수)"}
+            >
+              <input
+                key={`audio-${fileInputKey}`}
                 className="hc-adm-file"
                 type="file"
                 accept="audio/*"
                 onChange={(e) => setAudioFile(e.target.files?.[0] ?? null)}
               />
             </AdminField>
+            <AdminField
+              label="정리본 PDF"
+              hint={editing?.pdfUrl ? "현재 PDF가 있습니다. 바꿀 때만 새로 고르세요." : "선택 입력입니다."}
+            >
+              <input
+                key={`pdf-${fileInputKey}`}
+                className="hc-adm-file"
+                type="file"
+                accept="application/pdf,.pdf"
+                onChange={(e) => setPdfFile(e.target.files?.[0] ?? null)}
+              />
+              {editing?.pdfUrl && !pdfFile && (
+                <label className="hc-adm-check" style={{ marginTop: 8 }}>
+                  <input type="checkbox" checked={form.removePdf} onChange={setField("removePdf")} />
+                  기존 PDF 삭제
+                </label>
+              )}
+            </AdminField>
           </AdminFieldTable>
           <AdminFormActions>
-            <button type="submit" className="hc-adm-btn hc-adm-btn--primary">등록</button>
+            {editing && (
+              <button type="button" className="hc-adm-btn" onClick={() => { resetForm(); setStatus(null); }}>
+                취소
+              </button>
+            )}
+            <button type="submit" className="hc-adm-btn hc-adm-btn--primary" disabled={saving}>
+              {saving ? "저장 중..." : editing ? "수정 저장" : "등록"}
+            </button>
           </AdminFormActions>
           <AdminStatus status={status} />
         </form>
@@ -136,16 +274,24 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
             {sermons[value]?.map((s) => (
               <AdminRow
                 key={s.id}
-                title={s.title}
-                meta={formatDate(s.createdAt)}
+                highlight={editing?.id === s.id}
+                badge={editing?.id === s.id && <span className="hc-adm-badge hc-adm-badge--on">수정 중</span>}
+                title={`${s.number}. ${s.title}`}
+                meta={[
+                  formatDate(s.preachedAt || s.createdAt),
+                  s.scripture || "본문 없음",
+                  s.preacher || "목회자 없음",
+                  s.pdfUrl ? "PDF 있음" : null,
+                ].filter(Boolean).join(" · ")}
                 actions={
-                  <button
-                    type="button"
-                    className="hc-adm-btn hc-adm-btn--sm hc-adm-btn--danger"
-                    onClick={() => handleDelete(s.id, value)}
-                  >
-                    삭제
-                  </button>
+                  <>
+                    <button type="button" className="hc-adm-btn hc-adm-btn--sm" onClick={() => startEdit(s)}>
+                      수정
+                    </button>
+                    <button type="button" className="hc-adm-btn hc-adm-btn--sm hc-adm-btn--danger" onClick={() => handleDelete(s)}>
+                      삭제
+                    </button>
+                  </>
                 }
               />
             ))}

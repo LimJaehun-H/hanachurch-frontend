@@ -67,7 +67,7 @@ export default function HomeRecentBoards() {
                 >
                   <Link to={`/sermon/${s.id}`} className="hc-recent-list-row">
                     <span className="hc-recent-list-title">{s.title}</span>
-                    <span className="hc-recent-list-date">{formatDate(s.createdAt)}</span>
+                    <span className="hc-recent-list-date">{formatDate(s.preachedAt || s.createdAt)}</span>
                   </Link>
                 </li>
               ))}

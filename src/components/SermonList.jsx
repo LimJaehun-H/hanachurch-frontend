@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config.js";
+import { formatSermonDate } from "../utils/sermon.js";
 
+// 말씀 목록: 번호 | 날짜 | 제목 | 본문 | 목회자 | 첨부 (모바일에서는 카드 형태)
 export default function SermonList({ category }) {
   const [sermons, setSermons] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     setSermons(null);
@@ -13,31 +16,38 @@ export default function SermonList({ category }) {
       .catch(() => setSermons([]));
   }, [category]);
 
-  return (
-    <>
-      {sermons === null && <p className="hc-loading">불러오는 중…</p>}
-      {sermons && sermons.length === 0 && (
-        <div className="hc-empty">아직 등록된 말씀이 없습니다.</div>
-      )}
-      {sermons && sermons.length > 0 && (
-        <ul className="hc-list">
-          {sermons.map((s) => (
-            <li key={s.id} className="hc-list-item">
-              <Link to={`/sermon/${s.id}`} className="hc-list-row">
-                <span className="hc-list-title">{s.title}</span>
-                <span className="hc-list-meta">{formatDate(s.createdAt)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
-  );
-}
+  if (sermons === null) return <p className="hc-loading">불러오는 중…</p>;
+  if (sermons.length === 0) return <div className="hc-empty">아직 등록된 말씀이 없습니다.</div>;
 
-function formatDate(value) {
-  if (!value) return "";
-  const d = new Date(value);
-  if (isNaN(d.getTime())) return value;
-  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  return (
+    <table className="hc-sermon-table">
+      <thead>
+        <tr>
+          <th className="hc-sermon-col-no">번호</th>
+          <th className="hc-sermon-col-date">날짜</th>
+          <th className="hc-sermon-col-title">제목</th>
+          <th className="hc-sermon-col-scripture">본문</th>
+          <th className="hc-sermon-col-preacher">목회자</th>
+          <th className="hc-sermon-col-files">첨부</th>
+        </tr>
+      </thead>
+      <tbody>
+        {sermons.map((s) => (
+          <tr key={s.id} className="hc-sermon-row" onClick={() => navigate(`/sermon/${s.id}`)}>
+            <td className="hc-sermon-col-no">{s.number}</td>
+            <td className="hc-sermon-col-date">{formatSermonDate(s.preachedAt || s.createdAt)}</td>
+            <td className="hc-sermon-col-title">
+              <Link to={`/sermon/${s.id}`} onClick={(e) => e.stopPropagation()}>{s.title}</Link>
+            </td>
+            <td className="hc-sermon-col-scripture">{s.scripture || "-"}</td>
+            <td className="hc-sermon-col-preacher">{s.preacher || "-"}</td>
+            <td className="hc-sermon-col-files">
+              <span className="hc-sermon-badge">MP3</span>
+              {s.pdfUrl && <span className="hc-sermon-badge hc-sermon-badge--pdf">PDF</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 }

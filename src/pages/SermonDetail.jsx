@@ -4,6 +4,7 @@ import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
 import { API_BASE_URL, SUNDAY_WORSHIP_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
+import { SERMON_CATEGORIES, formatSermonDate } from "../utils/sermon.js";
 
 export default function SermonDetail() {
   const { id } = useParams();
@@ -19,17 +20,26 @@ export default function SermonDetail() {
       .catch(() => setError(true));
   }, [id]);
 
+  const cat = sermon ? SERMON_CATEGORIES[sermon.category] : null;
+  const fileUrl = (name) => `${API_BASE_URL}/uploads/sermons/${encodeURIComponent(name)}`;
+
   return (
     <div className="hc-page">
       <Header variant="overlay" />
-      <SubHero groupKey="sunday_worship_hero" fallbackImageUrl={SUNDAY_WORSHIP_HERO_IMAGE_URL} />
+      <SubHero
+        groupKey={cat?.heroKey || "sunday_worship_hero"}
+        fallbackImageUrl={SUNDAY_WORSHIP_HERO_IMAGE_URL}
+        activePath={cat?.path}
+      />
 
       <main className="hc-inner-content">
-        <Link to="/" className="hc-album-detail-back">← 홈으로</Link>
+        <Link to={cat?.path || "/"} className="hc-album-detail-back">
+          ← {cat ? `${cat.label} 목록` : "홈으로"}
+        </Link>
 
         <p className="hc-bulletin-heading-eyebrow">{CHURCH_INFO.name}</p>
         <div className="hc-bulletin-heading-row">
-          <h1 className="hc-bulletin-heading-title">말씀</h1>
+          <h1 className="hc-bulletin-heading-title">{cat?.label || "말씀"}</h1>
           <span className="hc-bulletin-heading-line" />
         </div>
 
@@ -39,36 +49,34 @@ export default function SermonDetail() {
         {sermon && (
           <>
             <h2 className="hc-bulletin-detail-title">{sermon.title}</h2>
-            <p className="hc-bulletin-detail-date">{formatDate(sermon.createdAt)}</p>
+
+            <dl className="hc-sermon-info">
+              <div><dt>번호</dt><dd>{sermon.number}</dd></div>
+              <div><dt>날짜</dt><dd>{formatSermonDate(sermon.preachedAt || sermon.createdAt)}</dd></div>
+              {sermon.scripture && <div><dt>본문</dt><dd>{sermon.scripture}</dd></div>}
+              {sermon.preacher && <div><dt>목회자</dt><dd>{sermon.preacher}</dd></div>}
+            </dl>
 
             {sermon.content?.trim() && (
               <p className="hc-notice-detail-content">{sermon.content}</p>
             )}
 
-            <audio
-              controls
-              src={`${API_BASE_URL}/uploads/sermons/${sermon.audioUrl}`}
-              className="hc-sermon-audio"
-            />
+            <audio controls src={fileUrl(sermon.audioUrl)} className="hc-sermon-audio" />
 
-            <a
-              href={`${API_BASE_URL}/uploads/sermons/${sermon.audioUrl}`}
-              download
-              className="hc-sermon-download"
-            >
-              말씀 파일 다운로드 →
-            </a>
+            <div className="hc-sermon-files">
+              <a href={fileUrl(sermon.audioUrl)} download className="hc-sermon-download">
+                녹음 파일(MP3) 다운로드 →
+              </a>
+              {sermon.pdfUrl && (
+                <a href={fileUrl(sermon.pdfUrl)} target="_blank" rel="noreferrer" className="hc-sermon-download">
+                  설교 정리본(PDF) 보기 →
+                </a>
+              )}
+            </div>
           </>
         )}
       </main>
       <Footer />
     </div>
   );
-}
-
-function formatDate(value) {
-  if (!value) return "";
-  const d = new Date(value);
-  if (isNaN(d.getTime())) return value;
-  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 }

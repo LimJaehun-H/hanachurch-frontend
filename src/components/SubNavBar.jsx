@@ -22,9 +22,9 @@ function findActiveMatch(pathname) {
   return best;
 }
 
-export default function SubNavBar() {
+export default function SubNavBar({ activePath }) {
   const { pathname } = useLocation();
-  const match = findActiveMatch(pathname);
+  const match = findActiveMatch(activePath || pathname);
 
   if (!match) return null;
 

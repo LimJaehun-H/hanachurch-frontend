@@ -141,6 +141,9 @@ export const ABOUT_CONTENT_BG_IMAGE_URL = null;
 export const SUNDAY_WORSHIP_HERO_IMAGE_URL = null;
 export const DAWN_WORSHIP_HERO_IMAGE_URL = null;
 export const FRIDAY_WORSHIP_HERO_IMAGE_URL = null;
+
+// 말씀 올릴 때 고르는 목회자 목록 (목록에 없는 분은 관리자 화면에서 "직접 입력")
+export const SERMON_PREACHERS = ["이경신 담임목사"];
 export const HOME_GALLERY_IMAGES = [];
 export const WORSHIP_PAGE_BG_IMAGE_URL = null;
 
