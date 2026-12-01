@@ -140,6 +140,7 @@ export const ABOUT_CONTENT_BG_IMAGE_URL = null;
 // 문구는 나중에 정해지면 여기 텍스트만 채우면 됩니다 (비워두면 사진+오버레이만 보임)
 export const SUNDAY_WORSHIP_HERO_IMAGE_URL = null;
 export const DAWN_WORSHIP_HERO_IMAGE_URL = null;
+export const FRIDAY_WORSHIP_HERO_IMAGE_URL = null;
 export const HOME_GALLERY_IMAGES = [];
 export const WORSHIP_PAGE_BG_IMAGE_URL = null;
 
@@ -205,6 +206,7 @@ export const NAV_GROUPS = [
     items: [
       { label: "주일예배", to: "/worship/sunday", matchPrefixes: ["/worship/sunday", "/sermon"] },
       { label: "새벽예배", to: "/worship/dawn" },
+      { label: "금요심야예배", to: "/worship/friday" },
     ],
   },
   {
@@ -242,6 +244,7 @@ export const SITE_IMAGE_GROUPS = [
   { key: "church_school_gallery", label: "교회학교 예배 사진들", type: "gallery", section: "예배안내", page: "/worship" },
   { key: "sunday_worship_hero", label: "주일예배 배너", type: "single", section: "예배안내", page: "/worship/sunday" },
   { key: "dawn_worship_hero", label: "새벽예배 배너", type: "single", section: "예배안내", page: "/worship/dawn" },
+  { key: "friday_worship_hero", label: "금요심야예배 배너", type: "single", section: "예배안내", page: "/worship/friday" },
 
   // 교회소식 / 주보 / 앨범
   { key: "notice_hero", label: "교회공지 배너", type: "single", section: "교회소식", page: "/notice" },

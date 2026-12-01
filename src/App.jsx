@@ -12,6 +12,7 @@ import Album from "./pages/Album.jsx";
 import About from "./pages/About.jsx";
 import WorshipSunday from "./pages/WorshipSunday.jsx";
 import WorshipDawn from "./pages/WorshipDawn.jsx";
+import WorshipFriday from "./pages/WorshipFriday.jsx";
 import AlbumDetail from "./pages/AlbumDetail.jsx";
 import BulletinDetail from "./pages/BulletinDetail.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="/ministry/:id" element={<Suspense fallback={null}><MinistryDetail /></Suspense>} />
           <Route path="/worship/sunday" element={<WorshipSunday />} />
           <Route path="/worship/dawn" element={<WorshipDawn />} />
+          <Route path="/worship/friday" element={<WorshipFriday />} />
           <Route path="/album/:id" element={<AlbumDetail />} />
           <Route path="/bulletin/:id" element={<BulletinDetail />} />
           <Route path="/notice/:id" element={<NoticeDetail />} />

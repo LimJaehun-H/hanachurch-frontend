@@ -6,10 +6,11 @@ import { AdminSection, AdminField, AdminFieldTable, AdminFormActions, AdminStatu
 const CATEGORY_LABELS = {
   SUNDAY: "주일예배",
   DAWN: "새벽예배",
+  FRIDAY: "금요심야예배",
 };
 
 export default function AdminSermonPanel({ token, onAuthExpired }) {
-  const [sermons, setSermons] = useState({ SUNDAY: null, DAWN: null });
+  const [sermons, setSermons] = useState({ SUNDAY: null, DAWN: null, FRIDAY: null });
   const [category, setCategory] = useState("SUNDAY");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
@@ -26,6 +27,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
   useEffect(() => {
     load("SUNDAY");
     load("DAWN");
+    load("FRIDAY");
   }, []);
 
   const handleCreate = async (e) => {

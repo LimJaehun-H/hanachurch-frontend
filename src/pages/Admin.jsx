@@ -25,7 +25,7 @@ const MENU = [
         items: [
           { key: "notice", label: "교회소식 관리", desc: "교회소식(공지사항)을 쓰고, 고치고, 지울 수 있습니다." },
           { key: "bulletin", label: "주보 관리", desc: "주보 파일(PDF 또는 사진)을 올립니다. PDF는 쪽마다 사진으로 바뀌어 휴대폰에서도 바로 보입니다." },
-          { key: "sermon", label: "말씀 관리", desc: "주일예배와 새벽예배 말씀 녹음 파일을 올립니다." },
+          { key: "sermon", label: "말씀 관리", desc: "주일예배, 새벽예배, 금요심야예배 말씀 녹음 파일을 올립니다." },
           { key: "album", label: "앨범 관리", desc: "행사 사진을 앨범으로 묶어 올립니다." },
         ],
       },

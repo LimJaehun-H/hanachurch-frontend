@@ -200,6 +200,7 @@ export default function Header({ variant = "solid" }) {
             <div className="hc-nav-dropdown">
               <Link to="/worship/sunday">주일예배</Link>
               <Link to="/worship/dawn">새벽예배</Link>
+              <Link to="/worship/friday">금요심야예배</Link>
             </div>
           </div>
 
