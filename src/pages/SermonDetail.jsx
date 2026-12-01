@@ -4,7 +4,7 @@ import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
 import { API_BASE_URL, SUNDAY_WORSHIP_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
-import { SERMON_CATEGORIES, formatSermonDate } from "../utils/sermon.js";
+import { SERMON_CATEGORIES, formatSermonDate, sermonDownloadUrl } from "../utils/sermon.js";
 
 export default function SermonDetail() {
   const { id } = useParams();
@@ -64,13 +64,18 @@ export default function SermonDetail() {
             <audio controls src={fileUrl(sermon.audioUrl)} className="hc-sermon-audio" />
 
             <div className="hc-sermon-files">
-              <a href={fileUrl(sermon.audioUrl)} download className="hc-sermon-download">
+              <a href={sermonDownloadUrl(API_BASE_URL, sermon.id, "audio")} className="hc-sermon-download">
                 녹음 파일(MP3) 다운로드 →
               </a>
               {sermon.pdfUrl && (
-                <a href={fileUrl(sermon.pdfUrl)} target="_blank" rel="noreferrer" className="hc-sermon-download">
-                  설교 정리본(PDF) 보기 →
-                </a>
+                <>
+                  <a href={sermonDownloadUrl(API_BASE_URL, sermon.id, "pdf")} className="hc-sermon-download">
+                    설교 정리본(PDF) 다운로드 →
+                  </a>
+                  <a href={fileUrl(sermon.pdfUrl)} target="_blank" rel="noreferrer" className="hc-sermon-download">
+                    PDF 바로 보기 →
+                  </a>
+                </>
               )}
             </div>
           </>

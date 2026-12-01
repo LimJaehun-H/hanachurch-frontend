@@ -1909,6 +1909,9 @@ button.hc-nav-parent {
   border-radius: 4px;
 }
 .hc-sermon-badge--pdf { color: var(--danger); border-color: currentColor; }
+a.hc-sermon-badge { text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s; }
+a.hc-sermon-badge:hover { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--danger); }
 
 /* 모바일: 표 → 카드 */
 @media (max-width: 720px) {

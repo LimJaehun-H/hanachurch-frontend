@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config.js";
-import { formatSermonDate } from "../utils/sermon.js";
+import { formatSermonDate, sermonDownloadUrl } from "../utils/sermon.js";
 
 // 말씀 목록: 번호 | 날짜 | 제목 | 본문 | 목회자 | 첨부 (모바일에서는 카드 형태)
 export default function SermonList({ category }) {
@@ -42,8 +42,25 @@ export default function SermonList({ category }) {
             <td className="hc-sermon-col-scripture">{s.scripture || "-"}</td>
             <td className="hc-sermon-col-preacher">{s.preacher || "-"}</td>
             <td className="hc-sermon-col-files">
-              <span className="hc-sermon-badge">MP3</span>
-              {s.pdfUrl && <span className="hc-sermon-badge hc-sermon-badge--pdf">PDF</span>}
+              {/* 누르면 상세로 가지 않고 바로 다운로드 */}
+              <a
+                href={sermonDownloadUrl(API_BASE_URL, s.id, "audio")}
+                className="hc-sermon-badge"
+                title="녹음 파일 다운로드"
+                onClick={(e) => e.stopPropagation()}
+              >
+                MP3
+              </a>
+              {s.pdfUrl && (
+                <a
+                  href={sermonDownloadUrl(API_BASE_URL, s.id, "pdf")}
+                  className="hc-sermon-badge hc-sermon-badge--pdf"
+                  title="설교 정리본 다운로드"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  PDF
+                </a>
+              )}
             </td>
           </tr>
         ))}

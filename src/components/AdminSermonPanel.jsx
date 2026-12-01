@@ -11,6 +11,9 @@ const CATEGORY_LABELS = {
 
 const CUSTOM_PREACHER = "__custom__"; // 목록에 없는 분 (직접 입력)
 
+// 보관 개수 제한 (백엔드 SermonCategory.keepLimit 과 같게). 넘으면 가장 오래된 말씀부터 자동 삭제
+const KEEP_LIMITS = { DAWN: 20 };
+
 const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -96,6 +99,15 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
       return;
     }
 
+    // 보관 개수를 넘으면 지워질 말씀을 미리 알려 줌
+    const limit = KEEP_LIMITS[category];
+    const list = sermons[category] || [];
+    if (!editing && limit && list.length >= limit) {
+      const removed = [...list].sort((a, b) => a.number - b.number).slice(0, list.length - limit + 1);
+      const names = removed.map((s) => `${s.number}번 "${s.title}"`).join("\n");
+      if (!window.confirm(`${CATEGORY_LABELS[category]}는 최근 ${limit}개만 보관합니다.\n올리면 아래 말씀이 자동으로 삭제되고, 번호는 1번부터 다시 매겨집니다.\n\n${names}\n\n계속할까요?`)) return;
+    }
+
     const formData = new FormData();
     if (!editing) formData.append("category", category);
     formData.append("preachedAt", form.preachedAt);
@@ -129,7 +141,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
   };
 
   const handleDelete = async (s) => {
-    if (!window.confirm(`${CATEGORY_LABELS[s.category]} ${s.number}번 "${s.title}" 말씀을 삭제할까요?\n삭제해도 다른 말씀의 번호는 바뀌지 않습니다.`)) return;
+    if (!window.confirm(`${CATEGORY_LABELS[s.category]} ${s.number}번 "${s.title}" 말씀을 삭제할까요?\n${KEEP_LIMITS[s.category] ? "남은 말씀의 번호는 1번부터 다시 매겨집니다." : "삭제해도 다른 말씀의 번호는 바뀌지 않습니다."}`)) return;
     try {
       const res = await authFetch(token, `/api/sermons/${s.id}`, { method: "DELETE" });
       if (!res.ok) throw new Error();
@@ -145,7 +157,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
     <>
       <AdminSection
         title={editing ? `말씀 수정 (${CATEGORY_LABELS[editing.category]} ${editing.number}번)` : "새 말씀 올리기"}
-        desc={editing ? "파일은 새로 고른 것만 바뀝니다. 고르지 않으면 기존 파일이 그대로 남습니다." : "번호는 예배별로 자동으로 붙습니다."}
+        desc={editing ? "파일은 새로 고른 것만 바뀝니다. 고르지 않으면 기존 파일이 그대로 남습니다." : "번호는 예배별로 자동으로 붙습니다. 새벽예배는 최근 20개만 보관되고, 넘으면 가장 오래된 말씀부터 자동으로 지워지며 번호는 항상 1~20으로 다시 매겨집니다."}
       >
         <form onSubmit={handleSubmit}>
           <AdminFieldTable>
@@ -265,7 +277,12 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
       </AdminSection>
 
       {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
-        <AdminSection key={value} title={label} count={sermons[value]?.length}>
+        <AdminSection
+          key={value}
+          title={label}
+          count={sermons[value]?.length}
+          desc={KEEP_LIMITS[value] ? `최근 ${KEEP_LIMITS[value]}개까지 보관 (넘으면 오래된 것부터 자동 삭제, 번호는 1~${KEEP_LIMITS[value]}으로 다시 매김)` : null}
+        >
           <AdminList
             loading={sermons[value] === null}
             empty={sermons[value]?.length === 0}
