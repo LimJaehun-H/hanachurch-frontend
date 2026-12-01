@@ -4,8 +4,8 @@ import { loadPdfjs, PDFJS_CDN } from "../utils/pdfToImages.js";
 // 말씀 정리본을 다운로드 없이 한 쪽씩 넘기며 보는 뷰어 (녹음을 들으면서 볼 수 있게 같은 화면 안에서)
 // - pages(쪽 사진 주소 목록)가 있으면 사진으로 보여 줌 → 지금 쪽 사진 한 장만 받아서 휴대폰에서도 빠름
 // - 사진이 없는 예전 말씀은 PDF를 직접 그려서 보여 줌 (느림, 관리자가 PDF를 다시 올리면 사진으로 바뀜)
-// - 쪽 넘기기: 이전/다음 버튼, 키보드 ←/→, 휴대폰은 좌우로 밀기 (확대하지 않았을 때)
-// - 확대/축소: 휴대폰은 두 손가락 벌리기·오므리기, 두 번 탭(2배 ↔ 원래), 컴퓨터는 －/＋ 버튼
+// - 쪽 넘기기: 이전/다음 버튼만 (컴퓨터는 키보드 ←/→도). 밀어서 넘기기는 없음
+// - 확대/축소: 휴대폰은 미리보기 안에서 두 손가락 벌리기·오므리기, 컴퓨터는 －/＋ 버튼
 //   확대한 상태에서는 끌어서 이동. 쪽을 넘기면 원래 크기로
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
@@ -19,7 +19,6 @@ export default function SermonPdfViewer({ pages, url }) {
   const [zoom, setZoom] = useState(NO_ZOOM);
   const contentRef = useRef(null);
   const gesture = useRef({});
-  const lastTap = useRef(0);
 
   // 다른 말씀으로 바뀌었을 때만 처음 쪽으로 (pages는 화면을 그릴 때마다 새 배열이라 주소 글자로 비교)
   const pagesKey = useImages ? pages.join("|") : "";
@@ -73,13 +72,7 @@ export default function SermonPdfViewer({ pages, url }) {
     if (t.length === 2) {
       gesture.current = { mode: "pinch", startDist: dist(t), startZoom: zoom };
     } else if (t.length === 1) {
-      gesture.current = {
-        mode: "one",
-        sx: t[0].clientX,
-        sy: t[0].clientY,
-        startZoom: zoom,
-        moved: false,
-      };
+      gesture.current = { mode: "one", sx: t[0].clientX, sy: t[0].clientY, startZoom: zoom };
     }
   };
 
@@ -93,35 +86,12 @@ export default function SermonPdfViewer({ pages, url }) {
     } else if (g.mode === "one" && t.length === 1) {
       const dx = t[0].clientX - g.sx;
       const dy = t[0].clientY - g.sy;
-      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) g.moved = true;
       if (g.startZoom.s > 1) setZoom(clampZoom(g.startZoom.s, g.startZoom.x + dx, g.startZoom.y + dy)); // 확대 중: 끌어서 이동
     }
   };
 
   const onTouchEnd = (e) => {
-    const g = gesture.current;
-    if (g.mode === "pinch") {
-      if (e.touches.length === 0) gesture.current = {};
-      return;
-    }
-    if (g.mode !== "one") return;
-    gesture.current = {};
-    const dx = e.changedTouches[0].clientX - g.sx;
-    const dy = e.changedTouches[0].clientY - g.sy;
-
-    // 두 번 탭: 2배 ↔ 원래 크기
-    if (!g.moved) {
-      const now = Date.now();
-      if (now - lastTap.current < 300) {
-        setZoom((z) => (z.s > 1 ? NO_ZOOM : clampZoom(2, 0, 0)));
-        lastTap.current = 0;
-      } else {
-        lastTap.current = now;
-      }
-      return;
-    }
-    // 확대하지 않았을 때 좌우로 밀면 쪽 넘기기
-    if (g.startZoom.s === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    if (e.touches.length === 0) gesture.current = {};
   };
 
   // ---- 컴퓨터: 확대 중 마우스로 끌어서 이동 ----
@@ -185,7 +155,7 @@ export default function SermonPdfViewer({ pages, url }) {
           )}
         </div>
       </div>
-      <p className="hc-pdfv-hint">두 손가락으로 벌리면 확대, 두 번 탭하면 2배로 볼 수 있어요.</p>
+      <p className="hc-pdfv-hint">두 손가락으로 벌리면 확대, 오므리면 축소돼요. 쪽은 위의 이전/다음 버튼으로 넘겨요.</p>
     </section>
   );
 }
