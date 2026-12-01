@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { API_BASE_URL, SERMON_PREACHERS } from "../config.js";
 import { authFetch } from "../utils/auth.js";
-import { pdfToImages } from "../utils/pdfToImages.js";
 import { AdminSection, AdminField, AdminFieldTable, AdminFormActions, AdminStatus, AdminList, AdminRow, formatDate } from "./AdminUI.jsx";
 
 const CATEGORY_LABELS = {
@@ -121,18 +120,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
 
     setSaving(true);
     try {
-      // 정리본 PDF는 쪽마다 사진으로 바꿔 같이 올림 → 교인 화면에서는 사진만 받아서 휴대폰에서도 빨리 보임
-      if (pdfFile) {
-        formData.append("pdfFile", pdfFile);
-        setStatus({ ok: true, msg: "정리본을 쪽마다 사진으로 바꾸는 중…" });
-        const pages = await pdfToImages(pdfFile, {
-          targetWidth: 1600,
-          quality: 0.8,
-          onProgress: (n, total) => setStatus({ ok: true, msg: `정리본을 사진으로 바꾸는 중… (${n}/${total}쪽)` }),
-        });
-        pages.forEach((page) => formData.append("pdfPages", page));
-        setStatus({ ok: true, msg: "올리는 중…" });
-      }
+      if (pdfFile) formData.append("pdfFile", pdfFile);
 
       const res = await authFetch(token, editing ? `/api/sermons/${editing.id}` : "/api/sermons", {
         method: editing ? "PUT" : "POST",
@@ -147,7 +135,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
       resetForm();
     } catch (err) {
       if (err.message === "AUTH_EXPIRED") return onAuthExpired();
-      setStatus({ ok: false, msg: err.message || "PDF를 사진으로 바꾸지 못했습니다. 다른 PDF로 다시 시도해 주세요." });
+      setStatus({ ok: false, msg: err.message });
     } finally {
       setSaving(false);
     }
@@ -258,13 +246,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
             </AdminField>
             <AdminField
               label="정리본 PDF"
-              hint={
-                (editing?.pdfUrl
-                  ? editing.pdfPages?.length
-                    ? "현재 PDF가 있습니다. 바꿀 때만 새로 고르세요."
-                    : "현재 PDF가 있지만 빠른 보기용 사진이 없습니다. 같은 PDF를 다시 골라 저장하면 휴대폰에서도 빨리 보입니다."
-                  : "선택 입력입니다.") + " 올릴 때 쪽마다 사진으로 자동 변환되어, 교인 화면에서 빠르게 넘겨 볼 수 있습니다."
-              }
+              hint={editing?.pdfUrl ? "현재 PDF가 있습니다. 바꿀 때만 새로 고르세요." : "선택 입력입니다. 교인 화면에서 PDF로 다운로드할 수 있습니다."}
             >
               <input
                 key={`pdf-${fileInputKey}`}

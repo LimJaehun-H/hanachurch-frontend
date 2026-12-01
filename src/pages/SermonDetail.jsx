@@ -3,7 +3,6 @@ import { useParams, Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
-import SermonPdfViewer from "../components/SermonPdfViewer.jsx";
 import { API_BASE_URL, SUNDAY_WORSHIP_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
 import { SERMON_CATEGORIES, formatSermonDate, sermonDownloadUrl } from "../utils/sermon.js";
 
@@ -60,14 +59,6 @@ export default function SermonDetail() {
 
             {sermon.content?.trim() && (
               <p className="hc-notice-detail-content">{sermon.content}</p>
-            )}
-
-            {/* 정리본 PDF가 있을 때만: 녹음 바 위에서 페이지를 넘겨 보며 들을 수 있게 (새 창 없이 이 페이지 안에서) */}
-            {sermon.pdfUrl && (
-              <SermonPdfViewer
-                pages={(sermon.pdfPages || []).map(fileUrl)}
-                url={fileUrl(sermon.pdfUrl)}
-              />
             )}
 
             <audio controls src={fileUrl(sermon.audioUrl)} className="hc-sermon-audio" />
