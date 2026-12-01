@@ -1,16 +1,16 @@
 // 관리자가 올린 PDF 주보를 페이지별 JPG로 바꾼다.
 // 휴대폰 브라우저는 PDF를 잘 못 보여주므로, 이미지로 올려 바로 보이게 하기 위함.
-// pdf.js는 용량이 커서 PDF를 변환할 때만 불러온다 (교인용 화면에는 포함되지 않음).
+// pdf.js는 용량이 커서 필요할 때만 불러온다 (PDF 변환, 말씀 정리본 보기).
 
 const PDFJS_VERSION = "6.4.299"; // package.json의 pdfjs-dist 버전과 맞출 것
-const PDFJS_CDN = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}`;
+export const PDFJS_CDN = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}`;
 
 const TARGET_WIDTH = 2000; // 한 쪽 이미지의 가로 픽셀 (작은 글씨도 확대해서 읽히도록)
 const QUALITY = 0.85; // JPG 화질
 
 let pdfjsPromise = null;
 
-function loadPdfjs() {
+export function loadPdfjs() {
   if (!pdfjsPromise) {
     pdfjsPromise = Promise.all([
       import("pdfjs-dist"),
