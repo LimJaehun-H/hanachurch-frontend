@@ -92,8 +92,10 @@ export default function MyPage() {
   const handleWithdraw = async (e) => {
     e.preventDefault();
     if (withdrawing) return;
-    if (!withdrawPassword) {
-      setWithdrawError("비밀번호를 입력해주세요.");
+    // 카카오로 가입한 계정은 비밀번호가 없어서 '탈퇴' 확인 문구로 재확인
+    const kakaoOnly = !!me?.kakaoOnly;
+    if (kakaoOnly ? withdrawPassword.trim() !== "탈퇴" : !withdrawPassword) {
+      setWithdrawError(kakaoOnly ? "확인을 위해 '탈퇴'를 입력해주세요." : "비밀번호를 입력해주세요.");
       return;
     }
     if (!window.confirm("정말 탈퇴하시겠습니까? 탈퇴 후에는 되돌릴 수 없습니다.")) return;
@@ -104,7 +106,7 @@ export default function MyPage() {
       const res = await memberAuthFetch(`${API_BASE_URL}/api/members/me/withdraw`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: withdrawPassword }),
+        body: JSON.stringify(kakaoOnly ? { confirmText: withdrawPassword.trim() } : { password: withdrawPassword }),
       });
       if (handleAuthError(res)) return;
       if (!res.ok) {
@@ -207,12 +209,20 @@ export default function MyPage() {
                 </ul>
 
                 <div className="hc-auth-field">
-                  <label className="hc-auth-label" htmlFor="withdrawPassword">비밀번호 확인</label>
+                  <label className="hc-auth-label" htmlFor="withdrawPassword">
+                    {me?.kakaoOnly ? "확인 문구 입력" : "비밀번호 확인"}
+                  </label>
+                  {me?.kakaoOnly && (
+                    <p className="hc-mypage-withdraw-help">
+                      카카오로 가입한 계정은 비밀번호가 없습니다. 확인을 위해 아래 칸에 <strong>탈퇴</strong>라고 입력해주세요.
+                    </p>
+                  )}
                   <input
                     id="withdrawPassword"
-                    type="password"
+                    type={me?.kakaoOnly ? "text" : "password"}
                     className="hc-auth-input"
-                    autoComplete="current-password"
+                    autoComplete={me?.kakaoOnly ? "off" : "current-password"}
+                    placeholder={me?.kakaoOnly ? "탈퇴" : undefined}
                     value={withdrawPassword}
                     onChange={(e) => setWithdrawPassword(e.target.value)}
                     disabled={withdrawing}

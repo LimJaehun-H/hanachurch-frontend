@@ -2870,6 +2870,7 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
   text-decoration: underline;
   cursor: pointer;
 }
+.hc-mypage-withdraw-help { margin: 0 0 8px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
 .hc-mypage-withdraw-notice {
   margin: 0 0 20px;
   padding-left: 18px;
