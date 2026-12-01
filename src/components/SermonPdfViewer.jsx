@@ -4,15 +4,22 @@ import { loadPdfjs, PDFJS_CDN } from "../utils/pdfToImages.js";
 // 말씀 정리본을 다운로드 없이 한 쪽씩 넘기며 보는 뷰어 (녹음을 들으면서 볼 수 있게 같은 화면 안에서)
 // - pages(쪽 사진 주소 목록)가 있으면 사진으로 보여 줌 → 지금 쪽 사진 한 장만 받아서 휴대폰에서도 빠름
 // - 사진이 없는 예전 말씀은 PDF를 직접 그려서 보여 줌 (느림, 관리자가 PDF를 다시 올리면 사진으로 바뀜)
-// - 이전/다음 버튼, 키보드 ←/→, 휴대폰은 좌우로 밀어서 넘기기
-// - 기본은 "화면 맞춤"(한 쪽이 화면에 다 들어옴), "크게 보기"는 가로를 꽉 채움
+// - 쪽 넘기기: 이전/다음 버튼, 키보드 ←/→, 휴대폰은 좌우로 밀기 (확대하지 않았을 때)
+// - 확대/축소: 휴대폰은 두 손가락 벌리기·오므리기, 두 번 탭(2배 ↔ 원래), 컴퓨터는 －/＋ 버튼
+//   확대한 상태에서는 끌어서 이동. 쪽을 넘기면 원래 크기로
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+const NO_ZOOM = { s: 1, x: 0, y: 0 };
+
 export default function SermonPdfViewer({ pages, url }) {
   const useImages = Array.isArray(pages) && pages.length > 0;
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(useImages ? pages.length : 0);
-  const [fitWidth, setFitWidth] = useState(false);
   const [error, setError] = useState(false);
-  const touchStartX = useRef(null);
+  const [zoom, setZoom] = useState(NO_ZOOM);
+  const contentRef = useRef(null);
+  const gesture = useRef({});
+  const lastTap = useRef(0);
 
   // 다른 말씀으로 바뀌었을 때만 처음 쪽으로 (pages는 화면을 그릴 때마다 새 배열이라 주소 글자로 비교)
   const pagesKey = useImages ? pages.join("|") : "";
@@ -22,10 +29,29 @@ export default function SermonPdfViewer({ pages, url }) {
     setTotal(useImages ? pagesKey.split("|").length : 0);
   }, [useImages, pagesKey, url]);
 
+  // 쪽이 바뀌면 확대 원래대로
+  useEffect(() => setZoom(NO_ZOOM), [page, pagesKey]);
+
   const go = useCallback(
     (delta) => setPage((p) => Math.min(Math.max(1, p + delta), total || 1)),
     [total]
   );
+
+  // 확대된 내용이 화면 밖으로 너무 나가지 않게 이동 범위 제한
+  const clampZoom = useCallback((s, x, y) => {
+    const scale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s));
+    const el = contentRef.current;
+    if (!el || scale === 1) return { s: scale, x: 0, y: 0 };
+    const maxX = (el.offsetWidth * (scale - 1)) / 2;
+    const maxY = (el.offsetHeight * (scale - 1)) / 2;
+    return {
+      s: scale,
+      x: Math.min(maxX, Math.max(-maxX, x)),
+      y: Math.min(maxY, Math.max(-maxY, y)),
+    };
+  }, []);
+
+  const zoomBy = (factor) => setZoom((z) => clampZoom(z.s * factor, z.x * factor, z.y * factor));
 
   // 키보드 ←/→ (입력칸에서 타이핑 중일 때는 무시)
   useEffect(() => {
@@ -39,19 +65,84 @@ export default function SermonPdfViewer({ pages, url }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [total, go]);
 
+  // ---- 휴대폰 손가락 동작 ----
+  const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+
   const onTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
+    const t = e.touches;
+    if (t.length === 2) {
+      gesture.current = { mode: "pinch", startDist: dist(t), startZoom: zoom };
+    } else if (t.length === 1) {
+      gesture.current = {
+        mode: "one",
+        sx: t[0].clientX,
+        sy: t[0].clientY,
+        startZoom: zoom,
+        moved: false,
+      };
+    }
   };
+
+  const onTouchMove = (e) => {
+    const g = gesture.current;
+    const t = e.touches;
+    if (g.mode === "pinch" && t.length === 2) {
+      const ratio = dist(t) / g.startDist;
+      const s = g.startZoom.s * ratio;
+      setZoom(clampZoom(s, g.startZoom.x * ratio, g.startZoom.y * ratio));
+    } else if (g.mode === "one" && t.length === 1) {
+      const dx = t[0].clientX - g.sx;
+      const dy = t[0].clientY - g.sy;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) g.moved = true;
+      if (g.startZoom.s > 1) setZoom(clampZoom(g.startZoom.s, g.startZoom.x + dx, g.startZoom.y + dy)); // 확대 중: 끌어서 이동
+    }
+  };
+
   const onTouchEnd = (e) => {
-    if (touchStartX.current == null) return;
-    const dx = e.changedTouches[0].clientX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+    const g = gesture.current;
+    if (g.mode === "pinch") {
+      if (e.touches.length === 0) gesture.current = {};
+      return;
+    }
+    if (g.mode !== "one") return;
+    gesture.current = {};
+    const dx = e.changedTouches[0].clientX - g.sx;
+    const dy = e.changedTouches[0].clientY - g.sy;
+
+    // 두 번 탭: 2배 ↔ 원래 크기
+    if (!g.moved) {
+      const now = Date.now();
+      if (now - lastTap.current < 300) {
+        setZoom((z) => (z.s > 1 ? NO_ZOOM : clampZoom(2, 0, 0)));
+        lastTap.current = 0;
+      } else {
+        lastTap.current = now;
+      }
+      return;
+    }
+    // 확대하지 않았을 때 좌우로 밀면 쪽 넘기기
+    if (g.startZoom.s === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  };
+
+  // ---- 컴퓨터: 확대 중 마우스로 끌어서 이동 ----
+  const onMouseDown = (e) => {
+    if (zoom.s === 1) return;
+    e.preventDefault();
+    const start = { x: e.clientX, y: e.clientY, z: zoom };
+    const move = (ev) => setZoom(clampZoom(start.z.s, start.z.x + ev.clientX - start.x, start.z.y + ev.clientY - start.y));
+    const up = () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("mouseup", up);
+    };
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up);
   };
 
   if (error) {
     return <p className="hc-pdfv-error">정리본을 불러오지 못했습니다. 아래 다운로드 버튼으로 받아 보세요.</p>;
   }
+
+  const zoomed = zoom.s > 1;
 
   return (
     <section className="hc-pdfv" aria-label="설교 정리본">
@@ -66,22 +157,35 @@ export default function SermonPdfViewer({ pages, url }) {
             다음 ›
           </button>
         </div>
-        <button type="button" className="hc-pdfv-fit" onClick={() => setFitWidth((v) => !v)} disabled={!total}>
-          {fitWidth ? "화면 맞춤" : "크게 보기"}
-        </button>
+        <div className="hc-pdfv-zoom">
+          <button type="button" onClick={() => zoomBy(1 / 1.5)} disabled={!total || !zoomed} aria-label="축소">－</button>
+          <button type="button" className="hc-pdfv-zoom-value" onClick={() => setZoom(NO_ZOOM)} disabled={!zoomed} title="원래 크기로">
+            {Math.round(zoom.s * 100)}%
+          </button>
+          <button type="button" onClick={() => zoomBy(1.5)} disabled={!total || zoom.s >= MAX_ZOOM} aria-label="확대">＋</button>
+        </div>
       </div>
 
       <div
-        className={`hc-pdfv-stage ${fitWidth ? "hc-pdfv-stage--wide" : ""}`}
+        className={`hc-pdfv-stage ${zoomed ? "hc-pdfv-stage--zoomed" : ""}`}
         onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
+        onMouseDown={onMouseDown}
       >
-        {useImages ? (
-          <ImagePage pages={pages} page={page} onError={() => setError(true)} />
-        ) : (
-          <PdfCanvasPage url={url} page={page} fitWidth={fitWidth} onLoad={setTotal} onError={() => setError(true)} />
-        )}
+        <div
+          ref={contentRef}
+          className="hc-pdfv-content"
+          style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.s})` }}
+        >
+          {useImages ? (
+            <ImagePage pages={pages} page={page} onError={() => setError(true)} />
+          ) : (
+            <PdfCanvasPage url={url} page={page} fitWidth={false} onLoad={setTotal} onError={() => setError(true)} />
+          )}
+        </div>
       </div>
+      <p className="hc-pdfv-hint">두 손가락으로 벌리면 확대, 두 번 탭하면 2배로 볼 수 있어요.</p>
     </section>
   );
 }
