@@ -35,7 +35,9 @@ export default function KakaoSignup() {
 
   const [checked, setChecked] = useState(() => Object.fromEntries(AGREEMENT_ITEMS.map((i) => [i.key, false])));
   const [name, setName] = useState(kakao?.name || "");
-  const [birthDate, setBirthDate] = useState("");
+  // 생년월일: 카카오가 줬으면 그대로(수정 불가), 안 줬으면 직접 입력
+  const birthFromKakao = kakao?.birthDate || "";
+  const [birthDate, setBirthDate] = useState(birthFromKakao);
 
   const phoneFromKakao = kakao?.phoneNumber || "";
   const [phoneNumber, setPhoneNumber] = useState(phoneFromKakao);
@@ -187,15 +189,24 @@ export default function KakaoSignup() {
 
           <div className="hc-auth-field">
             <label className="hc-auth-label" htmlFor="kbirth">생년월일</label>
-            <input
-              id="kbirth"
-              className="hc-auth-input"
-              inputMode="numeric"
-              maxLength={8}
-              placeholder="YYYYMMDD (예: 19990101)"
-              value={birthDate}
-              onChange={(e) => setBirthDate(e.target.value.replace(/[^0-9]/g, ""))}
-            />
+            {birthFromKakao ? (
+              <input
+                id="kbirth"
+                className="hc-auth-input"
+                value={`${birthFromKakao.slice(0, 4)}.${birthFromKakao.slice(4, 6)}.${birthFromKakao.slice(6, 8)}`}
+                disabled
+              />
+            ) : (
+              <input
+                id="kbirth"
+                className="hc-auth-input"
+                inputMode="numeric"
+                maxLength={8}
+                placeholder="YYYYMMDD (예: 19990101)"
+                value={birthDate}
+                onChange={(e) => setBirthDate(e.target.value.replace(/[^0-9]/g, ""))}
+              />
+            )}
           </div>
 
           <div className="hc-auth-field">

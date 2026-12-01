@@ -4,6 +4,7 @@ import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import { API_BASE_URL } from "../config.js";
 import { getMemberToken, clearMemberSession, memberAuthFetch } from "../utils/memberAuth.js";
+import { getKakaoConfig, startKakaoLogin } from "../utils/kakao.js";
 
 // 01012345678 → 010-****-5678
 function maskPhone(phone) {
@@ -92,10 +93,21 @@ export default function MyPage() {
   const handleWithdraw = async (e) => {
     e.preventDefault();
     if (withdrawing) return;
-    // 카카오로 가입한 계정은 비밀번호가 없어서 '탈퇴' 확인 문구로 재확인
-    const kakaoOnly = !!me?.kakaoOnly;
-    if (kakaoOnly ? withdrawPassword.trim() !== "탈퇴" : !withdrawPassword) {
-      setWithdrawError(kakaoOnly ? "확인을 위해 '탈퇴'를 입력해주세요." : "비밀번호를 입력해주세요.");
+    // 카카오로 가입한 계정: 카카오 로그인 화면에서 다시 본인 확인 → 돌아오면(/login/kakao) 탈퇴 + 카카오 연결 끊기
+    if (me?.kakaoOnly) {
+      if (!window.confirm("정말 탈퇴하시겠습니까? 탈퇴 후에는 되돌릴 수 없습니다.\n\n본인 확인을 위해 카카오 로그인 화면으로 이동합니다.")) return;
+      setWithdrawing(true);
+      const config = await getKakaoConfig();
+      if (!config.enabled || !config.clientId) {
+        setWithdrawing(false);
+        setWithdrawError("지금은 카카오 본인 확인을 할 수 없습니다. 교회 사무실에 탈퇴를 요청해주세요.");
+        return;
+      }
+      startKakaoLogin(config.clientId, { purpose: "withdraw" });
+      return;
+    }
+    if (!withdrawPassword) {
+      setWithdrawError("비밀번호를 입력해주세요.");
       return;
     }
     if (!window.confirm("정말 탈퇴하시겠습니까? 탈퇴 후에는 되돌릴 수 없습니다.")) return;
@@ -106,7 +118,7 @@ export default function MyPage() {
       const res = await memberAuthFetch(`${API_BASE_URL}/api/members/me/withdraw`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(kakaoOnly ? { confirmText: withdrawPassword.trim() } : { password: withdrawPassword }),
+        body: JSON.stringify({ password: withdrawPassword }),
       });
       if (handleAuthError(res)) return;
       if (!res.ok) {
@@ -148,8 +160,9 @@ export default function MyPage() {
                   <dd>{me.name}</dd>
                 </div>
                 <div className="hc-mypage-row">
-                  <dt>아이디</dt>
-                  <dd>{me.loginId}</dd>
+                  <dt>{me.kakaoOnly ? "로그인" : "아이디"}</dt>
+                  {/* 카카오로 가입한 계정은 내부 번호(kakao_…) 대신 "카카오 계정"으로 표시 */}
+                  <dd>{me.kakaoOnly ? <span className="hc-mypage-kakao-badge">카카오 계정</span> : me.loginId}</dd>
                 </div>
                 <div className="hc-mypage-row">
                   <dt>전화번호</dt>
@@ -208,26 +221,25 @@ export default function MyPage() {
                   </li>
                 </ul>
 
-                <div className="hc-auth-field">
-                  <label className="hc-auth-label" htmlFor="withdrawPassword">
-                    {me?.kakaoOnly ? "확인 문구 입력" : "비밀번호 확인"}
-                  </label>
-                  {me?.kakaoOnly && (
-                    <p className="hc-mypage-withdraw-help">
-                      카카오로 가입한 계정은 비밀번호가 없습니다. 확인을 위해 아래 칸에 <strong>탈퇴</strong>라고 입력해주세요.
-                    </p>
-                  )}
-                  <input
-                    id="withdrawPassword"
-                    type={me?.kakaoOnly ? "text" : "password"}
-                    className="hc-auth-input"
-                    autoComplete={me?.kakaoOnly ? "off" : "current-password"}
-                    placeholder={me?.kakaoOnly ? "탈퇴" : undefined}
-                    value={withdrawPassword}
-                    onChange={(e) => setWithdrawPassword(e.target.value)}
-                    disabled={withdrawing}
-                  />
-                </div>
+                {me?.kakaoOnly ? (
+                  <p className="hc-mypage-withdraw-help">
+                    카카오로 가입한 계정입니다. <strong>탈퇴하기</strong>를 누르면 카카오 로그인 화면에서 본인 확인을 한 번 더 한 뒤
+                    탈퇴되며, 카카오 계정과 하나교회의 연결도 함께 끊어집니다.
+                  </p>
+                ) : (
+                  <div className="hc-auth-field">
+                    <label className="hc-auth-label" htmlFor="withdrawPassword">비밀번호 확인</label>
+                    <input
+                      id="withdrawPassword"
+                      type="password"
+                      className="hc-auth-input"
+                      autoComplete="current-password"
+                      value={withdrawPassword}
+                      onChange={(e) => setWithdrawPassword(e.target.value)}
+                      disabled={withdrawing}
+                    />
+                  </div>
+                )}
 
                 {withdrawError && <p className="hc-auth-error">{withdrawError}</p>}
 
@@ -245,7 +257,7 @@ export default function MyPage() {
                     취소
                   </button>
                   <button type="submit" className="hc-mypage-withdraw-submit" disabled={withdrawing}>
-                    {withdrawing ? "처리 중..." : "탈퇴하기"}
+                    {withdrawing ? "처리 중..." : me?.kakaoOnly ? "카카오로 확인 후 탈퇴하기" : "탈퇴하기"}
                   </button>
                 </div>
               </form>
