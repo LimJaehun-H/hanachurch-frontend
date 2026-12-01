@@ -30,7 +30,8 @@ export function isPdf(file) {
   return file?.type === "application/pdf" || /\.pdf$/i.test(file?.name || "");
 }
 
-export async function pdfToImages(file) {
+// options: targetWidth(가로 픽셀), quality(JPG 화질), onProgress(현재 쪽, 전체 쪽)
+export async function pdfToImages(file, { targetWidth = TARGET_WIDTH, quality = QUALITY, onProgress } = {}) {
   const pdfjs = await loadPdfjs();
   const loadingTask = pdfjs.getDocument({
     data: new Uint8Array(await file.arrayBuffer()),
@@ -50,7 +51,7 @@ export async function pdfToImages(file) {
     for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
       const page = await pdf.getPage(pageNo);
       const baseViewport = page.getViewport({ scale: 1 });
-      const viewport = page.getViewport({ scale: TARGET_WIDTH / baseViewport.width });
+      const viewport = page.getViewport({ scale: targetWidth / baseViewport.width });
 
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(viewport.width);
@@ -63,11 +64,12 @@ export async function pdfToImages(file) {
       await page.render({ canvas, canvasContext: ctx, viewport }).promise;
       page.cleanup();
 
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", QUALITY));
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
       if (!blob) throw new Error("이미지 변환에 실패했습니다.");
       images.push(new File([blob], `${base}-${pageNo}.jpg`, { type: "image/jpeg" }));
 
       canvas.width = canvas.height = 0; // 메모리 정리
+      onProgress?.(pageNo, pdf.numPages);
     }
   } finally {
     loadingTask.destroy(); // 문서와 작업 스레드 정리

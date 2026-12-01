@@ -63,7 +63,12 @@ export default function SermonDetail() {
             )}
 
             {/* 정리본 PDF가 있을 때만: 녹음 바 위에서 페이지를 넘겨 보며 들을 수 있게 (새 창 없이 이 페이지 안에서) */}
-            {sermon.pdfUrl && <SermonPdfViewer url={fileUrl(sermon.pdfUrl)} />}
+            {sermon.pdfUrl && (
+              <SermonPdfViewer
+                pages={(sermon.pdfPages || []).map(fileUrl)}
+                url={fileUrl(sermon.pdfUrl)}
+              />
+            )}
 
             <audio controls src={fileUrl(sermon.audioUrl)} className="hc-sermon-audio" />
 

@@ -1,101 +1,27 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { loadPdfjs, PDFJS_CDN } from "../utils/pdfToImages.js";
 
-// 말씀 정리본 PDF를 다운로드 없이 페이지를 넘기며 보는 뷰어
-// - 녹음을 들으면서 볼 수 있게 같은 화면에 표시 (페이지를 넘겨도 녹음은 계속 재생)
-// - 기본은 "화면 맞춤": 한 쪽이 화면에 다 들어오게. "가로 맞춤"으로 바꾸면 크게 보기
+// 말씀 정리본을 다운로드 없이 한 쪽씩 넘기며 보는 뷰어 (녹음을 들으면서 볼 수 있게 같은 화면 안에서)
+// - pages(쪽 사진 주소 목록)가 있으면 사진으로 보여 줌 → 지금 쪽 사진 한 장만 받아서 휴대폰에서도 빠름
+// - 사진이 없는 예전 말씀은 PDF를 직접 그려서 보여 줌 (느림, 관리자가 PDF를 다시 올리면 사진으로 바뀜)
 // - 이전/다음 버튼, 키보드 ←/→, 휴대폰은 좌우로 밀어서 넘기기
-export default function SermonPdfViewer({ url }) {
-  const [pdf, setPdf] = useState(null);
+// - 기본은 "화면 맞춤"(한 쪽이 화면에 다 들어옴), "크게 보기"는 가로를 꽉 채움
+export default function SermonPdfViewer({ pages, url }) {
+  const useImages = Array.isArray(pages) && pages.length > 0;
   const [page, setPage] = useState(1);
-  const [error, setError] = useState(false);
+  const [total, setTotal] = useState(useImages ? pages.length : 0);
   const [fitWidth, setFitWidth] = useState(false);
-  const [rendering, setRendering] = useState(false);
-  const wrapRef = useRef(null);
-  const canvasRef = useRef(null);
-  const renderTaskRef = useRef(null);
+  const [error, setError] = useState(false);
   const touchStartX = useRef(null);
-  const [wrapWidth, setWrapWidth] = useState(0);
 
-  // PDF 불러오기 (pdf.js는 이때 처음 내려받음)
+  // 다른 말씀으로 바뀌었을 때만 처음 쪽으로 (pages는 화면을 그릴 때마다 새 배열이라 주소 글자로 비교)
+  const pagesKey = useImages ? pages.join("|") : "";
   useEffect(() => {
-    let cancelled = false;
-    let task = null;
-    setPdf(null);
     setPage(1);
     setError(false);
+    setTotal(useImages ? pagesKey.split("|").length : 0);
+  }, [useImages, pagesKey, url]);
 
-    loadPdfjs()
-      .then((pdfjs) => {
-        if (cancelled) return;
-        task = pdfjs.getDocument({
-          url,
-          cMapUrl: `${PDFJS_CDN}/cmaps/`,
-          cMapPacked: true,
-          standardFontDataUrl: `${PDFJS_CDN}/standard_fonts/`,
-        });
-        return task.promise;
-      })
-      .then((doc) => {
-        if (!cancelled && doc) setPdf(doc);
-      })
-      .catch(() => {
-        if (!cancelled) setError(true);
-      });
-
-    return () => {
-      cancelled = true;
-      task?.destroy();
-    };
-  }, [url]);
-
-  // 영역 너비가 바뀌면(화면 회전, 창 크기) 다시 그림
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setWrapWidth(Math.floor(entry.contentRect.width)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [pdf]);
-
-  // 현재 페이지 그리기
-  useEffect(() => {
-    if (!pdf || !wrapWidth || !canvasRef.current) return;
-    let cancelled = false;
-
-    pdf.getPage(page).then((p) => {
-      if (cancelled) return;
-      const base = p.getViewport({ scale: 1 });
-      // 화면 맞춤: 가로와 (화면 높이 - 여백) 중 작은 쪽에 맞춤 / 가로 맞춤: 가로에만 맞춤
-      const maxHeight = Math.max(320, window.innerHeight - 180);
-      const scale = fitWidth
-        ? wrapWidth / base.width
-        : Math.min(wrapWidth / base.width, maxHeight / base.height);
-      // 고해상도 화면(레티나)에서도 선명하게: 픽셀은 ratio배로 그리고 화면에는 원래 크기로 보여 줌
-      const ratio = window.devicePixelRatio || 1;
-      const viewport = p.getViewport({ scale: scale * ratio });
-
-      const canvas = canvasRef.current;
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      canvas.style.width = `${Math.floor(viewport.width / ratio)}px`;
-      canvas.style.height = `${Math.floor(viewport.height / ratio)}px`;
-
-      renderTaskRef.current?.cancel();
-      setRendering(true);
-      const task = p.render({ canvas, canvasContext: canvas.getContext("2d"), viewport });
-      renderTaskRef.current = task;
-      task.promise
-        .then(() => !cancelled && setRendering(false))
-        .catch(() => {}); // 페이지를 빨리 넘기면 이전 그리기는 취소됨 (정상)
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [pdf, page, wrapWidth, fitWidth]);
-
-  const total = pdf?.numPages || 0;
   const go = useCallback(
     (delta) => setPage((p) => Math.min(Math.max(1, p + delta), total || 1)),
     [total]
@@ -103,7 +29,7 @@ export default function SermonPdfViewer({ url }) {
 
   // 키보드 ←/→ (입력칸에서 타이핑 중일 때는 무시)
   useEffect(() => {
-    if (!pdf) return;
+    if (!total) return;
     const onKey = (e) => {
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
       if (e.key === "ArrowLeft") go(-1);
@@ -111,7 +37,7 @@ export default function SermonPdfViewer({ url }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [pdf, go]);
+  }, [total, go]);
 
   const onTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
@@ -132,27 +58,129 @@ export default function SermonPdfViewer({ url }) {
       <div className="hc-pdfv-toolbar">
         <span className="hc-pdfv-label">설교 정리본</span>
         <div className="hc-pdfv-nav">
-          <button type="button" onClick={() => go(-1)} disabled={!pdf || page <= 1} aria-label="이전 페이지">
+          <button type="button" onClick={() => go(-1)} disabled={!total || page <= 1} aria-label="이전 페이지">
             ‹ 이전
           </button>
-          <span className="hc-pdfv-count">{pdf ? `${page} / ${total}` : "불러오는 중…"}</span>
-          <button type="button" onClick={() => go(1)} disabled={!pdf || page >= total} aria-label="다음 페이지">
+          <span className="hc-pdfv-count">{total ? `${page} / ${total}` : "불러오는 중…"}</span>
+          <button type="button" onClick={() => go(1)} disabled={!total || page >= total} aria-label="다음 페이지">
             다음 ›
           </button>
         </div>
-        <button type="button" className="hc-pdfv-fit" onClick={() => setFitWidth((v) => !v)} disabled={!pdf}>
+        <button type="button" className="hc-pdfv-fit" onClick={() => setFitWidth((v) => !v)} disabled={!total}>
           {fitWidth ? "화면 맞춤" : "크게 보기"}
         </button>
       </div>
 
       <div
-        ref={wrapRef}
-        className={`hc-pdfv-stage ${rendering ? "hc-pdfv-stage--busy" : ""}`}
+        className={`hc-pdfv-stage ${fitWidth ? "hc-pdfv-stage--wide" : ""}`}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
-        {pdf ? <canvas ref={canvasRef} className="hc-pdfv-canvas" /> : <div className="hc-pdfv-placeholder" />}
+        {useImages ? (
+          <ImagePage pages={pages} page={page} onError={() => setError(true)} />
+        ) : (
+          <PdfCanvasPage url={url} page={page} fitWidth={fitWidth} onLoad={setTotal} onError={() => setError(true)} />
+        )}
       </div>
     </section>
+  );
+}
+
+// 사진 모드: 지금 쪽만 보여 주고, 앞뒤 쪽은 미리 받아 둠 (넘길 때 바로 보이게)
+function ImagePage({ pages, page, onError }) {
+  useEffect(() => {
+    [page - 1, page + 1].forEach((n) => {
+      if (n >= 1 && n <= pages.length) {
+        const img = new Image();
+        img.src = pages[n - 1];
+      }
+    });
+  }, [pages, page]);
+
+  return (
+    <img
+      key={pages[page - 1]}
+      src={pages[page - 1]}
+      alt={`정리본 ${page}쪽`}
+      className="hc-pdfv-img"
+      draggable={false}
+      onError={onError}
+    />
+  );
+}
+
+// PDF 모드 (사진이 없는 예전 말씀): pdf.js로 지금 쪽을 그림
+function PdfCanvasPage({ url, page, fitWidth, onLoad, onError }) {
+  const [pdf, setPdf] = useState(null);
+  const [width, setWidth] = useState(0);
+  const boxRef = useRef(null);
+  const canvasRef = useRef(null);
+  const renderTaskRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let task = null;
+    setPdf(null);
+    loadPdfjs()
+      .then((pdfjs) => {
+        if (cancelled) return;
+        task = pdfjs.getDocument({
+          url,
+          cMapUrl: `${PDFJS_CDN}/cmaps/`,
+          cMapPacked: true,
+          standardFontDataUrl: `${PDFJS_CDN}/standard_fonts/`,
+        });
+        return task.promise;
+      })
+      .then((doc) => {
+        if (cancelled || !doc) return;
+        setPdf(doc);
+        onLoad(doc.numPages);
+      })
+      .catch(() => !cancelled && onError());
+    return () => {
+      cancelled = true;
+      task?.destroy();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [url]);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!pdf || !width || !canvasRef.current) return;
+    let cancelled = false;
+    pdf.getPage(page).then((p) => {
+      if (cancelled) return;
+      const base = p.getViewport({ scale: 1 });
+      const maxHeight = Math.max(320, window.innerHeight - 180);
+      const scale = fitWidth ? width / base.width : Math.min(width / base.width, maxHeight / base.height);
+      const ratio = window.devicePixelRatio || 1;
+      const viewport = p.getViewport({ scale: scale * ratio });
+      const canvas = canvasRef.current;
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.width = `${Math.floor(viewport.width / ratio)}px`;
+      canvas.style.height = `${Math.floor(viewport.height / ratio)}px`;
+      renderTaskRef.current?.cancel();
+      const task = p.render({ canvas, canvasContext: canvas.getContext("2d"), viewport });
+      renderTaskRef.current = task;
+      task.promise.catch(() => {}); // 빨리 넘기면 이전 그리기는 취소됨 (정상)
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pdf, page, width, fitWidth]);
+
+  return (
+    <div ref={boxRef} className="hc-pdfv-canvasbox">
+      {pdf ? <canvas ref={canvasRef} className="hc-pdfv-canvas" /> : <div className="hc-pdfv-placeholder" />}
+    </div>
   );
 }
