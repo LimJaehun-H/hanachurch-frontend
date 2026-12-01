@@ -62,10 +62,10 @@ export default function SermonDetail() {
               <p className="hc-notice-detail-content">{sermon.content}</p>
             )}
 
-            <audio controls src={fileUrl(sermon.audioUrl)} className="hc-sermon-audio" />
-
-            {/* 정리본 PDF가 있을 때만: 녹음을 들으면서 페이지를 넘겨 볼 수 있게 */}
+            {/* 정리본 PDF가 있을 때만: 녹음 바 위에서 페이지를 넘겨 보며 들을 수 있게 (새 창 없이 이 페이지 안에서) */}
             {sermon.pdfUrl && <SermonPdfViewer url={fileUrl(sermon.pdfUrl)} />}
+
+            <audio controls src={fileUrl(sermon.audioUrl)} className="hc-sermon-audio" />
 
             <div className="hc-sermon-files">
               <a href={sermonDownloadUrl(API_BASE_URL, sermon.id, "audio")} className="hc-sermon-download">

@@ -1982,6 +1982,7 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
 .hc-pdfv-stage--busy .hc-pdfv-canvas { opacity: 0.6; transition: opacity 0.1s; }
 .hc-pdfv-placeholder { width: 100%; height: 60vh; }
 .hc-pdfv-error { margin-top: 24px; font-size: 14px; color: var(--ink-soft); }
+.hc-pdfv + .hc-sermon-audio { margin-top: 16px; } /* PDF 바로 아래 녹음 바는 붙여서 */
 @media (max-width: 720px) {
   .hc-pdfv-toolbar { flex-wrap: wrap; padding: 10px; }
   .hc-pdfv-label { display: none; }
