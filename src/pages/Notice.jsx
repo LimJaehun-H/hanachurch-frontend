@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import NewBadge from "../components/NewBadge.jsx";
 import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
@@ -43,7 +44,10 @@ export default function Notice() {
               {pageItems.map((n) => (
                 <li key={n.id} className="hc-list-item">
                   <Link to={`/notice/${n.id}`} className="hc-list-row">
-                    <span className="hc-list-title">{n.title}</span>
+                    <span className="hc-list-title">
+                      {n.title}
+                      {n.id === notices[0].id && <NewBadge />}
+                    </span>
                     {n.createdAt && <span className="hc-list-meta">{formatDate(n.createdAt)}</span>}
                   </Link>
                 </li>

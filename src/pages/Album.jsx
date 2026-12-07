@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import NewBadge from "../components/NewBadge.jsx";
 import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
@@ -65,7 +66,10 @@ export default function Album() {
                       <div className="hc-album-thumb-empty" />
                     )}
                   </div>
-                  <p className="hc-album-card-title">{a.title}</p>
+                  <p className="hc-album-card-title">
+                    {a.title}
+                    {a.id === albums[0]?.id && <NewBadge />}
+                  </p>
                   <p className="hc-album-card-meta">{formatDate(a.createdAt)}</p>
                 </Link>
               ))}

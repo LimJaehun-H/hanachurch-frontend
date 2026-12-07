@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_BASE_URL } from "../config.js";
 import { useScrollReveal } from "../hooks/useScrollReveal.js";
+import NewBadge from "./NewBadge.jsx";
 
 export default function HomeRecentBoards() {
   const [bulletins, setBulletins] = useState(null);
@@ -41,7 +42,10 @@ export default function HomeRecentBoards() {
                   style={{ transitionDelay: visible ? `${i * 60}ms` : "0ms" }}
                 >
                   <Link to={`/bulletin/${b.id}`} className="hc-recent-list-row">
-                    <span className="hc-recent-list-title">{b.title}</span>
+                    <span className="hc-recent-list-title">
+                      {b.title}
+                      {i === 0 && <NewBadge />}
+                    </span>
                     <span className="hc-recent-list-date">{formatDate(b.serviceDate)}</span>
                   </Link>
                 </li>
@@ -66,7 +70,10 @@ export default function HomeRecentBoards() {
                   style={{ transitionDelay: visible ? `${i * 60}ms` : "0ms" }}
                 >
                   <Link to={`/sermon/${s.id}`} className="hc-recent-list-row">
-                    <span className="hc-recent-list-title">{s.title}</span>
+                    <span className="hc-recent-list-title">
+                      {s.title}
+                      {i === 0 && <NewBadge />}
+                    </span>
                     <span className="hc-recent-list-date">{formatDate(s.preachedAt || s.createdAt)}</span>
                   </Link>
                 </li>

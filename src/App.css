@@ -818,14 +818,21 @@ button.hc-nav-parent {
   font-weight: 700;
   color: var(--ink);
 }
-.hc-bulletin-badge {
+/* 가장 최신 글 "N" 표시 (주보·공지·말씀·앨범 공통) */
+.hc-new-badge {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
   background: #B3261E;
   color: #FFF;
   font-size: 10px;
   font-weight: 700;
-  padding: 2px 6px;
+  line-height: 1.4;
+  padding: 1px 5px;
   border-radius: 3px;
+  white-space: nowrap;
 }
+.hc-bulletin-title-row .hc-new-badge { margin-left: 0; }
 .hc-bulletin-date {
   display: block;
   margin-top: 6px;

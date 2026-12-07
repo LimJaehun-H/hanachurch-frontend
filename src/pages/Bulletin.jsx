@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import NewBadge from "../components/NewBadge.jsx";
 import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
@@ -62,7 +63,7 @@ export default function Bulletin() {
                     <span className="hc-bulletin-info">
                       <span className="hc-bulletin-title-row">
                         <span className="hc-bulletin-title">{b.title}</span>
-                        {index === 0 && <span className="hc-bulletin-badge">N</span>}
+                        {index === 0 && <NewBadge />}
                       </span>
                       <span className="hc-bulletin-date">{formatDate(b.serviceDate)}</span>
                     </span>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config.js";
 import { formatSermonDate, sermonDownloadUrl } from "../utils/sermon.js";
+import NewBadge from "./NewBadge.jsx";
 
 // 말씀 목록: 번호 | 날짜 | 제목 | 본문 | 목회자 | 첨부 (모바일에서는 카드 형태)
 export default function SermonList({ category }) {
@@ -32,12 +33,13 @@ export default function SermonList({ category }) {
         </tr>
       </thead>
       <tbody>
-        {sermons.map((s) => (
+        {sermons.map((s, index) => (
           <tr key={s.id} className="hc-sermon-row" onClick={() => navigate(`/sermon/${s.id}`)}>
             <td className="hc-sermon-col-no">{s.number}</td>
             <td className="hc-sermon-col-date">{formatSermonDate(s.preachedAt || s.createdAt)}</td>
             <td className="hc-sermon-col-title">
               <Link to={`/sermon/${s.id}`} onClick={(e) => e.stopPropagation()}>{s.title}</Link>
+              {index === 0 && <NewBadge />}
             </td>
             <td className="hc-sermon-col-scripture">{s.scripture || "-"}</td>
             <td className="hc-sermon-col-preacher">{s.preacher || "-"}</td>
