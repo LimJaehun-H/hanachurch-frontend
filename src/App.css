@@ -930,6 +930,7 @@ button.hc-nav-parent {
   --h: 1; /* 좌우·위 팔이 그려진 정도 (0~1, 스크롤에 따라 About.jsx가 바꿈) */
   --v: 1; /* 아래 기둥이 그려진 정도 */
   --arm: 30%;
+  --right-arm: 72%; /* 오른쪽 팔 길이 (오른쪽 칸 폭 기준). 4사분면 글의 오른쪽 끝도 여기에 맞춤 */
   /* 처음(맨 위) 십자가: 제목 오른쪽 아래 모서리에 붙은 작은 낫표 같은 십자가
      좌우 팔은 같은 길이, 위 팔은 짧게, 아래 기둥은 조금 길게 */
   --start-arm: 12px;
@@ -983,7 +984,7 @@ button.hc-nav-parent {
 .hc-about-cross-q1::before {
   left: 0;
   bottom: calc(var(--cross-w) / -2);
-  width: calc(var(--start-arm) + (72% - var(--start-arm)) * var(--h));
+  width: calc(var(--start-arm) + (var(--right-arm) - var(--start-arm)) * var(--h));
   height: var(--cross-w);
 }
 /* 아래 기둥 (길게, 끝은 부드럽게 사라짐) */
@@ -1011,7 +1012,8 @@ button.hc-nav-parent {
   margin: 0;
 }
 .hc-about-cross-q4 {
-  padding: 64px 0 24px 56px;
+  /* 오른쪽 여백 = 100% - 오른쪽 팔 길이 → 글의 오른쪽 끝이 가로선 오른쪽 끝과 같은 세로줄에 옴 */
+  padding: 64px calc(100% - var(--right-arm)) 24px 56px;
   text-align: left;
 }
 
@@ -1072,6 +1074,8 @@ button.hc-nav-parent {
   word-break: keep-all;
 }
 .hc-about-story p:last-child { margin-bottom: 0; }
+/* 줄 끝을 가로선 끝에 반듯하게 맞춤 (양쪽 정렬) */
+.hc-about-story p { text-align: justify; }
 
 /* 핵심 비전 */
 .hc-about-core {
@@ -1141,7 +1145,7 @@ button.hc-nav-parent {
     font-size: 21px;
     white-space: nowrap; /* 칸이 좁아도 한 줄로 (넘치면 왼쪽 여백 쪽으로) */
   }
-  .hc-about-cross-q4 { padding: 32px 0 0 18px; }
+  .hc-about-cross-q4 { padding: 32px 0 0 18px; } /* 휴대폰은 칸이 좁아서 가로선 끝까지가 아니라 화면 끝까지 */
   .hc-about-verse { margin-bottom: 40px; padding-top: 24px; }
   .hc-about-verse::before { font-size: 64px; top: -10px; left: -4px; }
   .hc-about-verse-text { font-size: 21px; }
