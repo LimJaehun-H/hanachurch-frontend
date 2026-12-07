@@ -51,8 +51,37 @@ function useCrossDraw() {
   return [sectionRef, pillarRef];
 }
 
+// PC: 십자가 오른쪽 가로선을 핵심 비전 한 줄의 오른쪽 끝까지 (글 폭이 핵심 비전 기준이라 셋이 한 세로줄에 맞음)
+// 휴대폰(760px 이하)은 CSS 기본값(오른쪽 칸의 72%)
+function useRightArmToCore(sectionRef) {
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const core = section?.querySelector(".hc-about-core-list");
+    const q1 = section?.querySelector(".hc-about-cross-q1");
+    if (!section || !core || !q1) return;
+
+    const update = () => {
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        section.style.removeProperty("--right-arm");
+        return;
+      }
+      const left = q1.getBoundingClientRect().left;
+      const right = core.getBoundingClientRect().right;
+      const width = Math.min(q1.getBoundingClientRect().width, right - left);
+      section.style.setProperty("--right-arm", `${Math.round(width)}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(section);
+    ro.observe(core);
+    document.fonts?.ready.then(update); // 글꼴이 늦게 들어오면 폭이 바뀌므로 한 번 더
+    return () => ro.disconnect();
+  }, [sectionRef]);
+}
+
 export default function About() {
   const [crossRef, pillarRef] = useCrossDraw();
+  useRightArmToCore(crossRef);
   const [contentBgUrl, setContentBgUrl] = useState(null); // 기본 사진은 서버에 없을 때만 (깜빡임 방지)
   const [bgRef, bgVisible] = useScrollReveal(0.05);
 
