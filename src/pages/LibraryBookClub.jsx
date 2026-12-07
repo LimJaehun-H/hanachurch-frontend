@@ -19,7 +19,7 @@ export default function LibraryBookClub() {
   const isUpcoming = current && current.meetingDate >= todayString();
 
   return (
-    <LibraryPageShell title="이번 달 독서모임">
+    <LibraryPageShell title="독서모임">
       {clubs === null && <p className="hc-loading">불러오는 중…</p>}
       {clubs && !current && <div className="hc-empty">아직 등록된 독서모임 안내가 없습니다.</div>}
 

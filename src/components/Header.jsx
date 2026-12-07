@@ -217,11 +217,11 @@ export default function Header({ variant = "solid" }) {
 
           <div className={`hc-nav-item ${openIdx === 3 ? "hc-nav-item--open" : ""}`}>
             <button type="button" className="hc-nav-parent" onClick={() => toggleSection(3)}>
-              책마실 작은도서관<span className="hc-nav-caret" aria-hidden="true" />
+              책마실 도서관<span className="hc-nav-caret" aria-hidden="true" />
             </button>
             <div className="hc-nav-dropdown">
-              <Link to="/library">도서관 소개</Link>
-              <Link to="/library/book-club">이번 달 독서모임</Link>
+              <Link to="/library">책마실 도서관은</Link>
+              <Link to="/library/book-club">독서모임</Link>
               <Link to="/library/new-books">신간 소개</Link>
             </div>
           </div>

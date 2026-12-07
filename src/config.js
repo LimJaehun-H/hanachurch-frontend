@@ -222,10 +222,10 @@ export const NAV_GROUPS = [
     ],
   },
   {
-    label: "책마실 작은도서관",
+    label: "책마실 도서관",
     items: [
-      { label: "도서관 소개", to: "/library" },
-      { label: "이번 달 독서모임", to: "/library/book-club" },
+      { label: "책마실 도서관은", to: "/library" },
+      { label: "독서모임", to: "/library/book-club" },
       { label: "신간 소개", to: "/library/new-books" },
     ],
   },
@@ -263,8 +263,8 @@ export const SITE_IMAGE_GROUPS = [
   { key: "bulletin_hero", label: "교회주보 배너", type: "single", section: "교회주보", page: "/bulletin" },
   { key: "album_hero", label: "교회앨범 배너", type: "single", section: "교회앨범", page: "/album" },
 
-  // 책마실 작은도서관 (세 페이지가 같은 배너를 씀)
-  { key: "library_hero", label: "책마실 작은도서관 배너", type: "single", section: "책마실 작은도서관", page: "/library" },
+  // 책마실 도서관 (세 페이지가 같은 배너를 씀)
+  { key: "library_hero", label: "책마실 도서관 배너", type: "single", section: "책마실 도서관", page: "/library" },
 
   // 오시는 길 / 온라인 헌금
   { key: "location_hero", label: "오시는길 배너", type: "single", section: "오시는 길", page: "/location" },

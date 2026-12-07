@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "../config.js";
 
-// 책마실 작은도서관 공통 도구
+// 책마실 도서관 공통 도구
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 

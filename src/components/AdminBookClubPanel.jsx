@@ -149,7 +149,7 @@ export default function AdminBookClubPanel({ token, onAuthExpired }) {
               <input className="hc-adm-input" type="text" placeholder="예: 오후 7시 30분" value={form.meetingTime} onChange={setField("meetingTime")} maxLength={50} />
             </AdminField>
             <AdminField label="장소">
-              <input className="hc-adm-input" type="text" placeholder="예: 하나교회 1층 책마실 작은도서관" value={form.place} onChange={setField("place")} maxLength={100} />
+              <input className="hc-adm-input" type="text" placeholder="예: 하나교회 1층 책마실 도서관" value={form.place} onChange={setField("place")} maxLength={100} />
             </AdminField>
             <AdminField label="책 제목" required>
               <input className="hc-adm-input" type="text" value={form.bookTitle} onChange={setField("bookTitle")} maxLength={200} />
