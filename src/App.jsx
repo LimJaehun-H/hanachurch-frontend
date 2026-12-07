@@ -30,6 +30,9 @@ import KakaoCallback from "./pages/KakaoCallback.jsx";
 import KakaoSignup from "./pages/KakaoSignup.jsx";
 import MyPage from "./pages/MyPage.jsx";
 import Privacy from "./pages/Privacy.jsx";
+import Library from "./pages/Library.jsx";
+import LibraryBookClub from "./pages/LibraryBookClub.jsx";
+import LibraryNewBooks from "./pages/LibraryNewBooks.jsx";
 
 // 교회부서는 조직도 라이브러리(d3)가 들어가서, 들어갈 때만 불러옴
 const Ministry = lazy(() => import("./pages/Ministry.jsx"));
@@ -71,6 +74,9 @@ export default function App() {
           <Route path="/signup/kakao" element={<KakaoSignup />} />
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/library" element={<Library />} />
+          <Route path="/library/book-club" element={<LibraryBookClub />} />
+          <Route path="/library/new-books" element={<LibraryNewBooks />} />
         </Routes>
       </PageTransition>
     </>

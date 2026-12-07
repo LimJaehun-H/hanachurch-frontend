@@ -215,6 +215,17 @@ export default function Header({ variant = "solid" }) {
             </div>
           </div>
 
+          <div className={`hc-nav-item ${openIdx === 3 ? "hc-nav-item--open" : ""}`}>
+            <button type="button" className="hc-nav-parent" onClick={() => toggleSection(3)}>
+              책마실 작은도서관<span className="hc-nav-caret" aria-hidden="true" />
+            </button>
+            <div className="hc-nav-dropdown">
+              <Link to="/library">도서관 소개</Link>
+              <Link to="/library/book-club">이번 달 독서모임</Link>
+              <Link to="/library/new-books">신간 소개</Link>
+            </div>
+          </div>
+
           {/* 온라인 헌금: 기능은 그대로 두고 메뉴에서만 숨김 (다시 열 때 이 주석을 풀고 App.jsx의 경로도 되살리기)
           <div className="hc-nav-item">
             <Link to="/offering" className="hc-nav-parent">

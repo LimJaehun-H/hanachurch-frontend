@@ -11,6 +11,8 @@ import AdminBulletinSmsPanel from "../components/AdminBulletinSmsPanel.jsx";
 import AdminHomePopupPanel from "../components/AdminHomePopupPanel.jsx";
 import AdminMinistryPhotoPanel from "../components/AdminMinistryPhotoPanel.jsx";
 import AdminMemberPanel from "../components/AdminMemberPanel.jsx";
+import AdminBookClubPanel from "../components/AdminBookClubPanel.jsx";
+import AdminNewBookPanel from "../components/AdminNewBookPanel.jsx";
 import { API_BASE_URL } from "../config.js";
 import "../admin.css";
 
@@ -27,6 +29,14 @@ const MENU = [
           { key: "bulletin", label: "주보 관리", desc: "주보 파일(PDF 또는 사진)을 올립니다. PDF는 쪽마다 사진으로 바뀌어 휴대폰에서도 바로 보입니다." },
           { key: "sermon", label: "말씀 관리", desc: "주일예배, 새벽예배, 금요심야예배 말씀 녹음 파일을 올립니다." },
           { key: "album", label: "앨범 관리", desc: "행사 사진을 앨범으로 묶어 올립니다." },
+        ],
+      },
+      {
+        group: "library",
+        label: "책마실 작은도서관",
+        items: [
+          { key: "bookclub", label: "독서모임 관리", desc: "매달 독서모임의 날짜·장소·책을 등록합니다. 홈페이지 '이번 달 독서모임'에 보입니다." },
+          { key: "newbook", label: "신간 관리", desc: "새로 들어온 책을 표지와 함께 등록합니다. 홈페이지 '신간 소개'에 입고 달별로 보입니다." },
         ],
       },
       { key: "bulletinsms", label: "주보 문자 발송", desc: "주보 사진을 문자 수신에 동의한 성도님께 문자(MMS)로 보냅니다." },
@@ -80,6 +90,8 @@ const PANELS = {
   siteimage: AdminSiteImagePanel,
   ministryphoto: AdminMinistryPhotoPanel,
   members: AdminMemberPanel,
+  bookclub: AdminBookClubPanel,
+  newbook: AdminNewBookPanel,
 };
 
 function Caret() {

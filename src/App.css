@@ -3416,3 +3416,152 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
   height: 1px;
   background: var(--line);
 }
+
+/* ---------- 책마실 작은도서관 (독서모임 · 신간) ---------- */
+.hc-lib-content {
+  margin-top: 40px;
+}
+.hc-lib-club {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: 32px;
+  background: var(--paper-tint);
+  border-radius: 8px;
+}
+.hc-lib-club-cover img,
+.hc-lib-book-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  background: var(--line);
+}
+.hc-lib-cover-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  padding: 16px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-align: center;
+  word-break: keep-all;
+}
+.hc-lib-club-label {
+  margin: 0 0 8px;
+  color: #B8860B;
+  font-size: 14px;
+  font-weight: 700;
+}
+.hc-lib-club-title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.hc-lib-club-byline {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.hc-lib-club-info {
+  margin: 24px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.hc-lib-club-info > div {
+  display: flex;
+  gap: 16px;
+  font-size: 16px;
+}
+.hc-lib-club-info dt {
+  flex: 0 0 40px;
+  color: var(--ink-soft);
+}
+.hc-lib-club-info dd {
+  margin: 0;
+  font-weight: 600;
+}
+.hc-lib-club-guidance {
+  margin: 20px 0 0;
+  white-space: pre-wrap;
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+.hc-lib-past,
+.hc-lib-batch {
+  margin-top: 56px;
+}
+.hc-lib-batch:first-of-type {
+  margin-top: 0;
+}
+.hc-lib-section-title {
+  display: flex;
+  align-items: center;
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+.hc-lib-section-count {
+  margin-left: 8px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+.hc-lib-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 32px 24px;
+}
+.hc-lib-book-title {
+  margin: 12px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.hc-lib-book-meta {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.hc-lib-more {
+  margin-top: 40px;
+  text-align: center;
+}
+.hc-lib-more button {
+  padding: 10px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .hc-lib-club {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+  .hc-lib-club-cover {
+    width: 160px;
+    margin: 0 auto;
+  }
+  .hc-lib-club-title { font-size: 22px; }
+  .hc-lib-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+}

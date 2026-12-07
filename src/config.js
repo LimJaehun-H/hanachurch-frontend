@@ -131,6 +131,7 @@ export const LOCATION_HERO_IMAGE_URL = null;
 export const ALBUM_HERO_IMAGE_URL = null;
 export const ABOUT_HERO_IMAGE_URL = null;
 export const OFFERING_HERO_IMAGE_URL = null;
+export const LIBRARY_HERO_IMAGE_URL = null;
 
 // 교회소개 본문("교회소개 / 준비중입니다..." 영역) 뒤에 깔리는 고정 배경 사진
 // 스크롤해도 이 사진 자체는 움직이지 않고, 그 위로 텍스트만 스크롤됩니다
@@ -220,6 +221,14 @@ export const NAV_GROUPS = [
       { label: "교회앨범", to: "/album" },
     ],
   },
+  {
+    label: "책마실 작은도서관",
+    items: [
+      { label: "도서관 소개", to: "/library" },
+      { label: "이번 달 독서모임", to: "/library/book-club" },
+      { label: "신간 소개", to: "/library/new-books" },
+    ],
+  },
 ];
 // 어떤 자리(groupKey)들이 있고, 각각 단일형인지 갤러리형인지 정의
 // deletable: 단일형인데 비워둘 수도 있는 자리면 true (관리자에 삭제 버튼 표시)
@@ -253,6 +262,9 @@ export const SITE_IMAGE_GROUPS = [
   { key: "notice_hero", label: "교회공지 배너", type: "single", section: "교회소식", page: "/notice" },
   { key: "bulletin_hero", label: "교회주보 배너", type: "single", section: "교회주보", page: "/bulletin" },
   { key: "album_hero", label: "교회앨범 배너", type: "single", section: "교회앨범", page: "/album" },
+
+  // 책마실 작은도서관 (세 페이지가 같은 배너를 씀)
+  { key: "library_hero", label: "책마실 작은도서관 배너", type: "single", section: "책마실 작은도서관", page: "/library" },
 
   // 오시는 길 / 온라인 헌금
   { key: "location_hero", label: "오시는길 배너", type: "single", section: "오시는 길", page: "/location" },
