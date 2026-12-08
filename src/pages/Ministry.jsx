@@ -47,11 +47,28 @@ export default function Ministry() {
             <span className="hc-location-divider-label">Ministry</span>
             <span className="hc-location-divider-line" />
           </div>
-          <p className="hc-ministry-lead">
-            {view === "chart"
-              ? "교회를 위해 섬기는 부서와 팀입니다. 이름을 누르면 소개를 볼 수 있습니다."
-              : "하나교회를 누르면 부서가, 부서를 누르면 하위 팀이 펼쳐집니다. 끌어서 둘러보고, 두 손가락으로 확대해 보세요."}
-          </p>
+          {/* Good Works / 부서 맵 두 보기 모두 같은 글 (마 26:10) */}
+          <div className="hc-ministry-lead">
+            <p>
+              마태복음 26장 10절에서 예수님은 말씀하십니다.
+              <strong className="hc-ministry-lead-verse">“이 여자가 내게 좋은 일을 하였느니라.”</strong>
+            </p>
+            <p>
+              그날, 그 여인의 헌신은<br />
+              누군가에겐 과해 보였고,<br />
+              누군가에겐 이해되지 않는 선택이었습니다.<br />
+              그러나 주님은 그 행동을 꾸짖지 않으시고,<br />
+              조용히 이렇게 불러 주셨습니다.
+            </p>
+            <p>
+              <strong className="hc-ministry-lead-key">“좋은 일.”</strong>
+              좋은 일이란,<br />
+              완벽해서가 아니라 사랑에서 시작된 일입니다.<br />
+              크기보다 방향이,<br />
+              결과보다 마음이 주님을 향해 있을 때<br />
+              그 일은 ‘좋은 일’이 됩니다.
+            </p>
+          </div>
         </div>
 
         <div className="gw-tabs" role="tablist" aria-label="보기 방식">

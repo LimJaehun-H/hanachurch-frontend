@@ -15,9 +15,32 @@
 }
 .hc-ministry-lead {
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.8;
   color: var(--ink-soft);
   word-break: keep-all;
+}
+.hc-ministry-lead p {
+  margin: 0;
+}
+.hc-ministry-lead p + p {
+  margin-top: 22px;
+}
+/* 말씀 구절과 "좋은 일." 은 따로 한 줄로 크게 */
+.hc-ministry-lead-verse,
+.hc-ministry-lead-key {
+  display: block;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+}
+.hc-ministry-lead-verse {
+  margin-top: 6px;
+  font-size: 20px;
+}
+.hc-ministry-lead-key {
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: #B8860B;
 }
 
 /* 조직도 무대 */
@@ -327,6 +350,8 @@
   .hc-ministry-page { padding: 44px 16px 80px; }
   .hc-ministry-title { font-size: 30px; }
   .hc-ministry-lead { font-size: 14.5px; }
+  .hc-ministry-lead-verse { font-size: 17px; }
+  .hc-ministry-lead-key { font-size: 16px; }
   .hc-ministry-stage {
     margin-top: 24px;
     height: 72vh;
