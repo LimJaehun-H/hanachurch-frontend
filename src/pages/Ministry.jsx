@@ -50,8 +50,8 @@ export default function Ministry() {
           {/* Good Works / 부서 맵 두 보기 모두 같은 글 (마 26:10) */}
           <div className="hc-ministry-lead">
             <p>
-              마태복음 26장 10절에서 예수님은 말씀하십니다.
-              <strong className="hc-ministry-lead-verse">“이 여자가 내게 좋은 일을 하였느니라.”</strong>
+              마태복음 26장 10절에서 예수님은 말씀하십니다.<br />
+              “이 여자가 내게 좋은 일을 하였느니라.”
             </p>
             <p>
               그날, 그 여인의 헌신은 누군가에겐 과해 보였고, 누군가에겐 이해되지 않는 선택이었습니다. 그러나 주님은 그 행동을 꾸짖지 않으시고, 조용히 이렇게 불러 주셨습니다.

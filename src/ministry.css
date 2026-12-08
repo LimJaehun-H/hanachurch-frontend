@@ -25,17 +25,7 @@
 .hc-ministry-lead p + p {
   margin-top: 22px;
 }
-/* 말씀 구절은 따로 한 줄로 크게 */
-.hc-ministry-lead-verse {
-  display: block;
-  font-family: 'Pretendard', sans-serif;
-  font-weight: 700;
-  color: var(--ink);
-}
-.hc-ministry-lead-verse {
-  margin-top: 6px;
-  font-size: 20px;
-}
+
 
 /* 조직도 무대 */
 .hc-ministry-stage {
@@ -344,7 +334,6 @@
   .hc-ministry-page { padding: 44px 16px 80px; }
   .hc-ministry-title { font-size: 30px; }
   .hc-ministry-lead { font-size: 14.5px; }
-  .hc-ministry-lead-verse { font-size: 17px; }
   .hc-ministry-stage {
     margin-top: 24px;
     height: 72vh;
