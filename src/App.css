@@ -1158,6 +1158,32 @@ button.hc-nav-parent {
   color: var(--ink-soft);
   word-break: keep-all;
 }
+/* 핵심 비전 아래 오른쪽 서명 (교회 이름 / 담임목사) */
+.hc-about-signature {
+  margin: 40px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+  font-family: 'Pretendard', sans-serif;
+  word-break: keep-all;
+}
+.hc-about-signature-church {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.hc-about-signature-pastor {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .hc-about-signature { margin-top: 28px; }
+  .hc-about-signature-church { font-size: 13px; }
+  .hc-about-signature-pastor { font-size: 16px; }
+}
 /* 넓은 화면: 핵심 비전 설명을 한 줄로 */
 @media (min-width: 1024px) {
   .hc-about-core-desc { white-space: nowrap; }

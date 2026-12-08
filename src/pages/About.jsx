@@ -172,6 +172,10 @@ export default function About() {
                     <span className="hc-about-core-desc">섬김과 선교로 세상을 품는 교회</span>
                   </li>
                 </ol>
+                <p className="hc-about-signature">
+                  <span className="hc-about-signature-church">기독교대한감리회 하나교회</span>
+                  <span className="hc-about-signature-pastor">담임목사 이경신</span>
+                </p>
               </div>
             </div>
           </section>
