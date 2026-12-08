@@ -95,6 +95,23 @@ export const WORSHIP_SCHEDULE = [
 
 ];
 
+// 오시는 길 페이지 지도 아래 "교통 안내" (문구만 바꾸면 화면에 그대로 반영됩니다)
+export const LOCATION_TRANSIT = {
+  subway: {
+    line: "서해선",
+    station: "선부역",
+    walk: "교회까지 도보 약 8분",
+    guide: "역에서 나와 화정로 방향으로 이동하시면 됩니다.",
+    // 환승 안내 (서해선 → 4호선)
+    transferLine: "4호선",
+    transferNote: "선부역은 서해선 전철역이며, 초지역에서 4호선으로 환승할 수 있습니다.",
+  },
+  bus: [
+    { stop: "군자주공14단지", stopNo: "18234", routes: ["9-1", "101"], walk: "도보 약 1~2분" },
+    { stop: "군자주공12단지", stopNo: "18232", routes: ["9-1", "101"], walk: "도보 약 1~2분" },
+  ],
+};
+
 export const CHURCH_INFO = {
   name: "하나교회",
   denomination: "기독교대한감리회",

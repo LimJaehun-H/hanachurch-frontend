@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
-import { API_BASE_URL, CHURCH_INFO, MAP_CONFIG, LOCATION_HERO_IMAGE_URL } from "../config.js";
+import { API_BASE_URL, CHURCH_INFO, MAP_CONFIG, LOCATION_HERO_IMAGE_URL, LOCATION_TRANSIT } from "../config.js";
 import { useKakaoMap } from "../hooks/useKakaoMap.js";
 
 export default function Location() {
@@ -86,9 +86,118 @@ export default function Location() {
             </a>
           )}
         </div>
+
+        <TransitGuide />
       </main>
       <Footer />
     </div>
+  );
+}
+
+// 노선 공식 색 (모르는 노선은 기본 금색)
+const LINE_COLORS = { 서해선: "#8FC31F", "4호선": "#00A5DE" };
+
+function LineChip({ name }) {
+  return (
+    <span className="hc-transit-line" style={{ background: LINE_COLORS[name] || "#B8860B" }}>
+      {name}
+    </span>
+  );
+}
+
+// 지도 아래 교통 안내: 지하철 카드 + 버스 카드
+function TransitGuide() {
+  const { subway, bus } = LOCATION_TRANSIT;
+  return (
+    <section className="hc-transit" aria-labelledby="hc-transit-title">
+      <div className="hc-location-divider">
+        <span className="hc-location-divider-line" />
+        <span className="hc-location-divider-label" id="hc-transit-title">교통 안내</span>
+        <span className="hc-location-divider-line" />
+      </div>
+
+      <div className="hc-transit-grid">
+        <article className="hc-transit-card">
+          <header className="hc-transit-head">
+            <span className="hc-transit-icon"><SubwayIcon /></span>
+            <h3>지하철 이용 시</h3>
+          </header>
+
+          <div className="hc-transit-stop hc-transit-stop--plain">
+            <p className="hc-transit-stop-name">
+              <LineChip name={subway.line} />
+              {subway.station} 하차
+            </p>
+            <p className="hc-transit-walk"><WalkIcon />{subway.walk}</p>
+            <p className="hc-transit-guide">{subway.guide}</p>
+          </div>
+
+          {subway.transferNote && (
+            <div className="hc-transit-note">
+              <span className="hc-transit-note-label">
+                환승 <LineChip name={subway.transferLine} />
+              </span>
+              <p>{subway.transferNote}</p>
+            </div>
+          )}
+        </article>
+
+        <article className="hc-transit-card">
+          <header className="hc-transit-head">
+            <span className="hc-transit-icon"><BusIcon /></span>
+            <h3>버스 이용 시</h3>
+          </header>
+
+          {bus.map((b) => (
+            <div key={b.stop} className="hc-transit-stop">
+              <p className="hc-transit-stop-name">
+                {b.stop} 정류장 하차
+              </p>
+              <p className="hc-transit-stop-no">정류장 번호 {b.stopNo}</p>
+              <div className="hc-transit-routes">
+                {b.routes.map((r) => (
+                  <span key={r} className="hc-transit-route">{r}번</span>
+                ))}
+                <span className="hc-transit-walk hc-transit-walk--inline"><WalkIcon />{b.walk}</span>
+              </div>
+            </div>
+          ))}
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function SubwayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="5" y="3" width="14" height="14" rx="3" />
+      <path d="M5 11h14" />
+      <circle cx="9" cy="14" r="0.6" fill="#FFFFFF" />
+      <circle cx="15" cy="14" r="0.6" fill="#FFFFFF" />
+      <path d="M8 21l2-4M16 21l-2-4" />
+    </svg>
+  );
+}
+
+function BusIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="3" width="16" height="15" rx="3" />
+      <path d="M4 11h16M8 3v8" />
+      <circle cx="8" cy="15" r="0.6" fill="#FFFFFF" />
+      <circle cx="16" cy="15" r="0.6" fill="#FFFFFF" />
+      <path d="M7 18v3M17 18v3" />
+    </svg>
+  );
+}
+
+function WalkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="13" cy="4" r="1.6" />
+      <path d="M10 21l2-6 3 3v3M12 15l-1-5 4 2 2 3M11 10l-3 2-1 3" />
+    </svg>
   );
 }
 
