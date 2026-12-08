@@ -25,9 +25,8 @@
 .hc-ministry-lead p + p {
   margin-top: 22px;
 }
-/* 말씀 구절과 "좋은 일." 은 따로 한 줄로 크게 */
-.hc-ministry-lead-verse,
-.hc-ministry-lead-key {
+/* 말씀 구절은 따로 한 줄로 크게 */
+.hc-ministry-lead-verse {
   display: block;
   font-family: 'Pretendard', sans-serif;
   font-weight: 700;
@@ -36,11 +35,6 @@
 .hc-ministry-lead-verse {
   margin-top: 6px;
   font-size: 20px;
-}
-.hc-ministry-lead-key {
-  margin-bottom: 6px;
-  font-size: 18px;
-  color: #B8860B;
 }
 
 /* 조직도 무대 */
@@ -351,7 +345,6 @@
   .hc-ministry-title { font-size: 30px; }
   .hc-ministry-lead { font-size: 14.5px; }
   .hc-ministry-lead-verse { font-size: 17px; }
-  .hc-ministry-lead-key { font-size: 16px; }
   .hc-ministry-stage {
     margin-top: 24px;
     height: 72vh;
