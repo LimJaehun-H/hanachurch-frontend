@@ -22,9 +22,6 @@
 .hc-ministry-lead p {
   margin: 0;
 }
-.hc-ministry-lead p + p {
-  margin-top: 22px;
-}
 
 
 /* 조직도 무대 */
