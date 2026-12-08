@@ -99,6 +99,21 @@ button.hc-nav-parent {
   appearance: none;
   -webkit-appearance: none;
 }
+/* 책마실 도서관 메뉴 글자 왼쪽 로고: 글자색(흰색/검은색)을 그대로 따라가도록 마스크로 칠함 */
+.hc-nav-label-with-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hc-nav-library-logo {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.75em;
+  height: 1.6em;
+  background-color: currentColor;
+  -webkit-mask: url("/images/library-logo.png") center / contain no-repeat;
+  mask: url("/images/library-logo.png") center / contain no-repeat;
+}
 /* 모바일 메뉴 뒤 배경: 데스크톱에선 없음 */
 .hc-nav-backdrop {
   display: none;
