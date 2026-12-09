@@ -99,7 +99,7 @@ const LINE_COLORS = { 서해선: "#8FC31F", "4호선": "#00A5DE" };
 
 function LineChip({ name }) {
   return (
-    <span className="hc-transit-line" style={{ background: LINE_COLORS[name] || "#B8860B" }}>
+    <span className="hc-transit-line" style={{ background: LINE_COLORS[name] || "#3E6B47" }}>
       {name}
     </span>
   );

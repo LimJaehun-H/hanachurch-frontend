@@ -71,30 +71,30 @@ export default function HomeQuickLinks() {
 
 function AboutIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8860B" strokeWidth="2">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3E6B47" strokeWidth="2">
       <path d="M12 21s-7-4.35-9.5-8.5C0.8 8.8 2.5 5 6.2 5c2 0 3.4 1.1 4.2 2.4C11.2 6.1 12.6 5 14.6 5c3.7 0 5.4 3.8 3.7 7.5C15.8 16.65 12 21 12 21z" />
     </svg>
   );
 }
 function InstagramIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8860B" strokeWidth="2">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3E6B47" strokeWidth="2">
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="#B8860B" stroke="none" />
+      <circle cx="17.5" cy="6.5" r="1" fill="#3E6B47" stroke="none" />
     </svg>
   );
 }
 function WorshipIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8860B" strokeWidth="2">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3E6B47" strokeWidth="2">
       <path d="M12 2v20M6 6h12M4 12h16" />
     </svg>
   );
 }
 function LocationIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8860B" strokeWidth="2">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3E6B47" strokeWidth="2">
       <path d="M12 21s-7-7.58-7-12a7 7 0 0 1 14 0c0 4.42-7 12-7 12z" />
       <circle cx="12" cy="9" r="2.5" />
     </svg>
