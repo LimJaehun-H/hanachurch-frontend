@@ -144,7 +144,7 @@ export default function Header({ variant = "solid" }) {
 
   return (
     <header
-      className={`hc-header hc-header--${variant} ${scrolled ? "hc-header--scrolled" : ""} ${menuOpen ? "hc-header--menu-open" : ""}`}
+      className={`hc-header hc-header--${variant} ${scrolled ? "hc-header--scrolled" : ""} ${topbarHidden && !isAdminPage ? "hc-header--compact" : ""} ${menuOpen ? "hc-header--menu-open" : ""}`}
     >
       <div className={`hc-topbar ${(topbarHidden || isAdminPage) ? "hc-topbar--hidden" : ""}`}>
         <div className="hc-topbar-inner">
