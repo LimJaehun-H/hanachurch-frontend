@@ -8,10 +8,15 @@ import MinistryOrgChart from "../components/MinistryOrgChart.jsx";
 import { useMinistryTree } from "../data/ministryApi.js";
 import "../ministry.css";
 
+// 부서 세부 소개 페이지 연결: 준비될 때까지 꺼 둠 (이름만 보이고 눌러도 이동 안 함)
+// 다시 켜려면 true로. 주소(/ministry/팀)로 직접 들어가는 건 관리자 미리보기용으로 그대로 둠
+const DETAIL_PAGES_OPEN = false;
+
 // 교회부서: Good Works(조직도, 기본) / 부서 맵 탭
 // 데이터는 백엔드 /api/ministries/tree (못 불러오면 src/data/goodWorks.js)
 export default function Ministry() {
-  const tree = useMinistryTree(); // 불러오는 동안 null
+  const loaded = useMinistryTree(); // 불러오는 동안 null
+  const tree = loaded && !DETAIL_PAGES_OPEN ? { ...loaded, hasPage: () => false } : loaded;
   const graphRef = useRef(null);
   const [selectedId, setSelectedId] = useState(null);
   const navigate = useNavigate();
