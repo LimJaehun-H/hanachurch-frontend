@@ -297,3 +297,10 @@
   .hc-ref .hc-zig { padding: 32px 0; gap: 16px; }
   .hc-ref .hc-zig-photo { aspect-ratio: 21 / 9; }
 }
+
+/* 도서관 소개 사진 더 작게 (PC만, 휴대폰은 위 규칙 그대로) */
+@media (min-width: 761px) {
+  .hc-ref-hero-photo { aspect-ratio: 1 / 1; width: 100%; max-width: 380px; justify-self: end; }
+  .hc-ref .hc-zig-photo { aspect-ratio: 16 / 9; max-width: 440px; }
+  .hc-ref .hc-zig--right .hc-zig-photo { margin-left: auto; } /* 오른쪽 사진은 바깥쪽(오른쪽) 끝에 붙게 */
+}
