@@ -291,5 +291,5 @@
 /* 배너 사진 없는 도서관 페이지: 고정 헤더 높이만큼 띄우고 바로 하위 메뉴 */
 .hc-lib-nohero { padding-top: 130px; }
 @media (max-width: 760px) {
-  .hc-lib-nohero { padding-top: 86px; }
+  .hc-lib-nohero { padding-top: 66px; }
 }

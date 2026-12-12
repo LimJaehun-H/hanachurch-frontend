@@ -3814,3 +3814,11 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* ---------- 휴대폰 헤더: 처음부터 스크롤했을 때의 작은 크기로 고정 ----------
+   화면이 작아서 큰 헤더는 답답함. 스크롤해도 크기 변화 없음 (위 .hc-header--compact 값과 같게) */
+@media (max-width: 760px) {
+  .hc-header-inner { padding-top: 10px; padding-bottom: 10px; }
+  .hc-wordmark-logo { width: 28vw; max-width: 124px; }
+  .hc-hero { margin-top: 65px; } /* 홈 영상은 작아진 헤더 바로 아래부터 */
+}
