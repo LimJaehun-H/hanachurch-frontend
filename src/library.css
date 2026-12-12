@@ -578,8 +578,8 @@
 
 /* 휴대폰 본문 사진도 PC처럼 글 옆에 (사진 좌·우·좌 번갈아), 사진은 세로 4:5, 글씨는 작게 */
 @media (max-width: 760px) {
-  .hc-ref .hc-zig { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 14px; align-items: center; }
-  .hc-ref .hc-zig--right { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .hc-ref .hc-zig { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); gap: 14px; align-items: center; } /* 사진 칸 좁게 → 글 칸 넓게 */
+  .hc-ref .hc-zig--right { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); }
   .hc-ref .hc-zig--right .hc-zig-photo-wrap { order: 2; }
   .hc-ref .hc-zig-photo { aspect-ratio: 4 / 5; }
   .hc-ref .hc-zig-text p { font-size: 13.5px; line-height: 1.7; margin-bottom: 10px; }
