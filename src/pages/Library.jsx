@@ -8,7 +8,6 @@ import { useLibraryPhotos, ZigRow, PhotoFrame, Reveal } from "../components/Libr
 export default function Library() {
   const main = useLibraryPhotos("library_intro_main");
   const g = useLibraryPhotos("library_intro_gallery") || [];
-  const cards = useLibraryPhotos("library_intro_cards") || [];
 
   return (
     <LibraryPageShell title="책마실 도서관은">
@@ -58,17 +57,14 @@ export default function Library() {
           <h3 className="hc-ref-list-head">책마실이</h3>
           <div className="hc-ref-cards-row">
             <Reveal from="right" className="hc-ref-card">
-              <PhotoFrame src={cards[0]} label="배움" className="hc-ref-card-photo" />
               <p className="hc-ref-card-word">배움</p>
               <p className="hc-ref-card-text">누군가에게는 새로운 배움의 시작이 되고,</p>
             </Reveal>
             <Reveal from="right" late className="hc-ref-card">
-              <PhotoFrame src={cards[1]} label="위로" className="hc-ref-card-photo" />
               <p className="hc-ref-card-word">위로</p>
               <p className="hc-ref-card-text">누군가에게는 다정한 위로가 되며,</p>
             </Reveal>
             <Reveal from="right" className="hc-ref-card hc-ref-card--later">
-              <PhotoFrame src={cards[2]} label="쉼터" className="hc-ref-card-photo" />
               <p className="hc-ref-card-word">쉼터</p>
               <p className="hc-ref-card-text">또 누군가에게는 오래 머물고 싶은 편안한 쉼터가 되기를 바랍니다.</p>
             </Reveal>
