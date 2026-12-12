@@ -40,7 +40,6 @@ export default function MinistryOrgChart({ tree }) {
               onClick={() => toggle(dept.id)}
             >
               {dept.name}
-              <span className="org-dept-caret" aria-hidden="true" />
             </button>
             <Branch nodes={dept.children} hasPage={hasPage} top />
           </li>
