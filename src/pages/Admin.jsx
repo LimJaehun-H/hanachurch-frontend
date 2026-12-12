@@ -11,7 +11,6 @@ import AdminBulletinSmsPanel from "../components/AdminBulletinSmsPanel.jsx";
 import AdminHomePopupPanel from "../components/AdminHomePopupPanel.jsx";
 import AdminMinistryPhotoPanel from "../components/AdminMinistryPhotoPanel.jsx";
 import AdminMemberPanel from "../components/AdminMemberPanel.jsx";
-import AdminBookClubPanel from "../components/AdminBookClubPanel.jsx";
 import AdminNewBookPanel from "../components/AdminNewBookPanel.jsx";
 import { API_BASE_URL } from "../config.js";
 import "../admin.css";
@@ -35,7 +34,6 @@ const MENU = [
         group: "library",
         label: "책마실 도서관",
         items: [
-          { key: "bookclub", label: "독서모임 관리", desc: "매달 독서모임의 날짜·장소·책을 등록합니다. 홈페이지 '독서모임'에 보입니다." },
           { key: "newbook", label: "신간 관리", desc: "새로 들어온 책을 표지와 함께 등록합니다. 홈페이지 '신간 소개'에 입고 달별로 보입니다." },
         ],
       },
@@ -90,7 +88,6 @@ const PANELS = {
   siteimage: AdminSiteImagePanel,
   ministryphoto: AdminMinistryPhotoPanel,
   members: AdminMemberPanel,
-  bookclub: AdminBookClubPanel,
   newbook: AdminNewBookPanel,
 };
 

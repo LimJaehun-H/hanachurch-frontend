@@ -1,57 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import LibraryPageShell from "../components/LibraryPageShell.jsx";
 import { useLibraryPhotos, ZigRow, Reveal } from "../components/LibraryPhoto.jsx";
-import { API_BASE_URL } from "../config.js";
-import { coverSrc, formatMeetingDate, formatDot, pickCurrentMeeting, todayString } from "../utils/library.js";
 
-// 개발 미리보기 전용 (실제 사이트에는 포함 안 됨): ?demo → 이번 모임 1개 + 지난 모임 8개, 표지는 무료 예시 사진
-function demoClubs() {
-  const books = ["불편한 편의점", "아몬드", "어린 왕자", "미드나잇 라이브러리", "긴긴밤", "모모", "지구 끝의 온실", "나의 라임오렌지나무"];
-  const past = books.map((bookTitle, i) => {
-    const m = 11 - i; // 11월부터 거꾸로
-    const y = m > 0 ? 2026 : 2025;
-    const mm = String(((m - 1 + 12) % 12) + 1).padStart(2, "0");
-    return { id: -10 - i, meetingDate: `${y}-${mm}-22`, bookTitle, author: "지은이", publisher: "출판사", demoSrc: `https://picsum.photos/seed/club${i}/300/450` };
-  });
-  return [
-    {
-      id: -1,
-      meetingDate: "2026-12-27",
-      meetingTime: "오후 2시",
-      place: "책마실 작은 도서관",
-      bookTitle: "작별하지 않는다",
-      author: "지은이",
-      publisher: "출판사",
-      guidance: "1부를 읽고 오시면 됩니다.\n처음 오시는 분도 누구나 환영합니다.",
-      demoSrc: "https://picsum.photos/seed/clubnow/300/450",
-    },
-    ...past,
-  ];
-}
-const isDemo = () => import.meta.env.DEV && new URLSearchParams(window.location.search).has("demo");
-
-const PAGE = 9; // 지난 모임 한 번에 보여 줄 수
-
-// 책마실 독서모임 (도서관 소개의 미술관 스타일 + 신간 소개의 잡지 스타일)
-// 사진 2장: 관리자 > 사이트 이미지 관리 > 책마실 도서관 > "독서모임 - 사진 2장"
-// 이번 모임·지난 모임: 관리자 > 책마실 도서관 > 독서모임 관리 (참가 신청은 받지 않음)
+// 책마실 독서모임: "독서모임이 있어요" 안내 페이지 (모임 기록은 하지 않음, 매달 마지막 주로 정해져 있음)
+// 사진 2장: 관리자 > 사이트 이미지 관리 > 책마실 도서관 > "독서모임 - 사진 2장" (올린 순서대로 소개 글 옆)
 export default function LibraryBookClub() {
-  const [clubs, setClubs] = useState(null);
-  const [limit, setLimit] = useState(PAGE);
   const p = useLibraryPhotos("library_bookclub_photos") || [];
-
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/api/library/book-clubs`)
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => setClubs(import.meta.env.DEV && data.length === 0 && isDemo() ? demoClubs() : data))
-      .catch(() => setClubs(import.meta.env.DEV && isDemo() ? demoClubs() : []));
-  }, []);
-
-  const current = pickCurrentMeeting(clubs);
-  const past = (clubs || []).filter((c) => c !== current && c.meetingDate < (current?.meetingDate || todayString()));
-  const isUpcoming = current && current.meetingDate >= todayString();
-  const cover = (c) => c.demoSrc || (c.coverUrl ? coverSrc(c.coverUrl) : null);
-  const monthOf = (c) => Number(String(c.meetingDate).slice(5, 7));
 
   return (
     <LibraryPageShell title="독서모임">
@@ -97,7 +51,7 @@ export default function LibraryBookClub() {
           <dl className="hc-club-info">
             <div>
               <dt>일시</dt>
-              <dd>매월 넷째 주 주일 오후 2시</dd>
+              <dd>매월 마지막 주 주일 오후 2시</dd>
             </div>
             <div>
               <dt>장소</dt>
@@ -109,87 +63,6 @@ export default function LibraryBookClub() {
             </div>
           </dl>
         </Reveal>
-
-        {clubs === null && <p className="hc-loading">불러오는 중…</p>}
-
-        {/* 이번 모임 */}
-        {current && (
-          <>
-            <div className="hc-mag-bar hc-club-bar">
-              <span className="hc-mag-bar-label">{isUpcoming ? "이번 모임" : "지난 모임"}</span>
-            </div>
-            <Reveal from="left" className="hc-club-feature">
-              <div className="hc-mag-cover hc-club-feature-cover">
-                {cover(current) ? (
-                  <img src={cover(current)} alt={`${current.bookTitle} 표지`} />
-                ) : (
-                  <div className="hc-lib-cover-empty" aria-hidden="true">{current.bookTitle}</div>
-                )}
-              </div>
-              <div className="hc-club-feature-body">
-                <span className="hc-mag-tag">{formatMeetingDate(current.meetingDate)}</span>
-                <p className="hc-club-feature-title">{current.bookTitle}</p>
-                {(current.author || current.publisher) && (
-                  <p className="hc-mag-meta">{[current.author, current.publisher].filter(Boolean).join(" · ")}</p>
-                )}
-                <dl className="hc-club-feature-info">
-                  {current.meetingTime && (
-                    <div>
-                      <dt>시간</dt>
-                      <dd>{current.meetingTime}</dd>
-                    </div>
-                  )}
-                  {current.place && (
-                    <div>
-                      <dt>장소</dt>
-                      <dd>{current.place}</dd>
-                    </div>
-                  )}
-                </dl>
-                {current.guidance && <p className="hc-club-feature-guide">{current.guidance}</p>}
-              </div>
-            </Reveal>
-          </>
-        )}
-
-        {/* 지난 독서모임: 신간 소개와 같은 3열 격자 */}
-        {past.length > 0 && (
-          <>
-            <div className="hc-mag-bar hc-club-bar">
-              <span className="hc-mag-bar-label">지난 독서모임</span>
-            </div>
-            <Reveal from="right">
-              <ul className="hc-mag-grid">
-                {past.slice(0, limit).map((c) => (
-                  <li key={c.id} className="hc-mag-cell">
-                    <div className="hc-mag-cell-top">
-                      <span className="hc-mag-date">{formatDot(c.meetingDate)}</span>
-                      <span className="hc-mag-tag">{monthOf(c)}월 모임</span>
-                    </div>
-                    <div className="hc-mag-cover">
-                      {cover(c) ? (
-                        <img src={cover(c)} alt={`${c.bookTitle} 표지`} loading="lazy" />
-                      ) : (
-                        <div className="hc-lib-cover-empty" aria-hidden="true">{c.bookTitle}</div>
-                      )}
-                    </div>
-                    <p className="hc-mag-book">{c.bookTitle}</p>
-                    {(c.author || c.publisher) && (
-                      <p className="hc-mag-meta">{[c.author, c.publisher].filter(Boolean).join(" · ")}</p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            {past.length > limit && (
-              <div className="hc-mag-more">
-                <button type="button" onClick={() => setLimit((n) => n + PAGE)}>
-                  더 보기
-                </button>
-              </div>
-            )}
-          </>
-        )}
 
         <p className="hc-mag-end">책 한 권으로 시작하는 새로운 만남, 책마실에서 함께 읽고 함께 자라갑니다.</p>
       </div>
