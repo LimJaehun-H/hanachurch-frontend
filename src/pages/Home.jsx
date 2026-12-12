@@ -87,10 +87,14 @@ export default function Home() {
     };
   }, [homeVideo]);
 
-  const heroVideoUrl =
-    homeVideo && homeVideo.fileUrl
+  // 홈 영상은 지금 Vercel(프론트)에 넣어 둔 파일을 씀: 한국 가까운 CDN에서 받아 여러 명이 동시에 열어도 빠름
+  // (관리자에서 올린 영상은 시드니 서버 한 대에서 나가서 동시 접속 때 느렸음)
+  // 관리자에서 올린 영상을 다시 쓰려면 STATIC_HERO_VIDEO를 null로
+  const STATIC_HERO_VIDEO = "/videos/hero.mp4";
+  const heroVideoUrl = STATIC_HERO_VIDEO ||
+    (homeVideo && homeVideo.fileUrl
       ? `${API_BASE_URL}/uploads/homevideo/${encodeURIComponent(homeVideo.fileUrl)}`
-      : null;
+      : null);
 
   return (
     <div>
