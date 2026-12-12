@@ -3791,12 +3791,13 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
 }
 
 /* ---------- 휴대폰 홈 영상: 16:9 영상이 가로로 다 보이게 ----------
-   영상 칸을 화면 폭 기준 16:9 높이로 (좌우 잘림 없음).
+   영상 칸 높이 = 화면 폭의 80% (예전 66vh는 너무 잘리고, 16:9 전체는 너무 작아서 중간).
+   영상 가로의 약 70%가 보이고 가운데 기준으로 좌우가 조금 잘림.
    맨 위 헤더는 흰 헤더로 영상 위에 따로 두고(Home.jsx), 영상은 그 바로 아래부터 */
 @media (max-width: 760px) {
   .hc-hero {
     margin-top: 85px;
-    height: 56.25vw;
+    height: 80vw;
     min-height: 0;
   }
   .hc-hero-image-bg { background-size: cover; }
