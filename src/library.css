@@ -550,3 +550,19 @@
 /* 제목·소개 글은 다시 가운데 정렬 (글씨 크기는 도서관 소개와 같게 줄인 그대로) */
 .hc-mag-head { text-align: center; }
 .hc-mag-intro { margin: 32px auto 64px; text-align: center; }
+
+/* 태블릿·휴대폰에서도 PC처럼 가로 3칸 (칸이 좁으니 글씨·여백만 작게) */
+@media (max-width: 900px) {
+  .hc-mag-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hc-mag-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hc-mag-cell { padding: 12px 8px 14px; }
+  .hc-mag-cell-top { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; }
+  .hc-mag-date { font-size: 10px; }
+  .hc-mag-tag { padding: 1px 6px; font-size: 9.5px; }
+  .hc-mag-tag .hc-new-badge { margin-left: 2px; transform: scale(0.85); }
+  .hc-mag-cover img { box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); }
+  .hc-mag-book { margin: 10px 0 3px; font-size: 13px; line-height: 1.35; }
+  .hc-mag-meta { font-size: 10.5px; line-height: 1.4; }
+}
