@@ -3803,3 +3803,14 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
   .hc-hero-image-bg { background-size: cover; }
   .hc-hero-logo { width: min(260px, 50%); }
 }
+
+/* ---------- 휴대폰 페이지 전환: 위아래로 움직이지 않고 서서히 나타나기만 ----------
+   움직이는(transform) 애니메이션 중에는 고정 헤더가 화면 맨 위가 아니라 페이지를 따라가서,
+   휴대폰 홈에서 헤더·영상이 중간쯤에 있다가 애니메이션이 끝나면 맨 위로 튀어 올라갔음 */
+@media (max-width: 760px) {
+  .hc-page-transition { animation-name: hc-fade-in-only; }
+}
+@keyframes hc-fade-in-only {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
