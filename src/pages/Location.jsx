@@ -11,6 +11,8 @@ export default function Location() {
 
   // 관리자에서 올린 약도 사진 (없으면 지도만 가로 전체로 표시)
   const [sketchUrl, setSketchUrl] = useState(null);
+  // 약도 사진 비율 (휴대폰에서 지도 칸을 약도와 같은 크기로 맞추려고)
+  const [sketchRatio, setSketchRatio] = useState(null);
   useEffect(() => {
     fetch(`${API_BASE_URL}/api/site-images/location_sketch`)
       .then((res) => (res.ok ? res.json() : Promise.reject()))
@@ -63,7 +65,10 @@ export default function Location() {
           )}
         </div>
 
-        <div className={`hc-location-maps${sketchUrl ? " hc-location-maps--split" : ""}`}>
+        <div
+          className={`hc-location-maps${sketchUrl ? " hc-location-maps--split" : ""}`}
+          style={sketchRatio ? { "--sketch-ratio": sketchRatio } : undefined}
+        >
           <div className="hc-map-wrap">
             <div ref={mapRef} className="hc-map" />
             {status === "loading" && <div className="hc-map-status">지도를 불러오는 중…</div>}
@@ -82,7 +87,14 @@ export default function Location() {
               rel="noreferrer"
               title="약도 크게 보기"
             >
-              <img src={sketchUrl} alt="하나교회 약도" />
+              <img
+                src={sketchUrl}
+                alt="하나교회 약도"
+                onLoad={(e) => {
+                  const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                  if (w && h) setSketchRatio(`${w} / ${h}`);
+                }}
+              />
             </a>
           )}
         </div>

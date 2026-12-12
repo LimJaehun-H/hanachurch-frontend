@@ -3815,14 +3815,12 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
   to { opacity: 1; }
 }
 
-/* ---------- 휴대폰 페이지 배너: 사진 비율 기준 높이 × 1.25 ----------
-   PC는 화면 높이의 50% 그대로. 휴대폰은 (화면 폭 × 사진 세로/가로)의 1.25배 높이
-   = 사진 전체 비율보다 25% 크게, 좌우는 조금(약 20%) 잘림. 1.25만 바꾸면 크기 조절
-   (사진 받기 전엔 16:9 기준, 아주 세로로 긴 사진은 화면 높이 70%까지만) */
+/* ---------- 휴대폰 페이지 배너: 모든 페이지 같은 높이 ----------
+   PC는 화면 높이의 50% 그대로. 휴대폰은 '하나교회는' 배너 크기(사진 비율 1897×1129 × 1.25배)에 맞춰
+   모든 배너 페이지를 화면 폭의 74.4% 높이로 통일 (사진은 가운데 기준으로 채움) */
 @media (max-width: 760px) {
   .hc-subhero {
-    height: calc(100vw * var(--subhero-hw, 0.5625) * 1.25);
-    max-height: 70vh;
+    height: 74.4vw;
   }
 }
 
@@ -3833,4 +3831,13 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
   .hc-about-cross-q2 { padding-right: 8px; }
   .hc-about-cross-title { font-size: 19px; }
   .hc-about-cross-q4 { padding-left: 14px; }
+}
+
+/* ---------- 휴대폰 오시는 길: 카카오 지도 칸을 약도와 같은 크기로 ----------
+   (예전엔 지도 높이 360px 고정이라 약도와 크기가 달랐음) 약도 사진 비율은 Location.jsx가 넣어 줌 */
+@media (max-width: 760px) {
+  .hc-location-maps--split .hc-map {
+    height: auto;
+    aspect-ratio: var(--sketch-ratio, 4 / 3);
+  }
 }
