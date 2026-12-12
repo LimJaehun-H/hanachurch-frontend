@@ -535,3 +535,18 @@
   .hc-mag-title--club { font-size: 21px; }
   .hc-mag-intro .hc-mag-intro-strong { font-size: 19px; }
 }
+
+/* 격자가 오른쪽으로 넘쳐 잘리던 문제: 큰 표지 사진의 원래 폭 때문에 칸이 늘어났음
+   → 칸 폭을 화면 안에서 3등분으로 고정하고, 표지는 그 칸 안에서 비율대로 줄어들게 */
+.hc-mag-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hc-mag-cell, .hc-mag-cover { min-width: 0; }
+.hc-mag-cover img { width: auto; max-width: 80%; }
+@media (max-width: 900px) {
+  .hc-mag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .hc-mag-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* 제목·소개 글은 다시 가운데 정렬 (글씨 크기는 도서관 소개와 같게 줄인 그대로) */
+.hc-mag-head { text-align: center; }
+.hc-mag-intro { margin: 32px auto 64px; text-align: center; }
