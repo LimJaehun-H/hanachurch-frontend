@@ -304,3 +304,11 @@
   .hc-ref .hc-zig-photo { aspect-ratio: 16 / 9; max-width: 440px; }
   .hc-ref .hc-zig--right .hc-zig-photo { margin-left: auto; } /* 오른쪽 사진은 바깥쪽(오른쪽) 끝에 붙게 */
 }
+
+/* 맨 아래 박스 사진: 가운데 본문 사진 3장과 같은 크기 (PC 16:9·폭 440px, 휴대폰 21:9) */
+@media (min-width: 761px) {
+  .hc-ref-banner-photo { aspect-ratio: 16 / 9; width: 100%; max-width: 440px; justify-self: end; }
+}
+@media (max-width: 760px) {
+  .hc-ref-banner-photo { aspect-ratio: 21 / 9; }
+}
