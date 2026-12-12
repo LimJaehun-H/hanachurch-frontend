@@ -3789,3 +3789,21 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
     gap: 24px 16px;
   }
 }
+
+/* ---------- 휴대폰 홈 영상: 16:9 영상이 가로로 다 보이게 ----------
+   영상 칸을 화면 폭 기준 16:9 높이로 (좌우 잘림 없음).
+   맨 위 헤더(로고·메뉴, 약 85px)는 영상 위가 아니라 그 위 검은 띠에 놓이게 해서 영상을 가리지 않음 */
+@media (max-width: 760px) {
+  .hc-hero {
+    --hero-top: 85px;
+    height: calc(var(--hero-top) + 56.25vw);
+    min-height: 0;
+  }
+  .hc-hero-video,
+  .hc-hero-image-bg {
+    top: var(--hero-top);
+    height: calc(100% - var(--hero-top));
+  }
+  .hc-hero-image-bg { background-size: cover; }
+  .hc-hero-logo { top: calc(var(--hero-top) + 28.125vw); width: min(260px, 50%); }
+}
