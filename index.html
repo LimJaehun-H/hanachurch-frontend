@@ -3,6 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // 휴대폰: 화면 전체를 87% 크기로 보여 줌 (글자·사진·여백이 같은 비율로 작아져 PC처럼 보이게)
+      // 예) 폭 390px 폰 → 448px 화면처럼 그린 뒤 폰 폭에 맞춰 축소. 태블릿·PC(폭 600px 이상)는 그대로
+      (function () {
+        var SCALE = 0.87;
+        var meta = document.querySelector('meta[name="viewport"]');
+        function apply() {
+          var a = screen.width, b = screen.height;
+          var portrait = window.matchMedia && window.matchMedia("(orientation: portrait)").matches;
+          var w = portrait ? Math.min(a, b) : Math.max(a, b);
+          meta.setAttribute("content", w && w < 600
+            ? "width=" + Math.round(w / SCALE) + ", initial-scale=" + SCALE
+            : "width=device-width, initial-scale=1.0");
+        }
+        apply();
+        window.addEventListener("orientationchange", function () { setTimeout(apply, 100); });
+      })();
+    </script>
     <title>하나교회 | 기독교대한감리회 · 경기 안산시 단원구</title>
     <meta name="description" content="경기 안산시 단원구 화정로 5에 있는 기독교대한감리회 하나교회 홈페이지입니다. 예배 안내, 주보, 말씀, 교회소식, 오시는 길을 확인하세요. 문의 031-405-9595" />
     <meta name="keywords" content="하나교회, 안산 하나교회, 단원구 하나교회, 화정동 하나교회, 감리교회, 기독교대한감리회, 안산 교회" />
