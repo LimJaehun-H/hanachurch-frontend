@@ -737,3 +737,27 @@ a.org-node--team:hover {
   .org-tree { padding-left: calc(var(--org-indent) + 4px); }
   .org-node { display: inline-block; max-width: 100%; font-size: 14.5px; }
 }
+
+/* 부 이름은 버튼(휴대폰에서 눌러 펼치기)이지만 PC·태블릿에서는 그냥 이름처럼 보이게 */
+button.org-dept { border: none; font-family: inherit; cursor: default; }
+@media (min-width: 1024px) { button.org-dept { width: 100%; } }
+.org-dept-caret { display: none; }
+
+/* 휴대폰: 처음엔 부 이름만, 누르면 그 아래 가지 펼침 */
+@media (max-width: 760px) {
+  button.org-dept { width: max-content; cursor: pointer; }
+  .org-dept-caret {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-left: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  .org-col.is-open .org-dept-caret { transform: translateY(2px) rotate(-135deg); }
+  .org-col:not(.is-open) > .org-tree { display: none; }
+  .org-depts { gap: 12px; }
+  .org-col::before { bottom: -12px; }
+}
