@@ -517,3 +517,21 @@
 @media (max-width: 760px) {
   .hc-ref-banner-photo { aspect-ratio: 21 / 9; }
 }
+
+/* 독서모임·신간 소개 윗부분을 도서관 소개와 같게: 흰 바탕, 왼쪽 정렬, 같은 제목 글씨 */
+.hc-mag-head { text-align: left; padding: 24px 0 8px; }
+.hc-mag-kicker { margin: 0 0 18px; font-size: 14px; letter-spacing: 0; color: #777; }
+.hc-mag-title,
+.hc-mag-title--club {
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+.hc-mag-intro { margin: 32px 0 64px; text-align: left; }
+.hc-mag-intro .hc-mag-intro-strong { font-size: 22px; letter-spacing: -0.02em; }
+@media (max-width: 760px) {
+  .hc-mag-title,
+  .hc-mag-title--club { font-size: 21px; }
+  .hc-mag-intro .hc-mag-intro-strong { font-size: 19px; }
+}

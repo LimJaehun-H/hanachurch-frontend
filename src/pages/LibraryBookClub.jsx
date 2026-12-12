@@ -54,7 +54,7 @@ export default function LibraryBookClub() {
   const monthOf = (c) => Number(String(c.meetingDate).slice(5, 7));
 
   return (
-    <LibraryPageShell title="독서모임" tone="paper">
+    <LibraryPageShell title="독서모임">
       <div className="hc-simple hc-ref hc-mag">
         <Reveal from="left" className="hc-mag-head">
           <p className="hc-mag-kicker">책마실 독서모임</p>

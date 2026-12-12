@@ -50,7 +50,7 @@ export default function LibraryNewBooks() {
   };
 
   return (
-    <LibraryPageShell title="신간 소개" tone="paper">
+    <LibraryPageShell title="신간 소개">
       <div className="hc-mag">
         <Reveal from="left" className="hc-mag-head">
           <p className="hc-mag-kicker">책마실, 새로운 책이 도착했습니다.</p>
