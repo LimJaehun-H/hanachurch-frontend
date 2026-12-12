@@ -10,6 +10,7 @@ import { API_BASE_URL } from "../config.js";
 export default function SubHero({ groupKey, fallbackImageUrl, activePath }) {
   const [imageUrl, setImageUrl] = useState(null);
   const [loaded, setLoaded] = useState(false);
+  const [ratio, setRatio] = useState(null); // 사진 가로/세로 (휴대폰에서 배너를 사진 비율 그대로 보여 주려고)
 
   useEffect(() => {
     let cancelled = false;
@@ -18,6 +19,7 @@ export default function SubHero({ groupKey, fallbackImageUrl, activePath }) {
       const img = new Image();
       img.onload = img.onerror = () => {
         if (cancelled) return;
+        if (img.naturalWidth && img.naturalHeight) setRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
         setImageUrl(url);
         setLoaded(true);
       };
@@ -43,7 +45,7 @@ export default function SubHero({ groupKey, fallbackImageUrl, activePath }) {
 
   return (
     <>
-      <div className="hc-subhero">
+      <div className="hc-subhero" style={ratio ? { "--subhero-ratio": ratio } : undefined}>
         <div
           className={`hc-subhero-img${loaded ? " is-loaded" : ""}`}
           style={imageUrl ? { backgroundImage: `url(${imageUrl})` } : undefined}
