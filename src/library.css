@@ -269,19 +269,11 @@
   .hc-ref .hc-zig-text .hc-simple-strong { font-size: 19px; }
   .hc-ref-list { padding: 48px 0; }
   .hc-ref-cards { padding-top: 48px; }
-  /* 휴대폰: 카드를 옆으로 밀어서 넘겨 보기 */
+  /* 휴대폰: 카드 3개를 위에서 아래로 차례로 */
   .hc-ref-cards-row {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-right: -20px;
-    padding-right: 20px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
-  .hc-ref-cards-row::-webkit-scrollbar { display: none; }
-  .hc-ref-card { flex: 0 0 78%; scroll-snap-align: start; }
   .hc-ref-card-word { font-size: 18px; margin-top: 16px; }
   .hc-ref-list li { grid-template-columns: 64px 1fr; padding: 18px 0; }
   .hc-ref-list-text { font-size: 16px; }
