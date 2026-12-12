@@ -3825,3 +3825,12 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
     max-height: 70vh;
   }
 }
+
+/* ---------- 휴대폰 하나교회는: 십자가를 왼쪽으로 옮겨 오른쪽 글 칸을 넓게 ----------
+   왼쪽 칸 30% → 22%, 제목은 조금 작게(21→19px) 해서 십자가 비율은 그대로 */
+@media (max-width: 760px) {
+  .hc-about-cross { --arm: 22%; }
+  .hc-about-cross-q2 { padding-right: 8px; }
+  .hc-about-cross-title { font-size: 19px; }
+  .hc-about-cross-q4 { padding-left: 14px; }
+}
