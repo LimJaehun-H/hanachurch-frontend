@@ -282,6 +282,9 @@ export const SITE_IMAGE_GROUPS = [
 
   // 책마실 도서관 (세 페이지가 같은 배너를 씀)
   { key: "library_hero", label: "책마실 도서관 배너", type: "single", section: "책마실 도서관", page: "/library" },
+  { key: "library_intro_main", label: "도서관 소개 - 맨 위 세로 사진 1장", type: "single", deletable: true, section: "책마실 도서관", page: "/library" },
+  { key: "library_intro_gallery", label: "도서관 소개 - 본문 사진 4장 (올린 순서대로: 좌우 번갈아 3장 + 맨 아래 박스 1장)", type: "gallery", section: "책마실 도서관", page: "/library" },
+  { key: "library_intro_cards", label: "도서관 소개 - 배움·위로·쉼터 카드 사진 3장 (올린 순서대로)", type: "gallery", section: "책마실 도서관", page: "/library" },
 
   // 오시는 길 / 온라인 헌금
   { key: "location_hero", label: "오시는길 배너", type: "single", section: "오시는 길", page: "/location" },
