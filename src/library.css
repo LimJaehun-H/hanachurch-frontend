@@ -280,6 +280,211 @@
   .hc-ref-banner { grid-template-columns: 1fr; gap: 24px; margin-top: 56px; padding: 32px 24px; }
 }
 
+/* ---------- 독서모임·신간: 미술관 스타일 추가분 ---------- */
+/* 이번 모임 (표지 + 정보, 선으로 나눔) */
+.hc-ref-meeting { padding: 72px 0 0; }
+.hc-ref-meeting-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  padding: 32px 0;
+  border-top: 1px solid #111;
+  border-bottom: 1px solid #E5E5E5;
+}
+.hc-ref-meeting-cover img,
+.hc-ref-meeting-cover .hc-lib-cover-empty {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.hc-ref-meeting-title { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; word-break: keep-all; }
+.hc-ref-meeting-byline { margin: 8px 0 0; font-size: 15px; color: #888; }
+.hc-ref-meeting-info { margin: 24px 0 0; }
+.hc-ref-meeting-info > div { display: grid; grid-template-columns: 64px 1fr; padding: 10px 0; border-bottom: 1px solid #F0F0F0; }
+.hc-ref-meeting-info dt { font-size: 14px; color: #A0A0A0; }
+.hc-ref-meeting-info dd { margin: 0; font-size: 16px; font-weight: 600; color: #111; }
+.hc-ref-meeting-guidance { margin: 20px 0 0; white-space: pre-wrap; font-size: 15.5px; line-height: 1.8; color: #555; }
+
+/* 책 표지 카드 (지난 모임·신간): 4개씩, 표지 비율 */
+.hc-ref-cards-row--books { grid-template-columns: repeat(4, 1fr); }
+.hc-ref-book-cover img,
+.hc-ref-book-cover .hc-lib-cover-empty {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #EFEFEC;
+}
+
+/* 섹션 제목 + 오른쪽 검은 동그라미 탭 (입고 달) */
+.hc-ref-section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.hc-ref-section-head .hc-ref-list-head { margin: 0; }
+.hc-ref-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.hc-ref-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 18px;
+  border: 1px solid #DADADA;
+  border-radius: 999px;
+  background: #FFF;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+.hc-ref-tabs button.is-active { background: #111; border-color: #111; color: #FFF; font-weight: 600; }
+.hc-ref-tabs .hc-new-badge { margin-left: 4px; }
+.hc-ref-empty { margin: 0; padding: 40px 0; border-top: 1px solid #111; font-size: 15px; color: #888; }
+
+@media (max-width: 760px) {
+  .hc-ref-meeting { padding-top: 48px; }
+  .hc-ref-meeting-body { grid-template-columns: 110px 1fr; gap: 20px; padding: 24px 0; }
+  .hc-ref-meeting-title { font-size: 20px; }
+  .hc-ref-cards-row--books .hc-ref-card { flex: 0 0 42%; }
+  .hc-ref-tabs button { padding: 7px 14px; font-size: 13px; }
+}
+
+/* ---------- 신간 소개: 잡지 스타일 (미색 바탕, 큰 제목, 탭, 가는 선 3열 격자) ---------- */
+.hc-paper-tone { background: #FAF8F3; }
+.hc-mag { overflow-x: clip; color: #111; }
+
+.hc-mag-head { text-align: center; padding: 24px 0 8px; }
+.hc-mag-kicker { margin: 0 0 20px; font-size: 14px; letter-spacing: 0.04em; color: #777; }
+.hc-mag-title {
+  margin: 0;
+  font-size: clamp(38px, 7vw, 92px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: #111;
+  word-break: keep-all;
+}
+
+.hc-mag-intro { max-width: 600px; margin: 40px auto 72px; text-align: center; }
+.hc-mag-intro p { margin: 0 0 12px; font-size: 16px; line-height: 1.85; color: #555; word-break: keep-all; }
+.hc-mag-intro p:last-child { margin-bottom: 0; }
+.hc-mag-intro .hc-mag-intro-strong { font-size: 18px; font-weight: 700; color: #111; }
+
+/* 「입고한 달」 + 둥근 테두리 탭 */
+.hc-mag-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.hc-mag-bar-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #333; }
+.hc-mag-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.hc-mag-tabs button {
+  padding: 5px 14px;
+  border: 1px solid #222;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12.5px;
+  color: #222;
+  cursor: pointer;
+}
+.hc-mag-tabs button.is-active { background: #111; color: #FFF; }
+
+/* 가는 선으로 나눈 3열 격자 */
+.hc-mag-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #222;
+  border-left: 1px solid #222;
+}
+.hc-mag-cell { padding: 28px 26px 32px; border-right: 1px solid #222; border-bottom: 1px solid #222; }
+.hc-mag-cell-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.hc-mag-date { font-size: 12.5px; color: #444; }
+.hc-mag-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 10px;
+  border: 1px solid #222;
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: #222;
+}
+.hc-mag-tag .hc-new-badge { margin-left: 4px; }
+/* 표지: 연회색 판 위에 책을 세워 둔 것처럼 */
+.hc-mag-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  background: #ECE9E2;
+}
+.hc-mag-cover img {
+  height: 82%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+.hc-mag-book { margin: 22px 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #111; word-break: keep-all; }
+.hc-mag-meta { margin: 0; font-size: 13.5px; color: #777; }
+
+.hc-mag-empty { margin: 0; padding: 48px 0; border-top: 1px solid #222; text-align: center; font-size: 15px; color: #777; }
+.hc-mag-more { margin-top: 32px; text-align: center; }
+.hc-mag-more button { padding: 9px 26px; border: 1px solid #222; border-radius: 999px; background: transparent; font-size: 13.5px; cursor: pointer; }
+.hc-mag-end { margin: 72px 0 8px; text-align: center; font-size: 17px; font-weight: 600; color: #111; word-break: keep-all; }
+
+@media (max-width: 900px) {
+  .hc-mag-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .hc-mag-intro { margin: 28px auto 48px; }
+  .hc-mag-grid { grid-template-columns: 1fr; }
+  .hc-mag-cell { padding: 22px 20px 26px; }
+  .hc-mag-bar { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+
+/* ---------- 독서모임: 미술관(소개 글) + 잡지(안내·격자) ---------- */
+.hc-mag-title--club { font-size: clamp(34px, 6vw, 80px); }
+.hc-club-rows { margin: 56px 0 24px; border-top: 1px solid #E2DED5; }
+.hc-mag.hc-ref .hc-zig { border-bottom-color: #E2DED5; }
+.hc-club-bar { margin-top: 72px; }
+
+/* 모임 안내 3칸 */
+.hc-club-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border-top: 1px solid #222;
+  border-left: 1px solid #222;
+}
+.hc-club-info > div { padding: 24px 26px 30px; border-right: 1px solid #222; border-bottom: 1px solid #222; }
+.hc-club-info dt { margin-bottom: 18px; font-size: 12.5px; color: #555; }
+.hc-club-info dd { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.5; color: #111; word-break: keep-all; }
+
+/* 이번 모임: 선 박스 안 표지 + 정보 */
+.hc-club-feature {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  border: 1px solid #222;
+}
+.hc-club-feature-cover { aspect-ratio: auto; min-height: 380px; border-right: 1px solid #222; }
+.hc-club-feature-cover img { height: 300px; }
+.hc-club-feature-body { padding: 36px 40px; }
+.hc-club-feature-title { margin: 22px 0 8px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; letter-spacing: -0.03em; color: #111; word-break: keep-all; }
+.hc-club-feature-info { margin: 24px 0 0; border-top: 1px solid #DDD8CE; }
+.hc-club-feature-info > div { display: grid; grid-template-columns: 64px 1fr; padding: 12px 0; border-bottom: 1px solid #DDD8CE; }
+.hc-club-feature-info dt { font-size: 13.5px; color: #888; }
+.hc-club-feature-info dd { margin: 0; font-size: 16px; font-weight: 600; color: #111; }
+.hc-club-feature-guide { margin: 20px 0 0; white-space: pre-wrap; font-size: 15.5px; line-height: 1.85; color: #555; }
+
+@media (max-width: 900px) {
+  .hc-club-info { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .hc-club-rows { margin-top: 32px; }
+  .hc-club-bar { margin-top: 48px; }
+  .hc-club-info dd { font-size: 17px; }
+  .hc-club-feature { grid-template-columns: 1fr; }
+  .hc-club-feature-cover { min-height: 280px; border-right: none; border-bottom: 1px solid #222; }
+  .hc-club-feature-cover img { height: 220px; }
+  .hc-club-feature-body { padding: 24px 20px 28px; }
+}
+
 /* 배너 사진 없는 도서관 페이지: 고정 헤더 높이만큼 띄우고 바로 하위 메뉴 */
 .hc-lib-nohero { padding-top: 130px; }
 @media (max-width: 760px) {

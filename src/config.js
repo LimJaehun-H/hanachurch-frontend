@@ -284,6 +284,7 @@ export const SITE_IMAGE_GROUPS = [
   { key: "library_hero", label: "책마실 도서관 배너", type: "single", section: "책마실 도서관", page: "/library" },
   { key: "library_intro_main", label: "도서관 소개 - 맨 위 세로 사진 1장", type: "single", deletable: true, section: "책마실 도서관", page: "/library" },
   { key: "library_intro_gallery", label: "도서관 소개 - 본문 사진 4장 (올린 순서대로: 좌우 번갈아 3장 + 맨 아래 박스 1장)", type: "gallery", section: "책마실 도서관", page: "/library" },
+  { key: "library_bookclub_photos", label: "독서모임 - 사진 2장 (올린 순서대로 소개 글 옆에 좌우 번갈아)", type: "gallery", section: "책마실 도서관", page: "/library/book-club" },
 
   // 오시는 길 / 온라인 헌금
   { key: "location_hero", label: "오시는길 배너", type: "single", section: "오시는 길", page: "/location" },
