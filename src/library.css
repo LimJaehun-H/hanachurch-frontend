@@ -289,11 +289,11 @@
 /* 휴대폰 도서관 소개: 글은 적은데 사진이 커서 스크롤이 길었음 → 제목·사진 작게 */
 @media (max-width: 760px) {
   .hc-ref-hero { gap: 22px; padding-bottom: 36px; }
-  .hc-ref-hero-title { font-size: 26px; }
+  .hc-ref-hero-title { font-size: 21px; }
   .hc-ref-hero-meta { margin-top: 18px; gap: 12px; }
   .hc-ref-badge { width: 46px; height: 46px; font-size: 11px; }
   .hc-ref-hero-caption { font-size: 13px; }
-  .hc-ref-hero-photo { aspect-ratio: 4 / 3; } /* 세로 사진은 가운데 기준으로 */
+  .hc-ref-hero-photo { aspect-ratio: 16 / 9; } /* 세로 사진은 가운데 기준으로 */
   .hc-ref .hc-zig { padding: 32px 0; gap: 16px; }
-  .hc-ref .hc-zig-photo { aspect-ratio: 16 / 9; }
+  .hc-ref .hc-zig-photo { aspect-ratio: 21 / 9; }
 }
