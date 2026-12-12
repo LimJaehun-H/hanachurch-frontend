@@ -10,7 +10,23 @@ import HomeParallaxBanner from "../components/HomeParallaxBanner.jsx";
 import HomePopup from "../components/HomePopup.jsx";
 import { API_BASE_URL, HERO_IMAGE_URL, HERO_LOGO_IMAGE_URL } from "../config.js";
 
+// 휴대폰 폭인지 (화면을 돌리거나 창 크기가 바뀌면 다시 계산)
+const MOBILE_QUERY = "(max-width: 760px)";
+function useIsMobile() {
+  const [mobile, setMobile] = useState(() => window.matchMedia?.(MOBILE_QUERY).matches ?? false);
+  useEffect(() => {
+    const mq = window.matchMedia?.(MOBILE_QUERY);
+    if (!mq) return;
+    const onChange = () => setMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return mobile;
+}
+
 export default function Home() {
+  // 휴대폰: 영상이 16:9로 작아져서 헤더를 영상 위에 겹치지 않고 흰 헤더로 위에 따로 둠
+  const isMobile = useIsMobile();
   const [homeVideo, setHomeVideo] = useState(undefined);
   const [heroImageUrl, setHeroImageUrl] = useState(HERO_IMAGE_URL || null);
   const [logoUrl, setLogoUrl] = useState(HERO_LOGO_IMAGE_URL || null);
@@ -78,7 +94,7 @@ export default function Home() {
 
   return (
     <div>
-      <Header variant="overlay" />
+      <Header variant={isMobile ? "solid" : "overlay"} />
 
       <div className="hc-hero">
         {heroVideoUrl ? (
