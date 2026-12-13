@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import { API_BASE_URL } from "../config.js";
@@ -8,6 +8,10 @@ import KakaoLoginButton from "../components/KakaoLoginButton.jsx";
 
 export default function Login() {
   const navigate = useNavigate();
+  // 로그인이 필요한 곳(예: 교회 앨범)에서 왔으면 로그인 뒤 그 페이지로 돌아감
+  const location = useLocation();
+  const from = location.state?.from;
+  const backTo = typeof from === "string" && from.startsWith("/") && !from.startsWith("//") ? from : "/";
   const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -33,7 +37,7 @@ export default function Login() {
       }
 
       setMemberSession(data.token, loginId.trim(), data.name);
-      navigate("/");
+      navigate(backTo, { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {

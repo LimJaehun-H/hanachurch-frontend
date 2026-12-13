@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { API_BASE_URL } from "../config.js";
 import { authFetch } from "../utils/auth.js";
 import { compressImages } from "../utils/imageCompress.js";
 import { AdminSection, AdminField, AdminFieldTable, AdminFormActions, AdminStatus, AdminList, AdminRow, formatDate } from "./AdminUI.jsx";
@@ -10,11 +9,15 @@ export default function AdminAlbumPanel({ token, onAuthExpired }) {
   const [status, setStatus] = useState(null);
   const filesRef = useRef(null);
 
+  // 앨범 목록은 로그인해야 받을 수 있어서(교인 얼굴 사진) 관리자 토큰을 붙여서 요청
   const load = () => {
-    fetch(`${API_BASE_URL}/api/albums`)
+    authFetch(token, "/api/albums")
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then(setAlbums)
-      .catch(() => setAlbums([]));
+      .catch((err) => {
+        if (err?.message === "AUTH_EXPIRED") return onAuthExpired();
+        setAlbums([]);
+      });
   };
 
   useEffect(load, []);

@@ -4,21 +4,33 @@ import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
+import MemberOnlyNotice from "../components/MemberOnlyNotice.jsx";
+import AuthImage from "../components/AuthImage.jsx";
 import { API_BASE_URL, ALBUM_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
+import { getMemberToken, memberAuthFetch } from "../utils/memberAuth.js";
 
 const PAGE_SIZE = 20;
 
+// 교회 앨범: 교인 얼굴이 나오는 사진이라 로그인한 성도님만 (서버도 로그인 안 하면 목록을 주지 않음)
 export default function Album() {
+  const [needLogin, setNeedLogin] = useState(() => !getMemberToken());
   const [albums, setAlbums] = useState(null);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    fetch(`${API_BASE_URL}/api/albums`)
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then(setAlbums)
+    if (needLogin) return;
+    memberAuthFetch(`${API_BASE_URL}/api/albums`)
+      .then((res) => {
+        if (res.status === 401 || res.status === 403) {
+          setNeedLogin(true); // 로그인이 만료된 경우
+          return null;
+        }
+        return res.ok ? res.json() : Promise.reject();
+      })
+      .then((data) => data && setAlbums(data))
       .catch(() => setAlbums([]));
-  }, []);
+  }, [needLogin]);
 
   const filtered = useMemo(() => {
     if (!albums) return [];
@@ -49,7 +61,15 @@ export default function Album() {
         <p className="hc-bulletin-heading-eyebrow">{CHURCH_INFO.name}</p>
         <h1 className="hc-bulletin-heading-title">교회앨범</h1>
 
-        {albums === null && <p className="hc-loading">불러오는 중…</p>}
+        {needLogin && (
+          <MemberOnlyNotice>
+            교회 앨범에는 성도님들의 얼굴이 담긴 사진이 있어
+            <br />
+            로그인한 성도님만 보실 수 있습니다.
+          </MemberOnlyNotice>
+        )}
+
+        {!needLogin && albums === null && <p className="hc-loading">불러오는 중…</p>}
         {albums && albums.length === 0 && (
           <div className="hc-empty">아직 등록된 앨범이 없습니다.</div>
         )}
@@ -61,7 +81,7 @@ export default function Album() {
                 <Link key={a.id} to={`/album/${a.id}`} className="hc-album-card">
                   <div className="hc-album-thumb">
                     {thumbUrlOf(a) ? (
-                      <img src={thumbUrlOf(a)} alt={a.title} />
+                      <AuthImage src={thumbUrlOf(a)} alt={a.title} onUnauthorized={() => setNeedLogin(true)} />
                     ) : (
                       <div className="hc-album-thumb-empty" />
                     )}
