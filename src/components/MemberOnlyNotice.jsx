@@ -16,7 +16,8 @@ export default function MemberOnlyNotice({ title = "로그인 후 보실 수 있
         </svg>
       </span>
       <p className="hc-member-only-title">{title}</p>
-      <p className="hc-member-only-desc">{children}</p>
+      {!children && <div className="hc-member-only-gap" />}
+      {children && <p className="hc-member-only-desc">{children}</p>}
       <div className="hc-member-only-actions">
         <Link to="/login" state={{ from }} className="hc-member-only-btn hc-member-only-btn--primary">
           로그인하러 가기

@@ -62,11 +62,7 @@ export default function Album() {
         <h1 className="hc-bulletin-heading-title">교회앨범</h1>
 
         {needLogin && (
-          <MemberOnlyNotice>
-            교회 앨범에는 성도님들의 얼굴이 담긴 사진이 있어
-            <br />
-            로그인한 성도님만 보실 수 있습니다.
-          </MemberOnlyNotice>
+          <MemberOnlyNotice />
         )}
 
         {!needLogin && albums === null && <p className="hc-loading">불러오는 중…</p>}

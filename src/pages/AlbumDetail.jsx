@@ -45,11 +45,7 @@ export default function AlbumDetail() {
         </div>
 
         {needLogin && (
-          <MemberOnlyNotice>
-            교회 앨범에는 성도님들의 얼굴이 담긴 사진이 있어
-            <br />
-            로그인한 성도님만 보실 수 있습니다.
-          </MemberOnlyNotice>
+          <MemberOnlyNotice />
         )}
         {!needLogin && error && <div className="hc-empty">앨범을 찾을 수 없습니다.</div>}
         {!needLogin && !error && album === null && <p className="hc-loading">불러오는 중…</p>}
