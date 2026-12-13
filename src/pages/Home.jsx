@@ -32,7 +32,6 @@ export default function Home() {
   const [logoUrl, setLogoUrl] = useState(HERO_LOGO_IMAGE_URL || null);
 
   // 처음엔 사진을 보여주고, 영상이 로딩되면 바로 영상 재생(사진은 서서히 사라짐)
-  const HERO_VIDEO_START_DELAY = 0; // ms (영상이 준비되면 바로 재생)
   const heroVideoRef = useRef(null);
   const [heroVideoStarted, setHeroVideoStarted] = useState(false);
 
@@ -61,29 +60,22 @@ export default function Home() {
       .catch(() => {});
   }, []);
 
-  // 영상이 재생 가능한 상태가 되면 바로 재생 시작 + 사진 서서히 사라짐
+  // 영상은 페이지가 열리자마자 재생을 시작시키고, 실제로 재생되기 시작하면 첫 장면 사진을 서서히 없앰
+  // (아이폰 사파리는 재생 명령 전에는 영상을 거의 받지 않아서, 예전처럼 "다 받아지면 재생"을 기다리면 한참 걸렸음)
+  // 아이폰 저전력 모드처럼 자동 재생이 막히면 첫 장면 사진이 그대로 보임
   useEffect(() => {
     const video = heroVideoRef.current;
     if (!video) return;
 
-    let timer;
-    const startAfterDelay = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        video.play().catch(() => {}); // 자동재생 차단 등 실패는 무시
-        setHeroVideoStarted(true);    // 사진 페이드아웃
-      }, HERO_VIDEO_START_DELAY);
-    };
-
-    if (video.readyState >= 3) {
-      startAfterDelay(); // 이미 로딩이 충분히 된 경우
-    } else {
-      video.addEventListener("canplay", startAfterDelay, { once: true });
-    }
+    const onPlaying = () => setHeroVideoStarted(true); // 사진 페이드아웃
+    video.addEventListener("playing", onPlaying);
+    const tryPlay = () => video.play().catch(() => {});
+    tryPlay();
+    video.addEventListener("canplay", tryPlay, { once: true }); // 처음 시도가 너무 일렀던 경우 한 번 더
 
     return () => {
-      clearTimeout(timer);
-      video.removeEventListener("canplay", startAfterDelay);
+      video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("canplay", tryPlay);
     };
   }, [homeVideo]);
 
@@ -110,6 +102,7 @@ export default function Home() {
               className="hc-hero-video"
               src={heroVideoUrl}
               muted
+              autoPlay
               loop
               playsInline
               preload="auto"

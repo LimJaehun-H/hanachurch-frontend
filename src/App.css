@@ -3841,3 +3841,6 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
     aspect-ratio: var(--sketch-ratio, 4 / 3);
   }
 }
+
+/* 홈 영상이 뜨기 전 첫 장면 사진: 영상과 똑같이 화면을 꽉 채워서(영상으로 바뀔 때 크기가 튀지 않게) */
+.hc-hero-image-fade { background-size: cover; }

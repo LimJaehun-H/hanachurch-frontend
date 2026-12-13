@@ -67,7 +67,9 @@ export const TOSS_CLIENT_KEY = "test_ck_DnyRpQWGrNDJ9gZAGjm73Kwv1M9E";
 // public/images 폴더에 사진 넣고 파일명만 바꿔주면 됩니다.
 // 예: public/images/hero.jpg 에 넣었으면 "/images/hero.jpg"
 // null이면 관리자 페이지에서 올린 사진만 쓰고, 사진이 뜨기 전까지는 검은 화면입니다.
-export const HERO_IMAGE_URL = null;
+// 홈 영상 첫 장면(Vercel에 넣어 둔 작은 사진): 영상이 받아지는 동안 검은 화면 대신 바로 보여 줌
+// 관리자 "홈 첫 화면 사진"을 올리면 그 사진으로 바뀜. 영상을 바꾸면 이 사진도 새 영상 첫 장면으로 바꿔야 함
+export const HERO_IMAGE_URL = "/images/hero-poster.jpg";
 
 // public/videos 폴더에 영상 넣고 파일명만 바꿔주면 됩니다.
 // 영상이 있으면 이미지보다 우선 재생됩니다. 없으면 null로 두세요.
