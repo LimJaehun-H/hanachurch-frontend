@@ -76,13 +76,14 @@ export default function Worship() {
         </div>
 
         <div className="hc-worship-inner">
-          <div className="hc-worship-gallery">
-            {worshipGallery.map((src, i) => (
+          {/* 위 예배 사진은 4장만 (아래 교회학교 사진과 같은 2×2). 관리자에서 더 올려도 앞의 4장만 보임 */}
+          <div className="hc-worship-gallery hc-worship-gallery--2x2">
+            {worshipGallery.slice(0, 4).map((src, i) => (
               <button
                 key={i}
                 type="button"
                 className="hc-worship-gallery-thumb"
-                onClick={() => setLightbox({ images: worshipGallery, index: i })}
+                onClick={() => setLightbox({ images: worshipGallery.slice(0, 4), index: i })}
                 aria-label="사진 크게 보기"
               >
                 <img src={src} alt="" />
