@@ -589,11 +589,3 @@
 /* 독서모임 「모임 안내」: 네모 칸 대신 선만 (도서관 소개 「책마실이」와 같은 느낌) */
 .hc-club-info { border-left: none; border-top: 1px solid #111; gap: 0 28px; }
 .hc-club-info > div { padding: 22px 0 24px; border-right: none; border-bottom: 1px solid #DADADA; }
-
-/* 휴대폰: 글이 사진보다 길면 사진을 글 높이만큼 늘려서 위아래를 맞춤 (글이 짧으면 사진은 4:5 그대로) */
-@media (max-width: 760px) {
-  .hc-ref .hc-zig { align-items: stretch; }
-  .hc-ref .hc-zig-text { align-self: center; }
-  .hc-ref .hc-zig-photo-wrap { display: flex; flex-direction: column; }
-  .hc-ref .hc-zig-photo { flex: 1 1 auto; height: 100%; }
-}
