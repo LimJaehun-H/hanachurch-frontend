@@ -3,7 +3,7 @@ import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
 import {
-  API_BASE_URL,
+  API_BASE_URL, UPLOADS_BASE_URL,
   WORSHIP_SCHEDULE,
   WORSHIP_HERO_IMAGE_URL,
   WORSHIP_PAGE_BG_IMAGE_URL,
@@ -25,7 +25,7 @@ export default function Worship() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setBgImageUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setBgImageUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         } else {
           setBgImageUrl(WORSHIP_PAGE_BG_IMAGE_URL || null);
         }
@@ -36,7 +36,7 @@ export default function Worship() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setWorshipGallery(data.map((img) => `${API_BASE_URL}/uploads/site-images/${encodeURIComponent(img.fileUrl)}`));
+          setWorshipGallery(data.map((img) => `${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(img.fileUrl)}`));
         } else {
           setWorshipGallery(WORSHIP_GALLERY_IMAGES || []);
         }
@@ -47,7 +47,7 @@ export default function Worship() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setChurchSchoolGallery(data.map((img) => `${API_BASE_URL}/uploads/site-images/${encodeURIComponent(img.fileUrl)}`));
+          setChurchSchoolGallery(data.map((img) => `${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(img.fileUrl)}`));
         } else {
           setChurchSchoolGallery(CHURCH_SCHOOL_GALLERY_IMAGES || []);
         }

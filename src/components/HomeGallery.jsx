@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { API_BASE_URL, HOME_GALLERY_IMAGES } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, HOME_GALLERY_IMAGES } from "../config.js";
 import { useScrollReveal } from "../hooks/useScrollReveal.js";
 
 export default function HomeGallery() {
@@ -15,7 +15,7 @@ export default function HomeGallery() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setImages(data.map((img) => `${API_BASE_URL}/uploads/site-images/${encodeURIComponent(img.fileUrl)}`));
+          setImages(data.map((img) => `${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(img.fileUrl)}`));
         } else {
           setImages(HOME_GALLERY_IMAGES || []);
         }

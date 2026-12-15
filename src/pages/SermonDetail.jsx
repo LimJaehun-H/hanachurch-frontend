@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
-import { API_BASE_URL, SUNDAY_WORSHIP_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, SUNDAY_WORSHIP_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
 import { SERMON_CATEGORIES, formatSermonDate, sermonDownloadUrl } from "../utils/sermon.js";
 
 export default function SermonDetail() {
@@ -21,7 +21,7 @@ export default function SermonDetail() {
   }, [id]);
 
   const cat = sermon ? SERMON_CATEGORIES[sermon.category] : null;
-  const fileUrl = (name) => `${API_BASE_URL}/uploads/sermons/${encodeURIComponent(name)}`;
+  const fileUrl = (name) => `${UPLOADS_BASE_URL}/sermons/${encodeURIComponent(name)}`;
 
   return (
     <div className="hc-page">

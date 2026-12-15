@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  API_BASE_URL,
+  API_BASE_URL, UPLOADS_BASE_URL,
   CHURCH_INFO,
   HEADER_LOGO_WHITE_IMAGE_URL,
   HEADER_LOGO_DARK_IMAGE_URL,
@@ -35,7 +35,7 @@ export default function Header({ variant = "solid" }) {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0 && data[0].id !== HEADER_LOGO_WHITE_SOURCE_ID) {
-          setLogoWhiteUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setLogoWhiteUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         }
       })
       .catch(() => {
@@ -46,7 +46,7 @@ export default function Header({ variant = "solid" }) {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0 && data[0].id !== HEADER_LOGO_DARK_SOURCE_ID) {
-          setLogoDarkUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setLogoDarkUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         }
       })
       .catch(() => {

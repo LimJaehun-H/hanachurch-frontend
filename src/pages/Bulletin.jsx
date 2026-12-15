@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
-import { API_BASE_URL, BULLETIN_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, BULLETIN_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
 
 export default function Bulletin() {
   const [bulletins, setBulletins] = useState(null);
@@ -23,7 +23,7 @@ export default function Bulletin() {
     const isImage = IMAGE_EXTENSIONS.some((ext) =>
       firstFile.toLowerCase().endsWith(ext)
     );
-    return isImage ? `${API_BASE_URL}/uploads/${firstFile}` : null;
+    return isImage ? `${UPLOADS_BASE_URL}/${firstFile}` : null;
   };
   const isRecent = (dateStr) => {
     const d = new Date(dateStr);

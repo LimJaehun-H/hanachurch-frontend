@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { API_BASE_URL, WORSHIP_SCHEDULE, WORSHIP_PREVIEW_VERSE } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, WORSHIP_SCHEDULE, WORSHIP_PREVIEW_VERSE } from "../config.js";
 import { useScrollReveal } from "../hooks/useScrollReveal.js";
 
 export default function HomeWorshipPreview() {
@@ -11,7 +11,7 @@ export default function HomeWorshipPreview() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setPhotos(data.map((img) => `${API_BASE_URL}/uploads/site-images/${encodeURIComponent(img.fileUrl)}`).slice(0, 4));
+          setPhotos(data.map((img) => `${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(img.fileUrl)}`).slice(0, 4));
         }
       })
       .catch(() => {});

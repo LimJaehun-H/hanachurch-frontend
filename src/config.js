@@ -58,6 +58,9 @@
 // 이 파일 값들만 바꾸면 사이트 전체에 반영됩니다.
 
 export const API_BASE_URL = "https://api.hanachurch.co.kr";
+// 올린 파일(사진·녹음·주보·영상)은 CDN(CloudFront)으로 받음: cdn.hanachurch.co.kr/○○ = api 서버의 /uploads/○○
+// 교회 앨범 사진(/uploads/albums)은 로그인 확인이 필요해서 CDN을 쓰지 않고 API_BASE_URL로 받음
+export const UPLOADS_BASE_URL = "https://cdn.hanachurch.co.kr";
 // export const API_BASE_URL = "https://13.210.86.184.nip.io"; // 도메인 연결 전 주소 (서버는 아직 이 주소도 받음)
 // export const API_BASE_URL = "http://localhost:8080";
 

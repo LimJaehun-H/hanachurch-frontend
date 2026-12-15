@@ -75,7 +75,7 @@ export default function AdminHomeVideoPanel({ token, onAuthExpired }) {
         )}
       </AdminSection>
 
-      <AdminSection title="영상 바꾸기" desc="※ 지금 홈 화면은 빨리 뜨도록 미리 넣어 둔 영상을 쓰고 있어서, 여기서 올려도 홈 화면 영상은 바로 바뀌지 않습니다. 영상을 바꾸고 싶으면 홈페이지 담당자에게 파일을 보내 주세요.">
+      <AdminSection title="영상 바꾸기" desc="새 영상을 올리면 기존 영상은 자동으로 바뀌고, 홈 화면에 바로 반영됩니다. 영상을 바꾼 뒤에는 '홈페이지 사진 바꾸기 › 홈 화면 › 홈 영상 대신 사진'에 새 영상의 첫 장면 사진도 올려 주세요. (영상이 뜨기 전 잠깐 보이는 사진입니다)">
         <form onSubmit={handleUpload}>
           <AdminFieldTable>
             <AdminField label="영상 파일" required>

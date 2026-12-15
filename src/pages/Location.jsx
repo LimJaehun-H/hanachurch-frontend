@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
-import { API_BASE_URL, CHURCH_INFO, MAP_CONFIG, LOCATION_HERO_IMAGE_URL, LOCATION_TRANSIT } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, CHURCH_INFO, MAP_CONFIG, LOCATION_HERO_IMAGE_URL, LOCATION_TRANSIT } from "../config.js";
 import { useKakaoMap } from "../hooks/useKakaoMap.js";
 
 export default function Location() {
@@ -18,7 +18,7 @@ export default function Location() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setSketchUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setSketchUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         }
       })
       .catch(() => {});

@@ -8,7 +8,7 @@ import HomeQuickLinks from "../components/HomeQuickLinks.jsx";
 import HomeWorshipPreview from "../components/HomeWorshipPreview.jsx";
 import HomeParallaxBanner from "../components/HomeParallaxBanner.jsx";
 import HomePopup from "../components/HomePopup.jsx";
-import { API_BASE_URL, HERO_IMAGE_URL, HERO_LOGO_IMAGE_URL } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, HERO_IMAGE_URL, HERO_LOGO_IMAGE_URL } from "../config.js";
 
 // 휴대폰 폭인지 (화면을 돌리거나 창 크기가 바뀌면 다시 계산)
 const MOBILE_QUERY = "(max-width: 760px)";
@@ -45,7 +45,7 @@ export default function Home() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setHeroImageUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setHeroImageUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         }
       })
       .catch(() => {});
@@ -54,7 +54,7 @@ export default function Home() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setLogoUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setLogoUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         }
       })
       .catch(() => {});
@@ -79,13 +79,10 @@ export default function Home() {
     };
   }, [homeVideo]);
 
-  // 홈 영상은 지금 Vercel(프론트)에 넣어 둔 파일을 씀: 한국 가까운 CDN에서 받아 여러 명이 동시에 열어도 빠름
-  // (관리자에서 올린 영상은 시드니 서버 한 대에서 나가서 동시 접속 때 느렸음)
-  // 관리자에서 올린 영상을 다시 쓰려면 STATIC_HERO_VIDEO를 null로
-  const STATIC_HERO_VIDEO = "/videos/hero.mp4";
-  const heroVideoUrl = STATIC_HERO_VIDEO ||
+  // 홈 영상: 관리자 > 홈 영상에서 올린 영상을 CDN으로 받음 (서울 이전 + CDN 뒤로 다시 관리자 업로드 방식)
+  const heroVideoUrl =
     (homeVideo && homeVideo.fileUrl
-      ? `${API_BASE_URL}/uploads/homevideo/${encodeURIComponent(homeVideo.fileUrl)}`
+      ? `${UPLOADS_BASE_URL}/homevideo/${encodeURIComponent(homeVideo.fileUrl)}`
       : null);
 
   return (

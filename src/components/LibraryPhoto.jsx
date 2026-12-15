@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { API_BASE_URL } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL } from "../config.js";
 
 // 관리자 "사이트 이미지 관리"에서 올린 도서관 사진 불러오기 (자리 이름 = groupKey)
 // 사진이 아직 없으면: 실제 사이트에서는 그 칸을 아예 안 그림, 개발 미리보기에서만 "사진 자리" 상자를 보여 줌
@@ -11,7 +11,7 @@ export function useLibraryPhotos(groupKey) {
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
         if (cancelled) return;
-        setUrls((data || []).map((d) => `${API_BASE_URL}/uploads/site-images/${encodeURIComponent(d.fileUrl)}`));
+        setUrls((data || []).map((d) => `${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(d.fileUrl)}`));
       })
       .catch(() => !cancelled && setUrls([]));
     return () => {

@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config.js";
+import { UPLOADS_BASE_URL } from "../config.js";
 
 // 책마실 도서관 공통 도구
 
@@ -30,7 +30,7 @@ export function todayString() {
 
 // 서버가 주는 표지 주소("/uploads/library/...")를 전체 주소로
 export function coverSrc(coverUrl) {
-  return coverUrl ? `${API_BASE_URL}${coverUrl}` : null;
+  return coverUrl ? `${UPLOADS_BASE_URL}${coverUrl.replace(/^\/uploads/, "")}` : null; // 파일은 CDN으로
 }
 
 // 독서모임 목록(최근 날짜가 위)에서 "이번 모임"을 고름:

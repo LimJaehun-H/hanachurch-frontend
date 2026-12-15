@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal.js";
 import {
-  API_BASE_URL,
+  API_BASE_URL, UPLOADS_BASE_URL,
   HOME_BANNER_IMAGE_URL,
   HOME_BANNER_TITLE,
   HOME_BANNER_SUBTITLE,
@@ -17,7 +17,7 @@ export default function HomeParallaxBanner() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setBgImageUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setBgImageUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         } else {
           setBgImageUrl(HOME_BANNER_IMAGE_URL || null);
         }
@@ -28,7 +28,7 @@ export default function HomeParallaxBanner() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setBadgeUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setBadgeUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         }
       })
       .catch(() => {});

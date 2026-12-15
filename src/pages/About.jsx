@@ -3,7 +3,7 @@ import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
 import { useScrollReveal } from "../hooks/useScrollReveal.js";
-import { API_BASE_URL, ABOUT_HERO_IMAGE_URL, ABOUT_CONTENT_BG_IMAGE_URL } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, ABOUT_HERO_IMAGE_URL, ABOUT_CONTENT_BG_IMAGE_URL } from "../config.js";
 
 // 십자가 선을 스크롤에 맞춰 그리기
 // 처음엔 작은 십자가(좌우 같은 팔, 짧은 위 팔, 긴 아래 기둥)로 시작해서
@@ -90,7 +90,7 @@ export default function About() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          setContentBgUrl(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          setContentBgUrl(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         } else {
           setContentBgUrl(ABOUT_CONTENT_BG_IMAGE_URL || null);
         }

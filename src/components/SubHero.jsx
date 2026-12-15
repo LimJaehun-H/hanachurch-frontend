@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import SubNavBar from "./SubNavBar.jsx";
-import { API_BASE_URL } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL } from "../config.js";
 
 // 페이지 상단 배너.
 // 처음엔 어두운 배경만 보여주고, 관리자가 올린 사진이 다 받아지면 부드럽게 나타남.
@@ -32,7 +32,7 @@ export default function SubHero({ groupKey, fallbackImageUrl, activePath }) {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (data && data.length > 0) {
-          show(`${API_BASE_URL}/uploads/site-images/${encodeURIComponent(data[0].fileUrl)}`);
+          show(`${UPLOADS_BASE_URL}/site-images/${encodeURIComponent(data[0].fileUrl)}`);
         } else {
           show(fallbackImageUrl);
         }

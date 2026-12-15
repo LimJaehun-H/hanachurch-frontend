@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
-import { API_BASE_URL, BULLETIN_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, BULLETIN_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
 
 export default function BulletinDetail() {
   const { id } = useParams();
@@ -19,7 +19,7 @@ export default function BulletinDetail() {
       .catch(() => setError(true));
   }, [id]);
 
-  const fileUrlOf = (fileUrl) => `${API_BASE_URL}/uploads/${encodeURIComponent(fileUrl)}`;
+  const fileUrlOf = (fileUrl) => `${UPLOADS_BASE_URL}/${encodeURIComponent(fileUrl)}`;
   const isPdf = (fileUrl) => (fileUrl || "").toLowerCase().endsWith(".pdf");
 
   return (

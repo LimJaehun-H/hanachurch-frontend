@@ -4,7 +4,7 @@ import DOMPurify from "dompurify";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import SubHero from "../components/SubHero.jsx";
-import { API_BASE_URL, NOTICE_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
+import { API_BASE_URL, UPLOADS_BASE_URL, NOTICE_HERO_IMAGE_URL, CHURCH_INFO } from "../config.js";
 
 export default function NoticeDetail() {
   const { id } = useParams();
@@ -26,7 +26,7 @@ export default function NoticeDetail() {
     if (!html) return html;
     return html.replace(
       /(<img[^>]+src=["'])(\/uploads\/[^"']+)(["'])/gi,
-      (match, prefix, path, suffix) => `${prefix}${API_BASE_URL}${path}${suffix}`
+      (match, prefix, path, suffix) => `${prefix}${UPLOADS_BASE_URL}${path.replace(/^\/uploads/, "")}${suffix}` // 파일은 CDN으로
     );
   };
 
