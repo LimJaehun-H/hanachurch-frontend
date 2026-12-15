@@ -7,7 +7,6 @@ import AdminSermonPanel from "../components/AdminSermonPanel.jsx";
 import AdminHomeVideoPanel from "../components/AdminHomeVideoPanel.jsx";
 import AdminSiteImagePanel from "../components/AdminSiteImagePanel.jsx";
 import AdminPasswordPanel from "../components/AdminPasswordPanel.jsx";
-import AdminBulletinSmsPanel from "../components/AdminBulletinSmsPanel.jsx";
 import AdminHomePopupPanel from "../components/AdminHomePopupPanel.jsx";
 import AdminMinistryPhotoPanel from "../components/AdminMinistryPhotoPanel.jsx";
 import AdminMemberPanel from "../components/AdminMemberPanel.jsx";
@@ -37,7 +36,7 @@ const MENU = [
           { key: "newbook", label: "신간 관리", desc: "새로 들어온 책을 표지와 함께 등록합니다. 홈페이지 '신간 소개'에 입고 달별로 보입니다." },
         ],
       },
-      { key: "bulletinsms", label: "주보 문자 발송", desc: "주보 사진을 문자 수신에 동의한 성도님께 문자(MMS)로 보냅니다." },
+      // 주보 문자 발송: 비용 때문에 당분간 닫아 둠 (나중에 카카오톡 발송으로). 서버도 발송을 막아 둠
       { key: "members", label: "교인 관리", desc: "가입한 교인을 교인 명부와 대조하고, 정보를 고치거나 교인이 아니면 삭제합니다." },
     ],
   },
@@ -80,7 +79,6 @@ const PANELS = {
   password: AdminPasswordPanel,
   notice: AdminNoticePanel,
   bulletin: AdminBulletinPanel,
-  bulletinsms: AdminBulletinSmsPanel,
   album: AdminAlbumPanel,
   sermon: AdminSermonPanel,
   homevideo: AdminHomeVideoPanel,
