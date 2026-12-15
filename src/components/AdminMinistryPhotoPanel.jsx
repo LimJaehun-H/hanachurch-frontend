@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { API_BASE_URL } from "../config.js";
 import { authFetch } from "../utils/auth.js";
 import { compressImage } from "../utils/imageCompress.js";
+import AdminUpload from "./AdminUpload.jsx";
 import { AdminSection, AdminField, AdminFieldTable, AdminFormActions, AdminStatus } from "./AdminUI.jsx";
 
 // 교회부서 사진 관리: 부서 소개 페이지(/ministry/:id)에 들어가는 사진
@@ -84,7 +85,7 @@ export default function AdminMinistryPhotoPanel({ token, onAuthExpired }) {
       if (fileRef.current) fileRef.current.value = "";
       load();
     } catch (err) {
-      fail(err, "업로드에 실패했습니다.");
+      fail(err, "사진을 올리지 못했습니다.");
       load();
     } finally {
       setBusy(false);
@@ -193,8 +194,8 @@ export default function AdminMinistryPhotoPanel({ token, onAuthExpired }) {
       <AdminSection title="사진 추가">
         <form onSubmit={handleUpload}>
           <AdminFieldTable>
-            <AdminField label="사진 파일" required hint="여러 장을 한 번에 고를 수 있습니다. 큰 사진은 자동으로 용량을 줄여서 올립니다.">
-              <input className="hc-adm-file" type="file" ref={fileRef} accept="image/*" multiple />
+            <AdminField label="사진 파일" required>
+              <AdminUpload kind="photos" inputRef={fileRef} />
             </AdminField>
             <AdminField label="사진 설명" hint="한 장만 올릴 때 적용됩니다. 여러 장은 올린 뒤 사진마다 적을 수 있습니다.">
               <input

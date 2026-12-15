@@ -860,3 +860,207 @@
   font-weight: 700;
   color: #2F5236;
 }
+
+/* ==========================================================
+   간사님용 정리 (2026-12): 파일 올리기 칸, 처음 화면, 사진 바꾸기
+   ========================================================== */
+
+/* ---------- 파일 올리기 칸 (AdminUpload) ---------- */
+.hc-upl { width: 100%; }
+.hc-upl-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.hc-upl-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 18px 22px;
+  border: 2px dashed #C9D6CC;
+  border-radius: 14px;
+  background: #FAFCFA;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hc-upl-drop:hover, .hc-upl-drop.is-drag { border-color: var(--adm-accent); background: var(--adm-accent-bg); }
+.hc-upl-drop.has-files { padding: 16px 18px 14px; }
+.hc-upl.is-disabled .hc-upl-drop { opacity: 0.55; cursor: not-allowed; }
+.hc-upl-input:focus-visible + .hc-upl-current, .hc-upl-drop:focus-within { outline: 2px solid var(--adm-accent); }
+.hc-upl-drop-icon { color: var(--adm-accent); }
+.hc-upl-drop.has-files .hc-upl-drop-icon { display: none; }
+.hc-upl-drop-main { font-size: 17px; font-weight: 700; color: var(--adm-ink); }
+.hc-upl-drop-sub { font-size: 13.5px; color: var(--adm-muted); }
+.hc-upl-drop.has-files .hc-upl-drop-sub { display: none; }
+.hc-upl-types { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
+.hc-upl-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #D8E3DB;
+  font-size: 14px;
+  color: var(--adm-ink);
+}
+.hc-upl-type svg { color: var(--adm-accent); }
+.hc-upl-type b { font-weight: 700; color: var(--adm-accent); }
+.hc-upl-or { font-size: 13px; color: var(--adm-muted); }
+.hc-upl-count { margin-left: 4px; font-size: 13px; color: var(--adm-muted); }
+.hc-upl-current { margin: 10px 0 0; font-size: 14px; color: var(--adm-sub); }
+.hc-upl-problems {
+  margin: 10px 0 0;
+  padding: 12px 14px 12px 32px;
+  border-radius: 10px;
+  background: #FDF1F0;
+  color: var(--adm-danger);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.hc-upl-files { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.hc-upl-file {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--adm-line);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+.hc-upl-file-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--adm-accent-bg);
+  color: var(--adm-accent);
+}
+.hc-upl-file-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.hc-upl-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 600; }
+.hc-upl-file-size { font-size: 13px; color: var(--adm-muted); }
+.hc-upl-file-remove {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: var(--adm-sub);
+  font-size: 13px;
+  cursor: pointer;
+}
+.hc-upl-file-remove:hover { border-color: var(--adm-danger); color: var(--adm-danger); }
+.hc-upl-notes { margin: 10px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; color: var(--adm-sub); }
+
+/* ---------- 처음 화면 (AdminHome) ---------- */
+.hc-adm-home-hello { margin: 0 0 28px; font-size: 16px; color: var(--adm-sub); }
+.hc-adm-home-group + .hc-adm-home-group { margin-top: 36px; }
+.hc-adm-home-group-title { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--adm-muted); }
+.hc-adm-home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.hc-adm-task {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  background: #FFFFFF;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.hc-adm-task:hover { border-color: var(--adm-accent); box-shadow: 0 6px 18px rgba(45, 106, 62, 0.12); transform: translateY(-1px); }
+.hc-adm-task-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--adm-accent-bg);
+  color: var(--adm-accent);
+  font-size: 22px;
+}
+.hc-adm-task-title { font-size: 17px; font-weight: 700; color: var(--adm-ink); }
+.hc-adm-task-desc { font-size: 14px; line-height: 1.55; color: var(--adm-sub); }
+.hc-adm-task--weekly { border-color: #CFE0D4; background: #FBFDFB; }
+
+/* ---------- 사진 바꾸기 (AdminSiteImagePanel) ---------- */
+.hc-sip-pages { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.hc-sip-page {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--adm-ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.hc-sip-page[aria-pressed="true"] { background: var(--adm-accent); border-color: var(--adm-accent); color: #FFFFFF; font-weight: 700; }
+.hc-sip-page-note { margin: -8px 0 20px; font-size: 14px; color: var(--adm-sub); }
+.hc-sip-slots { display: flex; flex-direction: column; gap: 16px; }
+.hc-sip-slot { border: 1px solid var(--adm-line); border-radius: 14px; background: #FFFFFF; overflow: hidden; }
+.hc-sip-slot-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; cursor: pointer; }
+.hc-sip-slot-head:hover { background: var(--adm-soft); }
+.hc-sip-slot-cover {
+  flex: 0 0 auto;
+  width: 88px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--adm-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--adm-muted);
+}
+.hc-sip-slot-cover img { width: 100%; height: 100%; object-fit: cover; }
+.hc-sip-slot-text { flex: 1; min-width: 0; }
+.hc-sip-slot-name { margin: 2px 0 4px; font-size: 16.5px; font-weight: 700; color: var(--adm-ink); }
+.hc-sip-slot-where { margin: 0; font-size: 14px; line-height: 1.55; color: var(--adm-sub); }
+.hc-sip-slot-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.hc-sip-tag { padding: 3px 10px; border-radius: 999px; background: var(--adm-soft); font-size: 12.5px; color: var(--adm-sub); }
+.hc-sip-tag--count { background: var(--adm-accent-bg); color: var(--adm-accent); font-weight: 700; }
+.hc-sip-slot-toggle { flex: 0 0 auto; align-self: center; font-size: 14px; font-weight: 600; color: var(--adm-accent); }
+.hc-sip-slot-body { padding: 4px 18px 18px; border-top: 1px solid var(--adm-line); }
+.hc-sip-slot-body .hc-adm-thumbs { margin-top: 14px; }
+.hc-sip-slot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.hc-sip-empty { margin: 14px 0 0; font-size: 14px; color: var(--adm-muted); }
+
+@media (max-width: 760px) {
+  .hc-upl-file { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .hc-upl-file-size { display: none; }
+  .hc-adm-home-grid { grid-template-columns: 1fr; }
+  .hc-sip-slot-cover { width: 64px; height: 48px; }
+  .hc-sip-slot-toggle { display: none; }
+}
+
+/* 경로 줄 첫 칸: 눌러서 처음 화면으로 */
+.hc-adm-crumb-home { padding: 0; border: none; background: none; font: inherit; color: inherit; cursor: pointer; }
+.hc-adm-crumb-home:hover { color: var(--adm-accent); text-decoration: underline; }
+/* 로컬 미리보기 안내 (개발 화면에서만) */
+.hc-adm-devnote { padding: 10px 40px; background: #FFF6D6; border-bottom: 1px solid #F0DE9C; font-size: 14px; color: #6B5300; }
+.hc-adm-home-group:first-child { margin-top: 24px; }
+@media (max-width: 760px) {
+  .hc-adm-home-grid { gap: 10px; }
+  .hc-adm-task {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 14px 16px;
+  }
+  .hc-adm-task-icon { grid-row: 1 / span 2; }
+  .hc-adm-task-title { font-size: 16px; }
+  .hc-adm-task-desc { font-size: 13.5px; }
+}

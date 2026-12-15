@@ -3,6 +3,7 @@ import { API_BASE_URL } from "../config.js";
 import { authFetch } from "../utils/auth.js";
 import { compressImage } from "../utils/imageCompress.js";
 import { isPdf, pdfToImages } from "../utils/pdfToImages.js";
+import AdminUpload from "./AdminUpload.jsx";
 import { AdminSection, AdminField, AdminFieldTable, AdminFormActions, AdminStatus, AdminList, AdminRow, formatDate } from "./AdminUI.jsx";
 
 export default function AdminBulletinPanel({ token, onAuthExpired }) {
@@ -50,7 +51,7 @@ export default function AdminBulletinPanel({ token, onAuthExpired }) {
         }
       }
 
-      setStatus({ ok: true, msg: "업로드 중..." });
+      setStatus({ ok: true, msg: "올리는 중... 창을 닫지 마세요." });
       const formData = new FormData();
       uploadFiles.forEach((file) => formData.append("files", file));
       formData.append("title", title);
@@ -110,17 +111,13 @@ export default function AdminBulletinPanel({ token, onAuthExpired }) {
                 onChange={(e) => setServiceDate(e.target.value)}
               />
             </AdminField>
-            <AdminField
-              label="파일"
-              required
-              hint="PDF를 올리면 쪽마다 사진으로 자동 변환됩니다. 사진을 여러 장 고르면 고른 순서대로 한 주보에 저장됩니다."
-            >
-              <input className="hc-adm-file" type="file" ref={fileRef} accept="application/pdf,image/*" multiple />
+            <AdminField label="주보 파일" required>
+              <AdminUpload kind="bulletin" inputRef={fileRef} disabled={busy} />
             </AdminField>
           </AdminFieldTable>
           <AdminFormActions>
             <button type="submit" className="hc-adm-btn hc-adm-btn--primary" disabled={busy}>
-              {busy ? "처리 중..." : "업로드"}
+              {busy ? "올리는 중..." : "주보 올리기"}
             </button>
           </AdminFormActions>
           <AdminStatus status={status} />

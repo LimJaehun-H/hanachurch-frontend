@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { API_BASE_URL, SERMON_PREACHERS } from "../config.js";
 import { authFetch } from "../utils/auth.js";
+import AdminUpload from "./AdminUpload.jsx";
 import { AdminSection, AdminField, AdminFieldTable, AdminFormActions, AdminStatus, AdminList, AdminRow, formatDate } from "./AdminUI.jsx";
 
 const CATEGORY_LABELS = {
@@ -231,29 +232,22 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
             <AdminField label="설명" hint="선택 입력입니다. 설교 요약 등을 적을 수 있고, 비워 두면 화면에 표시되지 않습니다.">
               <textarea className="hc-adm-textarea" value={form.content} onChange={setField("content")} />
             </AdminField>
-            <AdminField
-              label="녹음 파일"
-              required={!editing}
-              hint={editing ? `현재 파일이 있습니다. 바꿀 때만 새로 고르세요.` : "MP3 등 녹음 파일 (필수)"}
-            >
-              <input
+            <AdminField label="녹음 파일" required={!editing}>
+              <AdminUpload
                 key={`audio-${fileInputKey}`}
-                className="hc-adm-file"
-                type="file"
-                accept="audio/*"
-                onChange={(e) => setAudioFile(e.target.files?.[0] ?? null)}
+                kind="sermonAudio"
+                onChange={setAudioFile}
+                disabled={saving}
+                current={editing ? "지금 올라가 있는 녹음 파일이 있습니다. 바꿀 때만 새로 고르세요." : null}
               />
             </AdminField>
-            <AdminField
-              label="정리본 PDF"
-              hint={editing?.pdfUrl ? "현재 PDF가 있습니다. 바꿀 때만 새로 고르세요." : "선택 입력입니다. 교인 화면에서 PDF로 다운로드할 수 있습니다."}
-            >
-              <input
+            <AdminField label="정리본 PDF (선택)">
+              <AdminUpload
                 key={`pdf-${fileInputKey}`}
-                className="hc-adm-file"
-                type="file"
-                accept="application/pdf,.pdf"
-                onChange={(e) => setPdfFile(e.target.files?.[0] ?? null)}
+                kind="sermonPdf"
+                onChange={setPdfFile}
+                disabled={saving}
+                current={editing?.pdfUrl ? "지금 올라가 있는 PDF가 있습니다. 바꿀 때만 새로 고르세요." : null}
               />
               {editing?.pdfUrl && !pdfFile && (
                 <label className="hc-adm-check" style={{ marginTop: 8 }}>
@@ -270,7 +264,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
               </button>
             )}
             <button type="submit" className="hc-adm-btn hc-adm-btn--primary" disabled={saving}>
-              {saving ? "저장 중..." : editing ? "수정 저장" : "등록"}
+              {saving ? "올리는 중... (1~2분 걸릴 수 있어요)" : editing ? "고친 내용 저장" : "말씀 올리기"}
             </button>
           </AdminFormActions>
           <AdminStatus status={status} />

@@ -1,4 +1,5 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
+import AdminUpload from "./AdminUpload.jsx";
 import { authFetch } from "../utils/auth.js";
 import { compressImage } from "../utils/imageCompress.js";
 import { coverSrc } from "../utils/library.js";
@@ -6,11 +7,11 @@ import { coverSrc } from "../utils/library.js";
 // 책 표지 고르기: 파일을 고르면 바로 줄여서 서버에 올리고, 받은 파일명을 onChange로 알려줌
 // value: { coverImage, coverUrl } (없으면 둘 다 null)
 export default function AdminLibraryCover({ token, value, onChange, onError, onAuthExpired, removable }) {
-  const fileRef = useRef(null);
   const [uploading, setUploading] = useState(false);
+  const [pickerKey, setPickerKey] = useState(0); // 올린 뒤 고르기 칸 비우기
 
-  const handleFile = async (e) => {
-    const file = e.target.files?.[0];
+  // 표지를 고르면 바로 줄여서 올림
+  const handleFile = async (file) => {
     if (!file) return;
     setUploading(true);
     try {
@@ -28,7 +29,7 @@ export default function AdminLibraryCover({ token, value, onChange, onError, onA
       onError(err.message);
     } finally {
       setUploading(false);
-      if (fileRef.current) fileRef.current.value = "";
+      setPickerKey((k) => k + 1);
     }
   };
 
@@ -40,7 +41,7 @@ export default function AdminLibraryCover({ token, value, onChange, onError, onA
         <div className="hc-adm-cover-img hc-adm-cover-img--empty">표지 없음</div>
       )}
       <div className="hc-adm-cover-actions">
-        <input className="hc-adm-file" type="file" accept="image/*" ref={fileRef} onChange={handleFile} disabled={uploading} />
+        <AdminUpload key={pickerKey} kind="cover" onChange={handleFile} disabled={uploading} />
         {uploading && <span className="hc-adm-field-hint">올리는 중...</span>}
         {removable && value.coverImage && !uploading && (
           <button type="button" className="hc-adm-btn hc-adm-btn--sm" onClick={() => onChange({ coverImage: null, coverUrl: null })}>

@@ -49,7 +49,8 @@ export default function App() {
           <Route path="/notice" element={<Notice />} />
           <Route path="/bulletin" element={<Bulletin />} />
           <Route path="/location" element={<Location />} />
-          <Route path="/admin" element={<Admin />} />
+          {/* 관리자: 메뉴마다 주소 (/admin, /admin/bulletin 등). 주소만으로는 아무것도 못 바꿈: 로그인 토큰이 있어야 서버가 받아 줌 */}
+          <Route path="/admin/:tab?" element={<Admin />} />
           <Route path="/album" element={<Album />} />
           <Route path="/about" element={<About />} />
           <Route path="/ministry" element={<Suspense fallback={null}><Ministry /></Suspense>} />

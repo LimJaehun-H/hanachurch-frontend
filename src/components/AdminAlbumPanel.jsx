@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { authFetch } from "../utils/auth.js";
 import { compressImages } from "../utils/imageCompress.js";
+import AdminUpload from "./AdminUpload.jsx";
 import { AdminSection, AdminField, AdminFieldTable, AdminFormActions, AdminStatus, AdminList, AdminRow, formatDate } from "./AdminUI.jsx";
 
 export default function AdminAlbumPanel({ token, onAuthExpired }) {
@@ -77,12 +78,12 @@ export default function AdminAlbumPanel({ token, onAuthExpired }) {
                 onChange={(e) => setTitle(e.target.value)}
               />
             </AdminField>
-            <AdminField label="사진" required hint="여러 장을 한 번에 고를 수 있습니다. 용량은 자동으로 줄여서 올립니다.">
-              <input className="hc-adm-file" type="file" ref={filesRef} accept="image/*" multiple />
+            <AdminField label="사진" required>
+              <AdminUpload kind="album" inputRef={filesRef} />
             </AdminField>
           </AdminFieldTable>
           <AdminFormActions>
-            <button type="submit" className="hc-adm-btn hc-adm-btn--primary">업로드</button>
+            <button type="submit" className="hc-adm-btn hc-adm-btn--primary">앨범 올리기</button>
           </AdminFormActions>
           <AdminStatus status={status} />
         </form>

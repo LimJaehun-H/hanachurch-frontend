@@ -268,7 +268,10 @@ export default function AdminBulletinSmsPanel({ token, onAuthExpired }) {
       </p>
 
       {/* 1. 이미지 */}
-      <AdminSection title={`1. 주보 사진 (${images.length}/${MAX_IMAGES})`}>
+      <AdminSection
+        title={`1. 주보 사진 (${images.length}/${MAX_IMAGES})`}
+        desc="사진(JPG·PNG) 또는 PDF를 고르세요. PDF는 쪽마다 사진으로 바뀌어 들어갑니다. 아이폰 사진(HEIC)은 카카오톡으로 보낸 뒤 저장하면 JPG가 됩니다."
+      >
         <div className="hc-sms-images">
           {images.map((img, i) => (
             <div key={img.url} className="hc-sms-thumb">

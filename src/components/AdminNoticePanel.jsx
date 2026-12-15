@@ -84,7 +84,7 @@ export default function AdminNoticePanel({ token, onAuthExpired }) {
   return (
     <>
       <AdminSection
-        title={editingId ? "교회소식 수정" : "새 교회소식 쓰기"}
+        title={editingId ? "교회공지 고치기" : "새 교회공지 쓰기"}
         desc={editingId ? "내용을 고친 뒤 '수정 저장'을 누르세요. 본문에서 뺀 사진은 서버에서도 지워집니다." : null}
       >
         <form onSubmit={handleSubmit}>
@@ -109,14 +109,14 @@ export default function AdminNoticePanel({ token, onAuthExpired }) {
               </button>
             )}
             <button type="submit" className="hc-adm-btn hc-adm-btn--primary" disabled={saving}>
-              {saving ? "저장 중..." : editingId ? "수정 저장" : "등록"}
+              {saving ? "저장 중..." : editingId ? "고친 내용 저장" : "공지 올리기"}
             </button>
           </AdminFormActions>
           <AdminStatus status={status} />
         </form>
       </AdminSection>
 
-      <AdminSection title="등록된 교회소식" count={notices?.length}>
+      <AdminSection title="올라간 교회공지" count={notices?.length}>
         <AdminList loading={notices === null} empty={notices?.length === 0} emptyText="등록된 공지사항이 없습니다.">
           {notices?.map((n) => (
             <AdminRow

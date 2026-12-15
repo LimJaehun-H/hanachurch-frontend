@@ -235,7 +235,7 @@ export default function AdminHomePopupPanel({ token, onAuthExpired }) {
               </button>
             )}
             <button type="submit" className="hc-adm-btn hc-adm-btn--primary" disabled={saving}>
-              {saving ? "저장 중..." : editingId ? "수정 저장" : "등록"}
+              {saving ? "저장 중..." : editingId ? "고친 내용 저장" : "팝업 등록하기"}
             </button>
           </AdminFormActions>
           <AdminStatus status={status} />
