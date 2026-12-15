@@ -31,7 +31,7 @@ const GUIDE = {
   worship_preview: { name: "홈 '예배안내' 사진", where: "홈 화면 아래쪽 '예배안내' 부분에 보이는 사진입니다.", shape: "가로 사진" },
   home_banner: { name: "홈 가운데 큰 사진", where: "홈 화면 중간에 화면 가득 들어가는 사진입니다. 스크롤하면 천천히 움직입니다.", shape: "가로로 넓은 사진" },
   home_banner_badge: { name: "홈 가운데 큰 사진 위 작은 로고", where: "위 '홈 가운데 큰 사진' 위에 겹쳐 보이는 작은 그림입니다.", shape: "배경이 투명한 PNG" },
-  home_hero_image: { name: "홈 영상 대신 사진", where: "홈 맨 위 영상이 뜨기 전 잠깐 보이는 사진입니다. 비워 두면 영상 첫 장면이 보입니다.", shape: "가로 사진" },
+  home_hero_image: { name: "홈 영상 대신 사진", where: "홈 맨 위 영상이 뜨기 전 잠깐 보이는 사진입니다. 비워 두면 영상이 바로 나옵니다. (보통은 비워 둡니다)", shape: "가로 사진" },
   home_logo: { name: "홈 영상 위 로고", where: "홈 맨 위 영상 가운데에 흐리게 겹쳐 보이는 로고입니다. 지금은 비어 있습니다.", shape: "배경이 투명한 PNG" },
   about_hero: { name: "하나교회는 · 맨 위 사진", ...BANNER },
   about_content_bg: { name: "하나교회는 · 글 뒤 배경", where: "'하나교회는' 글 뒤에 아주 흐리게 깔리는 사진입니다.", shape: "가로 사진" },
