@@ -17,6 +17,7 @@ import AlbumDetail from "./pages/AlbumDetail.jsx";
 import BulletinDetail from "./pages/BulletinDetail.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import PageTransition from "./components/PageTransition.jsx";
+import InstallApp from "./components/InstallApp.jsx";
 import NoticeDetail from "./pages/NoticeDetail.jsx";
 import SermonDetail from "./pages/SermonDetail.jsx";
 // 온라인 헌금: 지금은 사용 안 함 (페이지 파일과 백엔드는 그대로 둠, 다시 열 때 아래 주석 해제)
@@ -42,6 +43,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <InstallApp />
       <PageTransition>
         <Routes>
           <Route path="/" element={<Home />} />

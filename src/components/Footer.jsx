@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { openInstallGuide, isStandalone } from "./InstallApp.jsx";
 import { API_BASE_URL, CHURCH_INFO, FOOTER_INFO, FOOTER_LOGO_WHITE_IMAGE_URL } from "../config.js";
 
 export default function Footer() {
@@ -64,6 +65,12 @@ export default function Footer() {
         <Link to="/privacy" className="hc-home-footer-privacy">
           개인정보처리방침
         </Link>
+
+        {!isStandalone() && (
+          <button type="button" className="hc-home-footer-install" onClick={openInstallGuide}>
+            앱 설치
+          </button>
+        )}
 
         <Link to="/admin" className="hc-home-footer-admin">
           관리자

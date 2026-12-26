@@ -3844,3 +3844,78 @@ a.hc-sermon-badge--pdf:hover { background: var(--danger); border-color: var(--da
 
 /* 홈 영상이 뜨기 전 첫 장면 사진: 영상과 똑같이 화면을 꽉 채워서(영상으로 바뀔 때 크기가 튀지 않게) */
 .hc-hero-image-fade { background-size: cover; }
+
+/* ===== 앱 설치(PWA) 안내 띠 ===== */
+.hc-install {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1500;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.hc-install-card {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 40px 16px 16px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  animation: hc-install-up 0.3s ease-out;
+}
+@keyframes hc-install-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.hc-install-icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; }
+.hc-install-main { flex: 1; min-width: 0; }
+.hc-install-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #1A1A1A; }
+.hc-install-text { margin: 0; font-size: 14px; line-height: 1.5; color: #444; }
+.hc-install-steps { margin: 4px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: #444; }
+.hc-install-share { vertical-align: -3px; color: #007AFF; }
+.hc-install-primary {
+  margin-top: 10px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #2D6A3E;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hc-install-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #888;
+  cursor: pointer;
+}
+/* 푸터의 "앱 설치" (개인정보처리방침 아래, 링크처럼 보이는 버튼) */
+button.hc-home-footer-install {
+  display: block;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+button.hc-home-footer-install:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  button.hc-home-footer-install { margin-top: 6px; font-size: 12px; }
+}
