@@ -3920,43 +3920,21 @@ button.hc-home-footer-install:hover { text-decoration: underline; }
   button.hc-home-footer-install { margin-top: 6px; font-size: 12px; }
 }
 
-/* ===== 새벽말씀 알림 받기 (웹 푸시) ===== */
-.hc-push {
-  max-width: 720px;
-  margin: 0 auto 32px;
-  padding: 16px 20px;
-  border: 1px solid #DCE8DF;
-  border-radius: 14px;
-  background: #F4F9F5;
+/* ===== 마이페이지: 새벽말씀 알림 (웹 푸시) ===== */
+.hc-push-setting {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #EEE;
 }
-.hc-push-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.hc-push-bell { flex-shrink: 0; color: #2D6A3E; }
-.hc-push-text { flex: 1; min-width: 180px; margin: 0; font-size: 15px; line-height: 1.5; color: #333; }
-.hc-push-btn {
-  padding: 9px 16px;
-  border: 0;
-  border-radius: 10px;
-  background: #2D6A3E;
-  color: #FFFFFF;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.hc-push-btn:disabled { opacity: 0.6; cursor: default; }
-.hc-push-actions { display: flex; gap: 14px; }
 .hc-push-link {
+  margin-top: 8px;
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   color: #2D6A3E;
   text-decoration: underline;
   cursor: pointer;
 }
-.hc-push-msg { margin: 10px 0 0 34px; font-size: 13px; color: #2D6A3E; }
-@media (max-width: 760px) {
-  .hc-push { padding: 14px 16px; }
-  .hc-push-text { font-size: 14px; }
-}
+.hc-push-link:disabled { opacity: 0.6; cursor: default; }

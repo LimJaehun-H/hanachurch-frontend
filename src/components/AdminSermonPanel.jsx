@@ -28,6 +28,7 @@ const emptyForm = () => ({
   preacherCustom: "",
   content: "",
   removePdf: false,
+  sendPush: true, // 새벽예배: 알림 신청한 교인에게 알림 보내기 (기본 체크)
 });
 
 export default function AdminSermonPanel({ token, onAuthExpired }) {
@@ -40,6 +41,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
   const [editing, setEditing] = useState(null); // 수정 중인 말씀 (없으면 새로 올리기)
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState(null);
+  const [pushCount, setPushCount] = useState(null); // 새벽말씀 알림 신청한 휴대폰 수
 
   const setField = (key) => (e) => {
     const value = e.target.type === "checkbox" ? e.target.checked : e.target.value;
@@ -56,6 +58,15 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
   useEffect(() => {
     Object.keys(CATEGORY_LABELS).forEach(load);
   }, []);
+
+  // 새벽예배를 고르면 알림 신청한 휴대폰 수를 보여 줌 (체크박스 옆)
+  useEffect(() => {
+    if (category !== "DAWN" || editing) return;
+    authFetch(token, "/api/admin/push/stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setPushCount(data ? data.dawnSermonSubscribers : null))
+      .catch(() => setPushCount(null));
+  }, [category, editing, token]);
 
   const resetForm = () => {
     setForm(emptyForm());
@@ -118,6 +129,8 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
     formData.append("content", form.content);
     if (audioFile) formData.append("audioFile", audioFile);
     if (editing) formData.append("removePdf", String(form.removePdf && !pdfFile));
+    const willPush = !editing && category === "DAWN" && form.sendPush;
+    if (!editing && category === "DAWN") formData.append("sendPush", String(form.sendPush));
 
     setSaving(true);
     try {
@@ -131,7 +144,7 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
         const data = await res.json().catch(() => null);
         throw new Error(data?.message || (editing ? "수정에 실패했습니다." : "등록에 실패했습니다."));
       }
-      setStatus({ ok: true, msg: editing ? "수정되었습니다." : "등록되었습니다." });
+      setStatus({ ok: true, msg: editing ? "수정되었습니다." : willPush ? "등록되었습니다. 새벽말씀 알림을 보냈습니다." : "등록되었습니다." });
       load(editing ? editing.category : category);
       resetForm();
     } catch (err) {
@@ -256,6 +269,14 @@ export default function AdminSermonPanel({ token, onAuthExpired }) {
                 </label>
               )}
             </AdminField>
+            {!editing && category === "DAWN" && (
+              <AdminField label="알림">
+                <label className="hc-adm-check">
+                  <input type="checkbox" checked={form.sendPush} onChange={setField("sendPush")} />
+                  새벽말씀 알림 보내기{pushCount != null ? ` (알림 신청 ${pushCount}명)` : ""}
+                </label>
+              </AdminField>
+            )}
           </AdminFieldTable>
           <AdminFormActions>
             {editing && (

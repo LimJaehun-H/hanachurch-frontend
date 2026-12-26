@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
+import PushToggle from "../components/PushToggle.jsx";
 import { API_BASE_URL } from "../config.js";
 import { getMemberToken, clearMemberSession, memberAuthFetch } from "../utils/memberAuth.js";
 import { getKakaoConfig, startKakaoLogin } from "../utils/kakao.js";
@@ -199,6 +200,8 @@ export default function MyPage() {
                 </p>
               )}
               {message && <p className="hc-auth-hint hc-auth-hint--success">{message}</p>}
+
+              <PushToggle />
             </section>
 
             {!withdrawOpen ? (

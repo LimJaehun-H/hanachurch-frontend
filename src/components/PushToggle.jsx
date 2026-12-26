@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   isPushSupported,
-  isIOS,
+  isAndroid,
   fetchPublicKey,
   getRegistration,
   subscribe,
@@ -10,12 +10,12 @@ import {
   sendTestPush,
   TOPIC_DAWN_SERMON,
 } from "../utils/push.js";
-import { isStandalone, openInstallGuide } from "./InstallApp.jsx";
 
-// "새벽말씀 알림 받기" 버튼 (새벽예배 페이지)
-// 상태: loading → off(신청 전) / on(받는 중) / denied(차단됨) / needInstall(아이폰 미설치) / unsupported
-export default function PushToggle({ topic = TOPIC_DAWN_SERMON, label = "새벽말씀" }) {
-  const [state, setState] = useState("loading");
+// 마이페이지 "알림 설정"의 새벽말씀 알림 켜기/끄기 (웹 푸시)
+// 지금은 안드로이드 휴대폰에서만 보여 줌 (아이폰·PC는 숨김)
+// 알림은 회원 계정이 아니라 "이 휴대폰"에 오는 것이라, 휴대폰마다 따로 켬
+export default function PushToggle({ topic = TOPIC_DAWN_SERMON }) {
+  const [state, setState] = useState("loading"); // loading | hidden | off | on | denied
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const regRef = useRef(null);
@@ -24,25 +24,25 @@ export default function PushToggle({ topic = TOPIC_DAWN_SERMON, label = "새벽�
   useEffect(() => {
     let alive = true;
     (async () => {
-      if (!isPushSupported()) {
-        setState(isIOS() && !isStandalone() ? "needInstall" : "unsupported");
-        return;
-      }
-      if (Notification.permission === "denied") {
-        setState("denied");
+      if (!isAndroid() || !isPushSupported()) {
+        setState("hidden");
         return;
       }
       const reg = await getRegistration();
       if (!alive) return;
       if (!reg) {
-        setState("unsupported");
+        setState("hidden");
         return;
       }
       regRef.current = reg;
+      if (Notification.permission === "denied") {
+        setState("denied");
+        return;
+      }
       const sub = await resyncSubscription(reg, topic);
       if (!alive) return;
       setState(sub && Notification.permission === "granted" ? "on" : "off");
-      // 버튼을 누르기 전에 미리 받아 둠 (누른 순간 바로 허용 창을 띄워야 해서)
+      // 스위치를 누르기 전에 미리 받아 둠 (누른 순간 바로 허용 창을 띄워야 해서)
       fetchPublicKey()
         .then((k) => (keyRef.current = k))
         .catch(() => {});
@@ -52,33 +52,29 @@ export default function PushToggle({ topic = TOPIC_DAWN_SERMON, label = "새벽�
     };
   }, [topic]);
 
-  const turnOn = async () => {
+  if (state === "loading" || state === "hidden") return null;
+
+  const toggle = async () => {
     setMessage("");
     setBusy(true);
     try {
-      const key = keyRef.current || (await fetchPublicKey());
-      keyRef.current = key;
-      await subscribe(regRef.current, key, topic);
-      setState("on");
-      setMessage(`이제 ${label}이 올라오면 알림이 와요.`);
+      if (state === "on") {
+        await unsubscribe(regRef.current);
+        setState("off");
+        setMessage("새벽말씀 알림을 껐습니다.");
+      } else {
+        const key = keyRef.current || (await fetchPublicKey());
+        keyRef.current = key;
+        await subscribe(regRef.current, key, topic);
+        setState("on");
+        setMessage("새벽말씀 알림을 켰습니다. 새벽말씀이 올라오면 이 휴대폰으로 알림이 옵니다.");
+      }
     } catch (e) {
       if (Notification.permission === "denied") {
         setState("denied");
       } else {
-        setMessage(e?.message && /[가-힣]/.test(e.message) ? e.message : "알림을 켜지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+        setMessage(e?.message && /[가-힣]/.test(e.message) ? e.message : "알림 설정을 바꾸지 못했습니다. 잠시 후 다시 시도해주세요.");
       }
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const turnOff = async () => {
-    setMessage("");
-    setBusy(true);
-    try {
-      await unsubscribe(regRef.current);
-      setState("off");
-      setMessage("알림을 껐어요.");
     } finally {
       setBusy(false);
     }
@@ -89,7 +85,7 @@ export default function PushToggle({ topic = TOPIC_DAWN_SERMON, label = "새벽�
     setBusy(true);
     try {
       await sendTestPush(regRef.current);
-      setMessage("시험 알림을 보냈어요. 잠시 뒤 휴대폰 알림을 확인해 주세요.");
+      setMessage("시험 알림을 보냈습니다. 잠시 후 휴대폰 알림을 확인해주세요.");
     } catch (e) {
       setMessage(e.message);
     } finally {
@@ -97,49 +93,37 @@ export default function PushToggle({ topic = TOPIC_DAWN_SERMON, label = "새벽�
     }
   };
 
-  if (state === "loading" || state === "unsupported") return null;
+  const on = state === "on";
 
   return (
-    <div className="hc-push">
-      <div className="hc-push-row">
-        <svg className="hc-push-bell" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-          <path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-
-        {state === "off" && (
-          <>
-            <p className="hc-push-text">{label}이 올라오면 휴대폰으로 알려 드려요.</p>
-            <button type="button" className="hc-push-btn" onClick={turnOn} disabled={busy}>
-              {busy ? "켜는 중…" : `${label} 알림 받기`}
-            </button>
-          </>
-        )}
-
-        {state === "on" && (
-          <>
-            <p className="hc-push-text"><b>{label} 알림을 받고 있어요.</b></p>
-            <div className="hc-push-actions">
-              <button type="button" className="hc-push-link" onClick={test} disabled={busy}>시험 알림</button>
-              <button type="button" className="hc-push-link" onClick={turnOff} disabled={busy}>알림 끄기</button>
-            </div>
-          </>
-        )}
-
-        {state === "denied" && (
-          <p className="hc-push-text">
-            알림이 꺼져 있어요. 휴대폰 <b>설정 → 알림</b>에서 {isStandalone() ? "하나교회" : "사용하는 브라우저"} 알림을 허용한 뒤 다시 들어와 주세요.
+    <div className="hc-push-setting">
+      <div className="hc-mypage-toggle-row">
+        <div>
+          <p className="hc-mypage-toggle-label">새벽말씀 알림</p>
+          <p className="hc-mypage-toggle-desc">
+            {state === "denied"
+              ? "이 휴대폰에서 알림이 차단되어 있습니다. 휴대폰 설정 → 알림에서 하나교회(또는 크롬) 알림을 허용한 뒤 다시 들어와주세요."
+              : "새벽말씀이 올라오면 이 휴대폰으로 알림을 받습니다."}
           </p>
-        )}
-
-        {state === "needInstall" && (
-          <>
-            <p className="hc-push-text">아이폰은 <b>하나교회 앱을 홈 화면에 설치</b>하면 {label} 알림을 받을 수 있어요.</p>
-            <button type="button" className="hc-push-btn" onClick={openInstallGuide}>설치 방법 보기</button>
-          </>
-        )}
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={on}
+          aria-label="새벽말씀 알림"
+          className={`hc-switch ${on ? "hc-switch--on" : ""}`}
+          onClick={toggle}
+          disabled={busy || state === "denied"}
+        >
+          <span className="hc-switch-thumb" />
+        </button>
       </div>
-      {message && <p className="hc-push-msg">{message}</p>}
+      {on && (
+        <button type="button" className="hc-push-link" onClick={test} disabled={busy}>
+          시험 알림 보내기
+        </button>
+      )}
+      {message && <p className="hc-auth-hint hc-auth-hint--success">{message}</p>}
     </div>
   );
 }

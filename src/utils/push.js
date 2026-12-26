@@ -1,7 +1,7 @@
 import { API_BASE_URL } from "../config.js";
 
 // 웹 푸시 알림 (새벽말씀 등). 서비스워커(public/sw.js)가 알림을 받아 띄움
-// 아이폰은 홈 화면에 설치한 앱(iOS 16.4+)에서만 됨. 안드로이드 크롬은 설치 안 해도 됨
+// 지금은 안드로이드 휴대폰에서만 씀 (아이폰은 앱 설치가 필요해서 보류)
 
 export const TOPIC_DAWN_SERMON = "DAWN_SERMON";
 
@@ -14,9 +14,8 @@ export function isPushSupported() {
   );
 }
 
-export function isIOS() {
-  const ua = navigator.userAgent || "";
-  return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+export function isAndroid() {
+  return /Android/i.test(navigator.userAgent || "");
 }
 
 function urlBase64ToUint8Array(base64) {
