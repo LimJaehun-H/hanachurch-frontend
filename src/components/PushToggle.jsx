@@ -52,6 +52,16 @@ export default function PushToggle({ topic = TOPIC_DAWN_SERMON }) {
     };
   }, [topic]);
 
+  // 휴대폰 설정에서 알림을 허용하고 앱으로 돌아오면 "차단됨" 표시를 다시 확인
+  useEffect(() => {
+    const recheck = () => {
+      if (document.visibilityState !== "visible" || !("Notification" in window)) return;
+      setState((cur) => (cur === "denied" && Notification.permission !== "denied" ? "off" : cur));
+    };
+    document.addEventListener("visibilitychange", recheck);
+    return () => document.removeEventListener("visibilitychange", recheck);
+  }, []);
+
   if (state === "loading" || state === "hidden") return null;
 
   const toggle = async () => {
@@ -62,19 +72,28 @@ export default function PushToggle({ topic = TOPIC_DAWN_SERMON }) {
         await unsubscribe(regRef.current);
         setState("off");
         setMessage("새벽말씀 알림을 껐습니다.");
-      } else {
-        const key = keyRef.current || (await fetchPublicKey());
-        keyRef.current = key;
-        await subscribe(regRef.current, key, topic);
-        setState("on");
-        setMessage("새벽말씀 알림을 켰습니다. 새벽말씀이 올라오면 이 휴대폰으로 알림이 옵니다.");
+        return;
       }
+
+      // 1) 알림 허용부터 직접 물어봄 (설치한 앱 화면에서는 허용 창이 안 뜨고 멈추는 경우가 있어 시간 제한)
+      if (Notification.permission !== "granted") {
+        const perm = await withTimeout(Notification.requestPermission(), 15000, "PERMISSION_TIMEOUT");
+        if (perm !== "granted") {
+          if (perm === "denied") setState("denied");
+          setMessage(`알림 허용이 안 되어 있습니다 (${perm}). ${settingsGuide()}`);
+          return;
+        }
+      }
+
+      // 2) 알림 신청
+      const key = keyRef.current || (await fetchPublicKey());
+      keyRef.current = key;
+      await withTimeout(subscribe(regRef.current, key, topic), 20000, "SUBSCRIBE_TIMEOUT");
+      setState("on");
+      setMessage("새벽말씀 알림을 켰습니다. 새벽말씀이 올라오면 이 휴대폰으로 알림이 옵니다.");
     } catch (e) {
-      if (Notification.permission === "denied") {
-        setState("denied");
-      } else {
-        setMessage(e?.message && /[가-힣]/.test(e.message) ? e.message : "알림 설정을 바꾸지 못했습니다. 잠시 후 다시 시도해주세요.");
-      }
+      if (Notification.permission === "denied") setState("denied");
+      setMessage(describeError(e));
     } finally {
       setBusy(false);
     }
@@ -113,7 +132,7 @@ export default function PushToggle({ topic = TOPIC_DAWN_SERMON }) {
           aria-label="새벽말씀 알림"
           className={`hc-switch ${on ? "hc-switch--on" : ""}`}
           onClick={toggle}
-          disabled={busy || state === "denied"}
+          disabled={busy}
         >
           <span className="hc-switch-thumb" />
         </button>
@@ -126,4 +145,39 @@ export default function PushToggle({ topic = TOPIC_DAWN_SERMON }) {
       {message && <p className="hc-auth-hint hc-auth-hint--success">{message}</p>}
     </div>
   );
+}
+
+function withTimeout(promise, ms, code) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error(code), { name: code })), ms)),
+  ]);
+}
+
+function browserName() {
+  const ua = navigator.userAgent || "";
+  if (/SamsungBrowser/i.test(ua)) return "삼성 인터넷";
+  if (/KAKAOTALK/i.test(ua)) return "카카오톡";
+  if (/Chrome/i.test(ua)) return "크롬";
+  return "브라우저";
+}
+
+function settingsGuide() {
+  const b = browserName();
+  return b === "삼성 인터넷"
+    ? "휴대폰 설정 → 애플리케이션 → 삼성 인터넷 → 알림을 켜고, 삼성 인터넷 ≡ → 설정 → 사이트 및 다운로드 → 알림에서 hanachurch.co.kr을 허용해주세요."
+    : `휴대폰 설정 → 애플리케이션 → ${b === "크롬" ? "Chrome" : b} → 알림을 켜고, 크롬 ⋮ → 설정 → 사이트 설정 → 알림에서 hanachurch.co.kr을 허용해주세요.`;
+}
+
+// 원인을 알 수 있게 화면에 그대로 보여 줌 (교인이 캡처해서 보내면 바로 알 수 있게)
+function describeError(e) {
+  const name = e?.name || "Error";
+  const msg = e?.message || "";
+  let friendly;
+  if (name === "PERMISSION_TIMEOUT") friendly = `알림 허용 창이 뜨지 않았습니다. ${settingsGuide()}`;
+  else if (name === "SUBSCRIBE_TIMEOUT") friendly = "알림 신청이 끝나지 않았습니다. 인터넷 연결을 확인하고 앱을 껐다 켠 뒤 다시 눌러주세요.";
+  else if (name === "NotAllowedError") friendly = `알림이 허용되지 않았습니다. ${settingsGuide()}`;
+  else if (/[가-힣]/.test(msg)) friendly = msg;
+  else friendly = "알림을 켜지 못했습니다.";
+  return `${friendly} [${browserName()} · ${Notification.permission} · ${name}${msg && msg !== name ? ": " + msg.slice(0, 80) : ""}]`;
 }

@@ -47,7 +47,10 @@ async function postSubscription(sub, topic) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ endpoint: json.endpoint, keys: json.keys, topic }),
   });
-  if (!res.ok) throw new Error("알림 신청을 저장하지 못했습니다.");
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new Error(`알림 신청을 저장하지 못했습니다. (서버 ${res.status}${data?.message ? ": " + data.message : ""})`);
+  }
 }
 
 // 버튼을 누른 바로 그 순간에 불러야 함 (사파리는 누른 직후가 아니면 허용 창을 안 띄움)
