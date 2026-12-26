@@ -3,9 +3,9 @@
 // - 페이지 이동: 인터넷 먼저, 끊겼을 때만 저장해 둔 첫 화면을 보여 줌
 // - /assets/* (빌드 때 이름에 해시가 붙는 JS·CSS): 한 번 받으면 저장해 두고 재사용 (내용이 바뀌면 이름도 바뀜)
 // - 그 밖의 것(API, CDN 사진·녹음·영상, 다른 사이트): 손대지 않음
-// 나중에 푸시 알림(새벽말씀 등)도 이 파일에 붙인다.
+// - 푸시 알림: 서버가 보낸 알림(새벽말씀 등)을 띄우고, 누르면 그 페이지를 엶
 
-const VERSION = "v1";
+const VERSION = "v2";
 const ASSET_CACHE = `hana-assets-${VERSION}`;
 const PAGE_CACHE = `hana-pages-${VERSION}`;
 
@@ -64,4 +64,44 @@ self.addEventListener("fetch", (event) => {
       })()
     );
   }
+});
+
+// ---------- 푸시 알림 ----------
+// 서버(WebPushService)가 보내는 내용: { "title": "...", "body": "...", "url": "/sermon/123" }
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  const title = data.title || "하나교회";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || "",
+      icon: "/icon-192.png",
+      lang: "ko",
+      tag: data.url || "hanachurch", // 같은 말씀 알림이 두 번 와도 하나로
+      data: { url: data.url || "/" },
+    })
+  );
+});
+
+// 알림을 누르면: 이미 열린 하나교회 화면이 있으면 그 화면에서, 없으면 새로 열어서 해당 페이지로
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || "/", self.location.origin).href;
+  event.waitUntil(
+    (async () => {
+      const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const w of wins) {
+        if (new URL(w.url).origin === self.location.origin) {
+          await w.focus();
+          if ("navigate" in w) return w.navigate(target);
+          return;
+        }
+      }
+      return self.clients.openWindow(target);
+    })()
+  );
 });
